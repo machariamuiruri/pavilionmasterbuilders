@@ -52,7 +52,9 @@ const extraSchema = [
 ---
 <BaseLayout title={product.title} description={product.metaDescription ?? product.tagline} image={product.heroImage} extraSchema={extraSchema}>
   <!-- Product hero -->
-  <section class="product-hero" style={`background-image: linear-gradient(135deg, rgba(26,38,52,0.86), rgba(45,90,61,0.78)), url('${product.heroImage}');`}>
+  {/* The darkening layer is a flat Pavilion Green tint, applied by
+      .product-hero::before -- a gradient overlay is off-brand. */}
+  <section class="product-hero" style={`background-image: url('${product.heroImage}');`}>
     <div class="product-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><a href="/products/">Solutions</a><span>/</span><span>{product.title}</span>

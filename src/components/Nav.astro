@@ -24,11 +24,12 @@ const isActive = (href) => {
 <header>
   <nav>
     <a href="/" class="brand">
-      <img class="logo" src="/PAV.png" alt="Pavilion Master Builders logo" />
-      <span class="brand-divider"></span>
+      {/* The house mark from the master logo. Decorative: the company name is
+          the adjacent text, so repeating it in alt would read it out twice. */}
+      <img class="logo" src="/brand/pavilion-icon.png" alt="" width="708" height="707" />
       <span class="brand-text">
-        <span class="brand-line brand-line-1">Pavilion</span>
-        <span class="brand-line brand-line-2">Master Builders</span>
+        <span class="brand-line brand-line-1">Pavilion Master Builders</span>
+        <span class="brand-line brand-line-2">Limited</span>
       </span>
     </a>
     <button class="nav-search-toggle" id="search-toggle" aria-label="Search the site" aria-expanded="false" aria-controls="site-search">

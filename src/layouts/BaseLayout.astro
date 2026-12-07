@@ -22,7 +22,7 @@ const {
   // own hero so a link to it previews the right subject.
   image = '/assets/hero/hero.jpg',
   // Extra nodes to merge into the page's single JSON-LD @graph (e.g. a
-  // product's FAQPage, Product or BreadcrumbList). Kept to one <script> per
+  // product's FAQPage, Product or BreadcrumbList). Kept to one script tag per
   // page rather than one per schema type, since repeated @context blocks are
   // what trip up Google's Rich Results linter on multi-schema pages.
   extraSchema = [],
@@ -61,7 +61,7 @@ const schema = {
       name: 'Pavilion Master Builders',
       url: `${origin}/`,
       email,
-      logo: `${origin}/PAV.png`,
+      logo: `${origin}/brand/pavilion-logo-stacked.png`,
       areaServed: { '@type': 'Country', name: 'Kenya' },
     },
     ...offices.map((office) => ({
@@ -120,7 +120,10 @@ const schema = {
   <link rel="alternate" type="application/rss+xml" title="Pavilion Master Builders Blog" href="/rss.xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&display=swap" />
+  <!-- Brand Style Guide v1.1: Impact for display headings, Raleway for body.
+       Impact is not a web font, so Anton stands in for it -- same condensed,
+       heavy uppercase voice and the closest face Google Fonts hosts. -->
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Raleway:wght@400;500;600;700&display=swap" />
   <!-- 6.7.2, not 6.4.0: the X logo (fa-x-twitter) arrived in 6.4.2 and renders
        as an empty box on anything older. Every icon the site already used is
        present in this release, and it is the smaller file. -->

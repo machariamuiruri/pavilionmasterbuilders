@@ -34,7 +34,11 @@ npm run preview    # preview the built dist/ locally
 ```
 pavilion-astro/
 ├── public/                    # served as-is at the site root
-│   ├── PAV.png                # logo
+│   ├── brand/                 # official logo assets cut from the master PDF
+│   │   ├── pavilion-icon.png          #   house mark, full colour (nav)
+│   │   ├── pavilion-icon-white.png    #   reversed mark (footer, dark green)
+│   │   └── pavilion-logo-stacked.png  #   full stacked lockup (schema.org logo)
+│   ├── PAV.png                # legacy logo, superseded by public/brand/
 │   ├── favicon.png · apple-touch-icon.png
 │   └── assets/                # product imagery (roofing, mixx, gutters, …)
 ├── src/
