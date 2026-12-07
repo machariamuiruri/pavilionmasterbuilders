@@ -1,0 +1,101 @@
+name: CI
+
+# deploy.yml only runs on pushes to main, so until now nothing checked a change
+# until it was already live. This runs the same build and the same output checks
+# against a pull request, before anyone merges it.
+on:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+# A new push to the same PR makes the previous run irrelevant, so stop it and
+# save the runner. The opposite of deploy.yml, where a cancelled run could leave
+# public_html half-written.
+#
+# Deliberately no `push:` trigger. A branch in this repo with a PR open would
+# match both events and build everything twice, and deploy.yml already covers
+# main. Use the Actions tab's "Run workflow" for a branch with no PR yet.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and check output
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 20
+          cache: npm
+
+      - run: npm ci
+
+      # PUBLIC_WEB3FORMS_KEY is inlined into the HTML at build time. A pull
+      # request from a fork gets no secrets, so this may legitimately be empty;
+      # Contact.astro falls back to a placeholder and the build still succeeds.
+      # The steps below account for that rather than failing an outside
+      # contributor for something they cannot control.
+      - name: Build
+        env:
+          PUBLIC_WEB3FORMS_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
+        run: npm run build
+
+      # Every page carries the GA4 tag because they all render through
+      # BaseLayout.astro. That is a convention, not a guarantee -- a new page
+      # that skipped the layout would ship untracked. Needs no secrets, so it
+      # runs on every pull request including ones from forks.
+      - name: Fail if any page is missing the Google Analytics tag
+        run: |
+          missing=$(find dist -name '*.html' -print0 | xargs -0 grep -L 'G-N9ZD21PHG1' || true)
+          if [ -n "$missing" ]; then
+            echo "::error::These built pages are missing the GA4 tag:"
+            echo "$missing" | sed 's/^/  /'
+            echo "Every page must render through src/layouts/BaseLayout.astro, which carries the tag."
+            exit 1
+          fi
+          echo "GA4 tag present on all $(find dist -name '*.html' | wc -l) pages."
+
+      # The same contact-form assertion deploy.yml makes, minus the parts that
+      # need the live site. Skipped, not failed, when the secret is unavailable:
+      # being unable to check is not the same as having found something wrong.
+      - name: Fail if the contact form is not wired to the configured key
+        env:
+          EXPECTED_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
+        run: |
+          if [ -z "$(printf '%s' "$EXPECTED_KEY" | tr -d '[:space:]')" ]; then
+            echo "::notice::PUBLIC_WEB3FORMS_KEY is not available to this run"
+            echo "(expected for a pull request from a fork), so the contact form"
+            echo "key check is skipped. deploy.yml enforces it before anything ships."
+            exit 0
+          fi
+
+          if grep -rq 'YOUR_WEB3FORMS_ACCESS_KEY' dist/; then
+            echo "::error::Built output still contains the placeholder Web3Forms key."
+            echo "The secret was present, so the form should have been wired to it."
+            exit 1
+          fi
+
+          # Every access_key rendered anywhere in the output, deduplicated.
+          mapfile -t keys < <(grep -rho 'name="access_key" value="[^"]*"' dist/ \
+            | sed 's/.*value="\([^"]*\)".*/\1/' | sort -u)
+
+          if [ "${#keys[@]}" -eq 0 ]; then
+            echo "::error::No access_key field anywhere in dist/ — the contact form did not render one."
+            exit 1
+          fi
+
+          for k in "${keys[@]}"; do
+            if [ "$k" != "$EXPECTED_KEY" ]; then
+              echo "::error::A contact form in dist/ carries a key that is not PUBLIC_WEB3FORMS_KEY."
+              echo "Most likely a key was hardcoded in a component instead of read from the env var."
+              exit 1
+            fi
+          done
+
+          echo "Contact form wired to the configured Web3Forms key (${#keys[@]} distinct key checked)."
