@@ -37,13 +37,13 @@ export const products = [
   {
     tag: "Decorative Finish",
     img: "/assets/mixx-cement/finishes/designer-wall-bedroom.jpeg",
-    alt: "Mixx decorative cement",
+    alt: "A bedroom wall finished in Mixx decorative micro-cement",
     title: "Mixx Cement",
     slug: "mixx-cement",
     link: "/products/mixx-cement/",
     cta: "View Details",
-    desc: "\u201cCement with Style\u201d \u2014 decorative micro-cement that gives a Venetian-plaster look on walls, floors, worktops and even over existing tiles.",
-    features: ["Indoor, outdoor, wet & dry", "24 designer colours", "Easy two-coat application"],
+    desc: "Seamless micro-cement walls, floors and showers, laid over your existing tiles with no demolition.",
+    features: ["Over existing tiles", "Showers & wet areas", "24 colours, see them in Nairobi"],
   },
   {
     tag: "Roofing",

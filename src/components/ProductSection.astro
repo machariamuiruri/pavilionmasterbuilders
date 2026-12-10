@@ -6,7 +6,8 @@
 //                 fit: 'contain'   show the whole image on a light panel
 //                                  (tile strips) instead of cropping it
 //   spec-table    collapsible: 'Label'  start closed behind that label
-//   split         image beside a heading, intro and checklist
+//   split         image beside a heading, intro and checklist; cta?: {href, label}
+//   gallery       more?: {href, label} adds a link under the photos
 // A feature-grid item may carry swatches: [{name, img}], shown as colour chips
 // with their names under the card text.
 const { block, alt = false } = Astro.props;
@@ -99,6 +100,9 @@ const gridClass = [
             <li><span class="pbenefit-check">✓</span><span>{it}</span></li>
           ))}
         </ul>
+        {block.cta && (
+          <a class="btn-primary psplit-cta" href={block.cta.href} target={block.cta.href.startsWith('http') ? '_blank' : undefined} rel={block.cta.href.startsWith('http') ? 'noopener' : undefined}>{block.cta.label}</a>
+        )}
       </div>
     </div>
   </section>
@@ -180,6 +184,7 @@ const gridClass = [
           return <div class="pgallery-item"><img src={src} alt={alt} loading="lazy" /></div>;
         })}
       </div>
+      {block.more && <p class="pgallery-more"><a href={block.more.href}>{block.more.label} <span aria-hidden="true">&rarr;</span></a></p>}
     </div>
   </section>
 )}

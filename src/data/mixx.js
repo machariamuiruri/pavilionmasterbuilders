@@ -5,7 +5,7 @@ export const finishes = [
     title: "Designer Wall",
     sub: "Interior Wall",
     desc: "Applies to newly plastered or painted walls, countertops and ceilings \u2014 even wet areas like showers. Complete film thickness 1.4\u20131.6mm.",
-    spec: "<strong>12.5kg Plaster + 5L Binder = 35 sqm</strong> (2 coats). Seal with 2 coats Silly Seal; add Supreme Seal for wet areas.",
+    spec: "<strong>12.5kg Plaster + 5L Binder = 17.5 m² at 2 coats</strong>. Seal with 2 coats Silly Seal; add Supreme Seal for wet areas.",
   },
   {
     img: "/assets/mixx-cement/finishes/easy-floor.jpeg",
@@ -13,7 +13,7 @@ export const finishes = [
     title: "Easy Floor",
     sub: "Interior Floor",
     desc: "For tiled floors, new screed or previously coated floors. Hard-wearing with a complete film thickness of 1.4\u20131.8mm.",
-    spec: "<strong>12.5kg Plaster + 5L Binder = 35 sqm</strong> (2 coats). Seal with 2 coats Serious Seal; add Supreme Seal for wet areas.",
+    spec: "<strong>12.5kg Plaster + 5L Binder = 17.5 m² at 2 coats</strong>. Seal with 2 coats Serious Seal; add Supreme Seal for wet areas.",
   },
   {
     img: "/assets/mixx-cement/finishes/outdoor-plaster.jpeg",
