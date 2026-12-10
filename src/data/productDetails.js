@@ -103,9 +103,9 @@ export const productDetails = {
     title: 'Light Gauge Steel',
     tag: 'Alternative Build',
     tagline: 'FRAMECAD\u00ae light gauge steel \u2014 intelligent, automated framing for speed, precision and sustainability.',
-    metaDescription: 'FRAMECAD\u00ae light gauge steel framing in Kenya \u2014 faster, precise and sustainable construction. Get a free LGS project quote from Pavilion Master Builders.',
+    metaDescription: 'FRAMECAD\u00ae light gauge steel framing in Kenya \u2014 faster, precise and sustainable construction. Get a free light gauge steel quote from Pavilion Master Builders.',
     heroImage: '/assets/light-gauge-steel/lgs-04.jpeg',
-    intro: 'Pavilion Master Builders has partnered with FRAMECAD\u00ae to provide light gauge steel (LGS) \u2014 an innovative building solution that meets the growing demand for alternative construction. We leverage world-class technology for intelligent, automated steel-frame design and manufacturing that delivers unparalleled project efficiency. Our automated production and pre-assembled panels significantly reduce on-site labour and construction time, while software-driven precision eliminates human error and material waste, delivering frames with superior strength and durability.',
+    intro: 'Pavilion Master Builders has partnered with FRAMECAD\u00ae to provide light gauge steel \u2014 an innovative building solution that meets the growing demand for alternative construction. We leverage world-class technology for intelligent, automated steel-frame design and manufacturing that delivers unparalleled project efficiency. Our automated production and pre-assembled panels significantly reduce on-site labour and construction time, while software-driven precision eliminates human error and material waste, delivering frames with superior strength and durability.',
     highlights: [
       { icon: 'fa-bolt', title: 'Up to 40% Faster', desc: 'Pre-assembled panels cut on-site time.' },
       { icon: 'fa-bullseye', title: 'Precision', desc: 'Software-driven, near-zero material waste.' },
@@ -113,11 +113,11 @@ export const productDetails = {
       { icon: 'fa-shapes', title: 'Versatile', desc: 'Commercial, residential, modular & industrial.' },
     ],
     faqs: [
-      { q: 'What is light gauge steel (LGS) construction?', a: 'Light gauge steel construction uses FRAMECAD®-engineered steel trusses, wall panels and floor joists, designed by software and pre-assembled for fast, precise builds.' },
+      { q: 'What is light gauge steel construction?', a: 'Light gauge steel construction uses FRAMECAD®-engineered steel trusses, wall panels and floor joists, designed by software and pre-assembled for fast, precise builds.' },
       { q: 'How durable is light gauge steel?', a: 'Galvanized light gauge steel resists rust, warping, termites and rot, giving frames superior strength and a longer structural life than timber framing.' },
-      { q: 'Is light gauge steel faster to build with than traditional construction?', a: 'Yes — pre-assembled LGS panels and trusses cut on-site construction time by up to 40% compared with conventional masonry or timber building.' },
+      { q: 'Is light gauge steel faster to build with than traditional construction?', a: 'Yes — pre-assembled light gauge steel panels and trusses cut on-site construction time by up to 40% compared with conventional masonry or timber building.' },
       { q: 'Does light gauge steel rust or attract termites?', a: 'No — galvanized steel is immune to termite damage and, properly coated, resists rust and corrosion far better than untreated timber.' },
-      { q: 'What can light gauge steel be used for?', a: 'LGS suits commercial buildings, residential homes, modular construction and industrial structures, from trusses and wall panels to full floor systems.' },
+      { q: 'What can light gauge steel be used for?', a: 'Light gauge steel suits commercial buildings, residential homes, modular construction and industrial structures, from trusses and wall panels to full floor systems.' },
     ],
     sections: [
       {

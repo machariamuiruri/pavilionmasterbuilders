@@ -85,7 +85,7 @@ export const projects = [
     alt: "Two-storey stone commercial building under construction, with light gauge steel roof trusses being lifted into place",
     category: "Commercial",
     title: "Premium Office Complex",
-    desc: "State-of-the-art commercial development featuring advanced LGS technology and sustainable design practices.",
+    desc: "State-of-the-art commercial development featuring advanced light gauge steel technology and sustainable design practices.",
   },
   {
     img: "/assets/project-showcase/showcase-07.jpeg",
@@ -105,7 +105,7 @@ export const projects = [
 
 export const testimonials = [
   { initials: "SK", name: "Sarah Kimani", role: "Residential - Karen", text: "Pavilion Master Builders transformed our vision into reality. Their professionalism, attention to detail, and timeline management were impeccable. The quality of work exceeded our expectations!" },
-  { initials: "DO", name: "David Omondi", role: "Commercial Director", text: "As a property developer, we needed partners we could trust. PMB's LGS technology cut our construction timeline by 40% while maintaining premium quality standards. Outstanding partnership!" },
+  { initials: "DO", name: "David Omondi", role: "Commercial Director", text: "As a property developer, we needed partners we could trust. PMB's light gauge steel technology cut our construction timeline by 40% while maintaining premium quality standards. Outstanding partnership!" },
   { initials: "GM", name: "Grace Mwangi", role: "Architect", text: "The fibre cement solutions provided perfect aesthetics and durability for our office renovation. Eight months later, everything still looks flawless. Highly recommended for quality construction!" },
 ];
 
