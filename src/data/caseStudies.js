@@ -11,6 +11,7 @@
 // - Light Gauge Steel is always written in full, never "LGS".
 const dir = '/assets/projects/karen-a-frame';
 const kakamega = '/assets/projects/kakamega-shed';
+const toa = '/assets/projects/toa-corporation';
 
 export const caseStudies = [
   {
@@ -95,5 +96,52 @@ export const caseStudies = [
       { src: `${kakamega}/kakamega-shed-finished-interior-view.webp`, alt: 'Looking up at the finished Kakamega shed roof, with green sheets and clear daylight panels' },
     ],
     relatedProducts: ['light-gauge-steel', 'alternative-building'],
+  },
+  {
+    slug: 'toa-corporation-mombasa',
+    title: 'TOA Corporation Office Complex',
+    seoTitle: 'TOA Corporation Mombasa: Light Gauge Steel Offices',
+    sector: 'Commercial',
+    location: 'Mombasa',
+    summary:
+      'A large office complex on the Mombasa waterfront, built in phases over about five months. We designed, supplied and installed the Light Gauge Steel, insulated the walls and clad the buildings in fiber cement boards inside and out.',
+    metaDescription:
+      'A Light Gauge Steel office complex on the Mombasa waterfront for TOA Corporation, with rockwool wall insulation and fiber cement cladding inside and out.',
+    heroImage: `${toa}/toa-corporation-finished-blocks.webp`,
+    shareImage: `${toa}/toa-corporation-share.jpg`,
+    cardImage: `${toa}/toa-corporation-finished-waterfront.webp`,
+    cardAlt: 'The finished TOA Corporation office blocks in Mombasa, white with blue roofs, with the port and the ocean behind',
+    scope: ['Light Gauge Steel design, supply and installation', 'Rockwool wall insulation', 'Fiber cement cladding and eaves'],
+    facts: [
+      { icon: 'fa-location-dot', title: 'Location', desc: 'Mombasa, on the waterfront' },
+      { icon: 'fa-building', title: 'Use', desc: 'Office complex' },
+      { icon: 'fa-calendar-check', title: 'Build Time', desc: 'About 5 months, built in phases' },
+      { icon: 'fa-layer-group', title: 'Our Scope', desc: 'Light Gauge Steel, rockwool wall insulation, and fiber cement boards for internal and external cladding and eaves' },
+    ],
+    intro:
+      'TOA Corporation&rsquo;s office complex sits on the waterfront in Mombasa. It is a very large project, so it was built in phases over about five months. We designed, supplied and installed the <a href="/products/light-gauge-steel/">Light Gauge Steel</a> structure for the office blocks, insulated the walls with rockwool, and clad the buildings inside and out with <a href="/products/fiber-cement/">fiber cement boards</a>, eaves included.',
+    stages: [
+      { img: `${toa}/toa-corporation-setting-out.webp`, title: '1. Setting Out', desc: 'The first Light Gauge Steel wall frames are set out along the slab.' },
+      { img: `${toa}/toa-corporation-assembly-1.webp`, title: '2. Panel Assembly', desc: 'Wall panels are assembled on site from Light Gauge Steel sections.' },
+      { img: `${toa}/toa-corporation-erection-1.webp`, title: '3. Erection', desc: 'The wall frames go up across each block.' },
+      { img: `${toa}/toa-corporation-rockwool-insulation.webp`, title: '4. Insulation', desc: 'Rockwool goes into the walls between the steel studs.' },
+      { img: `${toa}/toa-corporation-external-cladding.webp`, title: '5. Cladding', desc: 'Fiber cement boards clad the walls, outside and in.' },
+      { img: `${toa}/toa-corporation-eaves-2.webp`, title: '6. Eaves', desc: 'The eaves are finished in fiber cement boards too.' },
+      { img: `${toa}/toa-corporation-finished-waterfront.webp`, title: '7. Finished', desc: 'The completed office blocks, with the port and the ocean behind.' },
+    ],
+    gallery: [
+      { src: `${toa}/toa-corporation-panels.webp`, alt: 'Light Gauge Steel sections laid out on site at the TOA Corporation project' },
+      { src: `${toa}/toa-corporation-assembly-2.webp`, alt: 'An installer joining Light Gauge Steel members for a TOA Corporation wall panel' },
+      { src: `${toa}/toa-corporation-assembly-3.webp`, alt: 'Light Gauge Steel wall panels being screwed together on site in Mombasa' },
+      { src: `${toa}/toa-corporation-assembly-4.webp`, alt: 'Close-up of a Light Gauge Steel panel joint being fixed' },
+      { src: `${toa}/toa-corporation-erection-2.webp`, alt: 'Light Gauge Steel wall frames standing on the slab of a TOA Corporation office block' },
+      { src: `${toa}/toa-corporation-erection-3.webp`, alt: 'A Light Gauge Steel stud fixed to the floor slab' },
+      { src: `${toa}/toa-corporation-erection-4.webp`, alt: 'Light Gauge Steel wall framing going up at the TOA Corporation site' },
+      { src: `${toa}/toa-corporation-men-at-work.webp`, alt: 'Installers at work on the TOA Corporation office blocks' },
+      { src: `${toa}/toa-corporation-fiber-cement-boards.webp`, alt: 'Fiber cement boards stacked on site, ready for cladding' },
+      { src: `${toa}/toa-corporation-eaves-1.webp`, alt: 'Fiber cement eaves boards fixed under the roof edge' },
+      { src: `${toa}/toa-corporation-finished-blocks.webp`, alt: 'The finished TOA Corporation office blocks, white with blue trim' },
+    ],
+    relatedProducts: ['light-gauge-steel', 'fiber-cement', 'alternative-building'],
   },
 ];
