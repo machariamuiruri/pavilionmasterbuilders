@@ -54,7 +54,7 @@ export const products = [
     link: "/products/decra-roofing/",
     cta: "View Details",
     desc: "Genuine DECRA\u00ae stone-coated steel roofing in six profiles \u2014 Heritage, Shingle, Milano, Shake and Fortiza. Lightweight yet built to last for generations.",
-    features: ["50+ year lifespan", "Rust, UV & corrosion resistant", "Full range of profiles & colours"],
+    features: ["30-year lifespan", "Rust, UV & corrosion resistant", "Full range of profiles & colours"],
   },
   {
     tag: "Boards & Cladding",

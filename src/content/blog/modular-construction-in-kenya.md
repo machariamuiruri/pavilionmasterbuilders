@@ -73,7 +73,7 @@ tiles](/products/decra-roofing/) are steel tiles with a stone chip surface, and 
 fit most often in Kenya.
 
 The appeal is simple. They are light, so they suit a steel frame and do not load the
-structure. They are weatherproof. And they are built to last fifty years and more.
+structure. They are weatherproof. And they are built to last thirty years.
 
 Inside, [Mixx decorative micro-cement](/products/mixx-cement/) gives walls and floors a
 smooth, seamless finish with no tiles and no grout lines. It goes over the same fiber
