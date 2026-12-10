@@ -47,14 +47,14 @@ export const navLinks = [
   { label: "About", href: "/about/" },
   {
     label: "Solutions", href: "/#products", dropdown: [
-      { label: "Decra Roofing", href: "/products/decra-roofing/" },
       { label: "Light Gauge Steel", href: "/products/light-gauge-steel/" },
+      { label: "A-Frame Structures", href: "/products/a-frame-structures/" },
+      { label: "Alternative Building", href: "/products/alternative-building/" },
       { label: "Mixx Cement", href: "/products/mixx-cement/" },
+      { label: "Decra Roofing", href: "/products/decra-roofing/" },
       { label: "Fiber Cement", href: "/products/fiber-cement/" },
       { label: "UPVC Gutters", href: "/products/upvc-gutters/" },
       { label: "Rust Converter", href: "/products/rust-converter/" },
-      { label: "Alternative Building", href: "/products/alternative-building/" },
-      { label: "A-Frame Structures", href: "/products/a-frame-structures/" },
       { label: "Re-roofing & Cleaning", href: "/products/reroofing-cleaning/" },
     ],
   },

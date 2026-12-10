@@ -9,11 +9,10 @@ import { products } from '../../data/products.js';
 // which was still serving the old WordPress /shop/ and /services/ URLs with
 // nothing current to redirect them to.
 //
-// The homepage grid deliberately leaves A-Frame out (it has its own section, see
-// AFrame.astro), so `products` is eight cards, not nine. A directory page that
-// silently omitted one of its own children would be worse than no page at all,
-// so this walks productOrder -- the list the routes are actually built from --
-// and falls back to productDetails for anything with no homepage card. A product
+// A directory page that silently omitted one of its own children would be worse
+// than no page at all, so this walks productOrder -- the list the routes are
+// actually built from -- rather than the homepage `products` cards, and falls
+// back to productDetails for anything with no homepage card. A product
 // added to productOrder later shows up here whether or not it gets a card.
 const cards = productOrder.map((slug) => {
   const card = products.find((product) => product.slug === slug);

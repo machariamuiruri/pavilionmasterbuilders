@@ -618,7 +618,7 @@ export const productDetails = {
 
 // Order for "explore other solutions" and static path generation
 export const productOrder = [
-  'decra-roofing', 'light-gauge-steel', 'mixx-cement', 'fiber-cement',
-  'upvc-gutters', 'rust-converter', 'alternative-building', 'a-frame-structures',
+  'light-gauge-steel', 'a-frame-structures', 'alternative-building', 'mixx-cement',
+  'decra-roofing', 'fiber-cement', 'upvc-gutters', 'rust-converter',
   'reroofing-cleaning',
 ];
