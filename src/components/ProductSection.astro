@@ -1,6 +1,20 @@
 ---
 // Renders one content block of a product page based on its `type`.
+//
+// Options beyond the basics:
+//   feature-grid  cols: 3 | 4      fixed column count instead of auto-fit
+//                 fit: 'contain'   show the whole image on a light panel
+//                                  (tile strips) instead of cropping it
+//   spec-table    collapsible: 'Label'  start closed behind that label
+//   split         image beside a heading, intro and checklist
+// A feature-grid item may carry swatches: [{name, img}], shown as colour chips
+// with their names under the card text.
 const { block, alt = false } = Astro.props;
+const gridClass = [
+  'pfeature-grid',
+  block.cols && `cols-${block.cols}`,
+  block.fit === 'contain' && 'tiles',
+].filter(Boolean).join(' ');
 ---
 {block.type === 'feature-grid' && (
   <section class={`pblock${alt ? ' alt' : ''}`}>
@@ -9,7 +23,7 @@ const { block, alt = false } = Astro.props;
         <h2>{block.heading}</h2>
         {block.intro && <p>{block.intro}</p>}
       </div>
-      <div class="pfeature-grid">
+      <div class={gridClass}>
         {block.items.map((it) => (
           <div class="pfeature-card">
             {it.img
@@ -20,6 +34,14 @@ const { block, alt = false } = Astro.props;
             <div class="pfeature-body">
               <h3>{it.title}</h3>
               {it.desc && <p>{it.desc}</p>}
+              {it.swatches && (
+                <ul class="pchip-list" aria-label={`${it.title} colours`}>
+                  {it.swatches.map((c) => (
+                    <li><img src={c.img} alt={c.name} title={c.name} loading="lazy" width="34" height="34" /></li>
+                  ))}
+                </ul>
+              )}
+              {it.swatches && <p class="pchip-names">{it.swatches.map((c) => c.name).join(' \u00b7 ')}</p>}
               {it.spec && <div class="pfeature-spec">{it.spec}</div>}
             </div>
           </div>
@@ -36,17 +58,52 @@ const { block, alt = false } = Astro.props;
         <h2>{block.heading}</h2>
         {block.intro && <p>{block.intro}</p>}
       </div>
-      <div class="applications-wrap">
-        <table class="applications-table spec-table">
-          <thead><tr>{block.columns.map((c) => <th>{c}</th>)}</tr></thead>
-          <tbody>
-            {block.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
-          </tbody>
-        </table>
+      {block.collapsible ? (
+        <details class="pfaq-item pspec-details">
+          <summary><span class="pspec-summary">{block.collapsible}</span></summary>
+          <div class="applications-wrap pspec-body">
+            <table class="applications-table spec-table">
+              <thead><tr>{block.columns.map((c) => <th>{c}</th>)}</tr></thead>
+              <tbody>
+                {block.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
+              </tbody>
+            </table>
+          </div>
+        </details>
+      ) : (
+        <div class="applications-wrap">
+          <table class="applications-table spec-table">
+            <thead><tr>{block.columns.map((c) => <th>{c}</th>)}</tr></thead>
+            <tbody>
+              {block.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
+            </tbody>
+          </table>
+        </div>
+      )}
+    </div>
+  </section>
+)}
+
+{block.type === 'split' && (
+  <section class={`pblock${alt ? ' alt' : ''}`}>
+    <div class="pblock-inner psplit">
+      <figure class="psplit-media">
+        <img src={block.image} alt={block.imageAlt} loading="lazy" />
+        {block.caption && <figcaption>{block.caption}</figcaption>}
+      </figure>
+      <div class="psplit-body">
+        <h2>{block.heading}</h2>
+        {block.intro && <p class="psplit-intro">{block.intro}</p>}
+        <ul class="pbenefits">
+          {block.items.map((it) => (
+            <li><span class="pbenefit-check">✓</span><span>{it}</span></li>
+          ))}
+        </ul>
       </div>
     </div>
   </section>
 )}
+
 
 {block.type === 'colour' && (
   <section class={`pblock${alt ? ' alt' : ''}`}>

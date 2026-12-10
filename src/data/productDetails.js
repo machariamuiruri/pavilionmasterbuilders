@@ -8,40 +8,126 @@
 //   feature-grid : heading, intro?, items:[{img?|icon?|step?, title, desc?, spec?}]
 //                  `icon` is a Font Awesome 6 solid class name, e.g. 'fa-bolt';
 //                  `step` is a number, rendered as a numbered process stage.
-//   spec-table   : heading, intro?, columns:[], rows:[[]]
+//                  cols?: 3|4 fixes the column count; fit?: 'contain' shows
+//                  whole tile strips on a light panel instead of cropping.
+//                  Items may carry swatches:[{name, img}] (colour chips).
+//   spec-table   : heading, intro?, columns:[], rows:[[]], collapsible?: 'Label'
+//                  (collapsible starts the table closed behind that label)
 //   colour       : heading, intro?, images:[{src, caption?}]
+//   split        : heading, intro?, image, imageAlt, caption?, items:[]
 //   benefits     : heading, intro?, columns?:1|2, items:[]
-//   gallery      : heading?, intro?, images:[]   (src strings or {src,label})
-// Add/emove sections freely — the template renders whatever is present.
+//   gallery      : heading?, intro?, images:[]   (src strings or {src, alt})
+// A product may also set shareImage (JPEG for link previews), ctaHeading and
+// ctaBody. Add or remove sections freely: the template renders what's present.
 // ============================================================================
 
+// Decra colour chips for a profile card: names as printed in the colour guide,
+// images cropped from it into /assets/roofing-decra/colours/.
+const decraColours = (key, names) => names.map((name) => ({
+  name,
+  img: `/assets/roofing-decra/colours/decra-${key}-${name.replace(' (patched)', '').toLowerCase().replace(/ /g, '-')}.webp`,
+}));
+
 export const productDetails = {
+  // Rebuilt Dec 2026 around why to buy genuine Decra from Pavilion, rather than
+  // the brochure. Owner-confirmed: Pavilion is the exclusive genuine Decra
+  // distributor in Kenya and supplies AND installs; genuine tiles carry a DECRA
+  // stamp on the back; Decra's own photos may be used. Always 30 years.
+  // Profile specs and colour names come from the Pavilion Decra colour guide
+  // (/assets/roofing-decra/decra-colour-guide.jpeg).
   'decra-roofing': {
     slug: 'decra-roofing',
     title: 'Decra Roofing',
-    tag: 'Stone-Coated Roofing',
-    tagline: 'Genuine DECRA\u00ae stone-coated steel roofing \u2014 lightweight, elegant, and built to last 30 years.',
-    metaDescription: 'Genuine DECRA\u00ae stone-coated steel roofing in Kenya \u2014 30-year lifespan, lightweight and weatherproof. Request a free quote from Pavilion Master Builders.',
+    tag: 'Exclusive Genuine Decra Distributor',
+    tagline: 'Genuine Decra stone-coated steel roofing, supplied and installed by Kenya\u2019s exclusive Decra distributor, with a 30-year warranty.',
+    metaDescription: 'Genuine Decra roofing in Kenya, supplied and installed by the exclusive Decra distributor. Six profiles, 36 colours, 30-year warranty. Free quote.',
     heroImage: '/assets/roofing-decra/decra-roof-example-01.jpeg',
-    intro: 'Decra roofing tiles are lightweight metal roofing systems coated with natural stone chips for durability and timeless style. First developed in New Zealand in the 1950s as a stronger roofing solution, Decra combines the elegance of classic tiles with modern performance. As a Pavilion Master Builders supply, every tile is #GenuineDecra \u2014 the world\u2019s No.1 stone-coated metal roof tile.',
+    intro: 'Pavilion Master Builders is the exclusive distributor of genuine Decra roofing in Kenya. Decra tiles are pressed from steel and coated in natural stone chips, so you get the look of a classic tile roof at a fraction of the weight, on a roof that resists rust, corrosion and UV. We supply the tiles and our own team installs them, from the site visit to the last ridge cap. Building new? Decra sits well on a <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structure, which we also design and build.',
     highlights: [
-      { icon: 'fa-hourglass-half', title: '30-Year Lifespan', desc: 'Long life with very low maintenance.' },
-      { icon: 'fa-feather', title: 'Lightweight & Strong', desc: 'Reduces structural load without losing strength.' },
-      { icon: 'fa-cloud-sun-rain', title: 'Weatherproof', desc: 'Resists rust, corrosion and UV rays.' },
-      { icon: 'fa-palette', title: 'Style Options', desc: 'Six profiles and a wide range of colours.' },
+      { icon: 'fa-certificate', title: 'Exclusive Distributor', desc: 'Genuine Decra in Kenya comes through us.' },
+      { icon: 'fa-helmet-safety', title: 'Supplied & Installed', desc: 'One team from the quote to the finished roof.' },
+      { icon: 'fa-shield-halved', title: '30-Year Warranty', desc: 'On genuine Decra tiles, fixed with Decra nails.' },
+      { icon: 'fa-feather', title: 'Light Steel Roof', desc: 'About 6kg per m\u00b2, far lighter than concrete tiles.' },
     ],
+    ctaHeading: 'Ready for a Genuine Decra Roof?',
+    ctaBody: 'Tell us about your roof and we\u2019ll arrange a site visit and a free quote.',
     faqs: [
-      { q: 'What is DECRA roofing made of?', a: 'DECRA roofing is lightweight steel roofing coated in natural stone chips, combining the look of traditional tiles with the strength and weight of a steel roof.' },
-      { q: 'How long does DECRA roofing last?', a: 'Genuine DECRA tiles are built for a 30-year lifespan with very low maintenance, backed by the manufacturer’s guarantee.' },
-      { q: 'What is the cost of DECRA roofing in Kenya?', a: 'Cost depends on the profile you choose, your roof’s size and pitch, and the trim and accessories needed to complete the system — request a free quote from Pavilion Master Builders for an accurate price.' },
-      { q: 'Is DECRA roofing suitable for Kenya’s climate?', a: 'Yes — DECRA resists rust, corrosion and UV rays, making it well suited to Kenya’s intense sun and heavy rains.' },
-      { q: 'What DECRA profiles are available?', a: 'Six genuine profiles — Heritage, Shingle, Milano, Shake, Fortiza Tile and Fortiza Shingle — each available in a range of colours.' },
+      { q: 'How can I tell if Decra roofing is genuine?', a: 'Turn a tile over: every genuine Decra tile has the DECRA stamp on the back. In Kenya, genuine Decra comes through Pavilion Master Builders, the exclusive distributor, and only genuine Decra carries the 30-year Decra warranty.' },
+      { q: 'Do you install Decra roofs, or only supply the tiles?', a: 'Both. We supply genuine Decra tiles and accessories, and our own team installs them, so one company is responsible for your roof from the quote to the finished job.' },
+      { q: 'How long does a Decra roof last?', a: 'Genuine Decra tiles are built for a 30-year lifespan with very low maintenance, and are backed by a 30-year warranty.' },
+      { q: 'Can Decra go on a low-pitched roof?', a: 'The Heritage profile can be fitted on roofs pitched from 12\u00b0. The other five profiles need a pitch of at least 15\u00b0.' },
+      { q: 'Is a Decra roof noisy in the rain?', a: 'No. The stone-chip coating softens the sound of rain, so a Decra roof is much quieter than bare metal sheets.' },
+      { q: 'What does a Decra roof cost in Kenya?', a: 'It depends on the profile, the size and pitch of your roof, and the trims and accessories needed to finish it. We visit the site and give you a free, itemised quote.' },
     ],
     sections: [
       {
+        type: 'split',
+        heading: 'Make Sure It\u2019s Genuine Decra',
+        intro: 'Stone-coated tiles that look like Decra are sold all over Kenya. Only genuine Decra comes with the Decra warranty, so check before you buy.',
+        image: '/assets/roofing-decra/profiles/decra-genuine-stamp.webp',
+        imageAlt: 'The DECRA name stamped on the back of a genuine Decra tile',
+        caption: 'The DECRA stamp on the back of every genuine tile',
+        items: [
+          'Turn a tile over: every genuine tile has the DECRA stamp on the back.',
+          'Buy from Pavilion Master Builders, the exclusive distributor of genuine Decra in Kenya.',
+          'Fix it with genuine Decra nails: they are required for the warranty.',
+        ],
+      },
+      {
+        type: 'feature-grid',
+        heading: 'Choose Your Profile and Colour',
+        intro: 'Six genuine Decra profiles, each with its own colour range. Patched colours have a mottled, multi-tone finish.',
+        cols: 3,
+        fit: 'contain',
+        items: [
+          { img: '/assets/roofing-decra/profiles/decra-heritage.webp', title: 'Heritage', desc: 'A classic curved tile, and the one for the lowest roofs: pitches from 12\u00b0.', swatches: decraColours('heritage', ['Garnet', 'Charcoal', 'Burgundy', 'Sage', 'Teak', 'Terracotta', 'Sapphire', 'Cedar', 'Pepper']) },
+          { img: '/assets/roofing-decra/profiles/decra-shingle.webp', title: 'Shingle', desc: 'The layered look of a traditional shingle roof.', swatches: decraColours('shingle', ['Bark', 'Eclipse', 'Portland', 'Sunset', 'Ravine', 'Terracotta', 'Willow', 'Charcoal']) },
+          { img: '/assets/roofing-decra/profiles/decra-milano.webp', title: 'Milano', desc: 'Deep, rounded barrels for a bold Mediterranean roofline.', swatches: decraColours('milano', ['Rosso', 'Burgundy', 'Charcoal']) },
+          { img: '/assets/roofing-decra/profiles/decra-shake.webp', title: 'Shake', desc: 'The rugged texture of split timber shakes.', swatches: decraColours('shake', ['Teak', 'Pepper', 'Charcoal', 'Sage']) },
+          { img: '/assets/roofing-decra/profiles/decra-fortiza-tile.webp', title: 'Fortiza Tile', desc: 'A wider tile with a clean, modern line.', swatches: decraColours('fortiza-tile', ['Dark Grey', 'Red', 'Green', 'Brown']) },
+          { img: '/assets/roofing-decra/profiles/decra-fortiza-shingle.webp', title: 'Fortiza Shingle', desc: 'Wide shingles with a modern, patterned finish.', swatches: decraColours('fortiza-shingle', ['Bruno (patched)', 'Brown', 'Storm (patched)', 'Dark Grey', 'Lava (patched)', 'Red', 'Saffron (patched)', 'Bark (patched)']) },
+        ],
+      },
+      {
+        type: 'feature-grid',
+        heading: 'How It Works With Pavilion',
+        intro: 'One team takes your roof from the first visit to the warranty.',
+        cols: 4,
+        items: [
+          { step: '1', title: 'Site Visit & Quote', desc: 'We measure the roof, help you choose a profile and colour, and send a free quote.' },
+          { step: '2', title: 'Supply', desc: 'Genuine Decra tiles with the foil, nails, ridges, barges, flashings and valleys, all trims in your tile colour.' },
+          { step: '3', title: 'Installation', desc: 'Our own installers fix the tiles, ridges, flashings and valleys.' },
+          { step: '4', title: '30-Year Warranty', desc: 'Your finished genuine Decra roof is covered for 30 years.' },
+        ],
+      },
+      {
         type: 'spec-table',
-        heading: 'Six Genuine Profiles',
-        intro: 'Choose the profile that suits your architecture \u2014 every one carries the genuine Decra guarantee.',
+        heading: 'Decra, Mabati or Concrete Tiles?',
+        intro: 'How a genuine Decra roof compares with the two most common roofs in Kenya.',
+        columns: ['', 'Genuine Decra', 'Mabati Sheets', 'Concrete Tiles'],
+        rows: [
+          ['Weight', 'About 6kg per m\u00b2', 'Very light', 'Heavy: around 40\u201350kg per m\u00b2'],
+          ['Rain noise', 'Quiet: the stone chips soften the sound', 'Loud in heavy rain', 'Quiet'],
+          ['Look', 'Tile look, in six profiles', 'Sheet look', 'Tile look'],
+          ['Breakage', 'Steel tiles do not crack', 'Can dent', 'Can crack when walked on'],
+          ['Roof structure', 'Light timber or Light Gauge Steel', 'Light timber or Light Gauge Steel', 'Heavier trusses for the extra weight'],
+          ['Warranty', '30 years on genuine Decra', 'Depends on brand and gauge', 'Depends on the manufacturer'],
+        ],
+      },
+      {
+        type: 'gallery',
+        heading: 'Genuine Decra Roofs',
+        images: [
+          { src: '/assets/roofing-decra/decra-roof-example-01.jpeg', alt: 'A house with a dark genuine Decra stone-coated steel roof' },
+          { src: '/assets/roofing-decra/decra-roof-example-02.jpeg', alt: 'Close-up of red genuine Decra tiles' },
+          { src: '/assets/roofing-decra/decra-roof-example-03.jpeg', alt: 'A two-storey house roofed in red genuine Decra tiles' },
+          { src: '/assets/roofing-decra/decra-roof-example-04.jpeg', alt: 'A building with a steep genuine Decra shingle roof' },
+        ],
+      },
+      {
+        type: 'spec-table',
+        heading: 'Full Specifications',
+        collapsible: 'Show sizes, weights and minimum pitch for every profile',
         columns: ['Profile', 'Overall Length', 'Length of Cover', 'Cover Width', 'Weight / m\u00b2', 'Min. Pitch'],
         rows: [
           ['Heritage', '1320mm', '1260mm', '370mm', '6.4kg', '12\u00b0'],
@@ -52,52 +138,8 @@ export const productDetails = {
           ['Fortiza Shingle', '1330mm', '1245mm', '400mm', '5.8kg', '15\u00b0'],
         ],
       },
-      {
-        type: 'colour',
-        heading: 'Colour Range',
-        intro: 'Genuine Decra colours across every profile \u2014 from Heritage and Shingle to the Fortiza range.',
-        images: [{ src: '/assets/roofing-decra/decra-colour-guide.jpeg', caption: 'The Pavilion Master Builders guide to genuine Decra colours' }],
-      },
-      {
-        type: 'benefits',
-        heading: 'Why Decra',
-        columns: 2,
-        items: [
-          'Lightweight yet strong \u2014 reduces structural load',
-          'Resistant to rust, corrosion and UV rays',
-          'Long 30-year lifespan with very low maintenance',
-          'Eco-friendly stone-coated steel',
-          'Wide variety of colours and styles',
-          'Genuine #GenuineDecra quality and warranty',
-        ],
-      },
-      {
-        type: 'benefits',
-        heading: 'Complete the System',
-        intro: 'Remember to order your trim and accessories \u2014 all supplied in your tile colour.',
-        columns: 2,
-        items: [
-          'Decra Foil & Nails (required for warranty)',
-          'Barrel Trim & Barrel End',
-          'Box Barge & Ridge Hip',
-          'Side Flashing & Valley',
-          'Flat Sheet & Touch-up Kit',
-          'Rainwater Gutter System',
-        ],
-      },
-      {
-        type: 'gallery',
-        heading: 'In the Field',
-        images: [
-          '/assets/roofing-decra/decra-roof-example-01.jpeg',
-          '/assets/roofing-decra/decra-roof-example-02.jpeg',
-          '/assets/roofing-decra/decra-roof-example-03.jpeg',
-          '/assets/roofing-decra/decra-roof-example-04.jpeg',
-        ],
-      },
     ],
   },
-
   // DRS facts all come from Pavilion's DRS Roofing Tiles brochure (Dec 2026).
   // Product shots are cropped from it; the brochure's estate and cover photos
   // are not ours, so the page uses our own Nairobi housing roofs instead.
