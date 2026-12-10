@@ -9,7 +9,8 @@
 
 import { getCollection } from 'astro:content';
 import { productDetails } from '../data/productDetails.js';
-import { stats, services, whyChoose, testimonials, projects } from '../data/site.js';
+import { stats, services, whyChoose, testimonials } from '../data/site.js';
+import { caseStudies } from '../data/caseStudies.js';
 import { publishedPosts, slugify, squash, stripMarkdown } from '../utils/blog.js';
 
 // Keys holding paths, ids or emoji rather than prose. Indexing them would put
@@ -45,6 +46,7 @@ const textOf = (value) => squash(collectText(value, []).join(' '));
 // with the search term — "roof" put "Roofing articles" above "Decra Roofing".
 const WEIGHT = {
   product: 1,
+  project: 0.95,
   post: 0.95,
   home: 0.7,
   section: 0.5,
@@ -68,6 +70,27 @@ export async function GET() {
       w: WEIGHT.product,
     });
   }
+
+  // Project case studies
+  for (const project of caseStudies) {
+    docs.push({
+      u: `/projects/${project.slug}/`,
+      t: project.title,
+      k: project.sector,
+      d: project.summary,
+      b: textOf({ location: project.location, intro: project.intro, facts: project.facts, stages: project.stages }),
+      w: WEIGHT.project,
+    });
+  }
+
+  docs.push({
+    u: '/projects/',
+    t: 'Our Projects',
+    k: 'Section',
+    d: 'Real builds, photographed on site, with build times and the solutions used.',
+    b: caseStudies.map((project) => `${project.title} ${project.sector} ${project.location}`).join(' '),
+    w: WEIGHT.section,
+  });
 
   // Blog posts
   const posts = publishedPosts(await getCollection('blog'));
@@ -131,13 +154,13 @@ export async function GET() {
   });
 
   // The homepage carries content that lives nowhere else — the stats, the
-  // testimonials, the service list and the project showcase.
+  // testimonials and the service list. Projects have their own pages above.
   docs.push({
     u: '/',
     t: 'Pavilion Master Builders',
     k: 'Home',
     d: 'Sustainable building solutions across East Africa — roofing, light gauge steel, decorative cement, cladding and more.',
-    b: textOf({ stats, services, whyChoose, testimonials, projects }),
+    b: textOf({ stats, services, whyChoose, testimonials }),
     w: WEIGHT.home,
   });
 

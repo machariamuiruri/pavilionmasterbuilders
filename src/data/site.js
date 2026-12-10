@@ -58,7 +58,7 @@ export const navLinks = [
       { label: "Re-roofing & Cleaning", href: "/products/reroofing-cleaning/" },
     ],
   },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/projects/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -74,33 +74,6 @@ export const services = [
   "Decra Roofing", "Light Gauge Steel", "Mixx Cement", "Fiber Cement Boards",
   "UPVC Gutters", "Rust Converter (Neutrarust)", "Alternative Building",
   "A-Frame Structures", "Re-roofing & Roof Cleaning", "General Enquiry",
-];
-
-// Photos live in public/assets/, like every other image on the site. These
-// three previously pointed at /wp-content/uploads/ on the old WordPress install
-// — files the Astro build does not produce and the deploy does not manage.
-export const projects = [
-  {
-    img: "/assets/project-showcase/showcase-01.jpeg",
-    alt: "Two-storey stone commercial building under construction, with light gauge steel roof trusses being lifted into place",
-    category: "Commercial",
-    title: "Premium Office Complex",
-    desc: "State-of-the-art commercial development featuring advanced light gauge steel technology and sustainable design practices.",
-  },
-  {
-    img: "/assets/project-showcase/showcase-07.jpeg",
-    alt: "Completed two-storey private home at dusk, finished in white render with a dark tiled roof",
-    category: "Residential",
-    title: "Luxury Residential Estate",
-    desc: "Elegant residential community with premium finishes, Decra roofing systems, and modern architectural design.",
-  },
-  {
-    img: "/assets/project-showcase/showcase-08.jpeg",
-    alt: "Broad micro-cement entrance steps leading to a timber front door, finished as one seamless surface",
-    category: "Finishes",
-    title: "Seamless Micro-Cement Entrance",
-    desc: "Entrance steps and landing finished in Mixx micro-cement — one continuous surface with no tiles, joints or grout lines to weather.",
-  },
 ];
 
 export const testimonials = [
