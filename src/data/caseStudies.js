@@ -9,9 +9,12 @@
 //   shown -- it is never a card image, a hero or the share image.
 // - Facts (build time, scope) come from the projects team, not from guesses.
 // - Light Gauge Steel is always written in full, never "LGS".
+// - Some clients must not be named at all. Give those projects a generic title,
+//   slug, alt text and image file names (e.g. "Nairobi Housing Development").
 const dir = '/assets/projects/karen-a-frame';
 const kakamega = '/assets/projects/kakamega-shed';
 const toa = '/assets/projects/toa-corporation';
+const housing = '/assets/projects/nairobi-housing';
 
 export const caseStudies = [
   {
@@ -143,5 +146,53 @@ export const caseStudies = [
       { src: `${toa}/toa-corporation-finished-blocks.webp`, alt: 'The finished TOA Corporation office blocks, white with blue trim' },
     ],
     relatedProducts: ['light-gauge-steel', 'fiber-cement', 'alternative-building'],
+  },
+  {
+    slug: 'nairobi-housing-development',
+    title: 'Nairobi Housing Development',
+    seoTitle: 'Nairobi Housing: Light Gauge Steel Roofs and DRS Tiles',
+    sector: 'Residential',
+    location: 'Nairobi',
+    summary:
+      'A housing development of three- and four-bedroom houses in Nairobi. We built the Light Gauge Steel roof structure and supplied the DRS stone-coated roofing tiles on every house, at about 21 days per roof.',
+    metaDescription:
+      'Light Gauge Steel roofs with DRS stone-coated tiles for a Nairobi housing development of three- and four-bedroom houses, at about 21 days per roof.',
+    heroImage: `${housing}/nairobi-housing-finished-row.webp`,
+    shareImage: `${housing}/nairobi-housing-share.jpg`,
+    cardImage: `${housing}/nairobi-housing-finished-house.webp`,
+    cardAlt: 'Finished two-storey houses in a Nairobi housing development, with red stone-coated steel roof tiles',
+    scope: ['Light Gauge Steel roof structure', 'DRS stone-coated roofing tiles', 'About 21 days per roof'],
+    facts: [
+      { icon: 'fa-location-dot', title: 'Location', desc: 'Nairobi' },
+      { icon: 'fa-house', title: 'Use', desc: 'Housing development of three- and four-bedroom houses' },
+      { icon: 'fa-calendar-check', title: 'Build Time', desc: 'About 21 days per roof, from steel delivery to tiles, fascia boards and gutters' },
+      { icon: 'fa-layer-group', title: 'Our Scope', desc: 'Light Gauge Steel roof structure and DRS stone-coated roofing tiles, on every house' },
+    ],
+    intro:
+      'This housing development in Nairobi is made up of three- and four-bedroom houses, built in phases. The walls are block; the roofs are ours. On every house we built the <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structure and supplied the DRS stone-coated steel roofing tiles, made by Longbow International in England and backed by a 40-year transferable warranty. Each roof takes about 21 days, from delivery of the steel to the tiles, fascia boards and gutters.',
+    stages: [
+      { img: `${housing}/nairobi-housing-truss-assembly-1.webp`, title: '1. Truss Assembly', desc: 'Light Gauge Steel trusses are assembled on the ground beside the houses.' },
+      { img: `${housing}/nairobi-housing-labelled-truss-joint.webp`, title: '2. Screw-Fixed Joints', desc: 'Every member is labelled, and the joints are screw-fixed.' },
+      { img: `${housing}/nairobi-housing-fixing-wall-plate.webp`, title: '3. Wall Plate', desc: 'A steel wall plate is fixed along the top of the block walls.' },
+      { img: `${housing}/nairobi-housing-truss-lifting.webp`, title: '4. Lifting', desc: 'Each truss is lifted up onto the walls.' },
+      { img: `${housing}/nairobi-housing-truss-erection.webp`, title: '5. Erection', desc: 'The trusses are stood up and fixed in place.' },
+      { img: `${housing}/nairobi-housing-trusses-erected.webp`, title: '6. Roof Structure', desc: 'The full Light Gauge Steel roof structure, ready for tiles.' },
+      { img: `${housing}/nairobi-housing-finished-house.webp`, title: '7. Finished', desc: 'DRS stone-coated tiles, fascia boards and gutters complete the roof.' },
+    ],
+    gallery: [
+      { src: `${housing}/nairobi-housing-truss-assembly-2.webp`, alt: 'Light Gauge Steel trusses laid out for assembly on site in Nairobi' },
+      { src: `${housing}/nairobi-housing-screw-joining.webp`, alt: 'Screw-fixed joint on a Light Gauge Steel roof truss' },
+      { src: `${housing}/nairobi-housing-walls-before-trusses.webp`, alt: 'Block-built houses waiting for their roofs while trusses are assembled' },
+      { src: `${housing}/nairobi-housing-site-supervision.webp`, alt: 'Pavilion site supervisor checking the roof work' },
+      { src: `${housing}/nairobi-housing-truss-beside-house.webp`, alt: 'An assembled Light Gauge Steel truss standing beside a house, ready to lift' },
+      { src: `${housing}/nairobi-housing-truss-lifted.webp`, alt: 'A Light Gauge Steel truss lifted onto the top of the walls' },
+      { src: `${housing}/nairobi-housing-truss-from-inside.webp`, alt: 'Looking up through the house at a newly fixed truss' },
+      { src: `${housing}/nairobi-housing-trusses-erected-inside.webp`, alt: 'The completed Light Gauge Steel roof structure seen from inside' },
+      { src: `${housing}/nairobi-housing-finished-row.webp`, alt: 'A row of finished houses with red stone-coated steel roofs' },
+      { src: `${housing}/nairobi-housing-finished-row-next-to-site.webp`, alt: 'Finished houses from the previous phase, next to the current site' },
+      { src: `${housing}/nairobi-housing-finished-row-behind-fence.webp`, alt: 'Finished houses behind the site fence' },
+      { src: `${housing}/nairobi-housing-finished-rows-towards-gate.webp`, alt: 'Rows of finished houses with stone-coated steel roofs' },
+    ],
+    relatedProducts: ['light-gauge-steel'],
   },
 ];
