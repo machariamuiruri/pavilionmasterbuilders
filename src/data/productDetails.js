@@ -1,3 +1,5 @@
+import { whatsapp } from './site.js';
+
 // ============================================================================
 // Product detail content. One entry per product, keyed by slug.
 // Each page is generated from this file by src/pages/products/[slug].astro,
@@ -26,6 +28,13 @@
 const decraColours = (key, names) => names.map((name) => ({
   name,
   img: `/assets/roofing-decra/colours/decra-${key}-${name.replace(' (patched)', '').toLowerCase().replace(/ /g, '-')}.webp`,
+}));
+
+// Mixx colour chips for a finish card: names as printed on the Pavilion colour
+// charts (Vogue Green is printed "Vouge"), images cropped from them.
+const mixxColours = (range, names) => names.map((name) => ({
+  name,
+  img: `/assets/mixx-cement/colours/mixx-${range}-${name.toLowerCase().replace(/ /g, '-')}.webp`,
 }));
 
 export const productDetails = {
@@ -321,77 +330,109 @@ export const productDetails = {
     ],
   },
 
+  // Rebuilt Dec 2026 around redoing rooms over existing tiles, with Pavilion's
+  // own installers and showroom, instead of the manufacturer's sales copy.
+  // Owner-confirmed: one 12.5kg bag + 5L binder covers 17.5 m² at two coats
+  // (35 m² is one coat); Pavilion installs AND sells for DIY; application
+  // training is planned for 2027 (a plan: no dates); the non-Pavilion Mixx
+  // photos are used with permission; the showcase job is "a bathroom in
+  // Garden Estate, Nairobi". Colour names come from the three Pavilion charts.
   'mixx-cement': {
     slug: 'mixx-cement',
     title: 'Mixx Cement',
-    tag: 'Decorative Finish',
-    tagline: 'Cement with Style \u2014 decorative micro-cement with the look of Venetian plaster, at a fraction of the cost.',
-    metaDescription: 'Mixx decorative micro-cement in Kenya \u2014 Venetian plaster looks for walls and floors at a fraction of the cost. Request a free quote today.',
-    heroImage: '/assets/mixx-cement/finishes/designer-wall-bedroom.jpeg',
-    intro: 'Mixx delivers the effect of Venetian plaster \u2014 a complicated, expensive, high-skill finish \u2014 with a low-cost, easy-to-apply product. While competitor products need many components, Mixx is simply one bag of cement powder and one bottle of binder, mixed 1:1, followed by a sealer. It can be applied to walls, floors, worktops and even over existing tiles, indoors or out, in wet or dry areas. Designed for Africa, water-based and classed as non-hazardous.',
+    tag: 'Decorative Micro-Cement',
+    tagline: 'Seamless micro-cement walls, floors and showers, laid over your existing tiles. Applied by our own installers, or supplied for you to apply.',
+    metaDescription: 'Mixx micro-cement in Kenya: seamless walls, floors and showers over existing tiles, no demolition. Applied by us or sold for DIY. See samples in Nairobi.',
+    heroImage: '/assets/blog/almasi-woods-shower/curved-shower-wall.jpg',
+    intro: 'Mixx is a decorative micro-cement: a thin, hand-trowelled coat that turns walls, floors, showers and worktops into one seamless surface, with no grout lines. Because it goes straight over existing tiles, plaster or screed, a dated bathroom or kitchen can be transformed without demolition, rubble or weeks of disruption. Pavilion Master Builders\u2019 own installers apply it, or we can supply everything for you to apply yourself. One 12.5kg bag with 5 litres of Neutral Binder covers about 17.5 m\u00b2 at the standard two coats.',
     highlights: [
-      { icon: 'fa-palette', title: '24 Designer Colours', desc: 'Across three finish ranges.' },
-      { icon: 'fa-droplet', title: 'Wet & Dry', desc: 'Indoor, outdoor, showers, worktops.' },
-      { icon: 'fa-layer-group', title: 'Over Existing Tiles', desc: 'Applies over most surfaces.' },
-      { icon: 'fa-circle-check', title: 'Non-Hazardous', desc: 'Water-based and easy to apply.' },
+      { icon: 'fa-layer-group', title: 'Over Existing Tiles', desc: 'No demolition and no rubble to clear.' },
+      { icon: 'fa-calendar-check', title: 'Days, Not Weeks', desc: 'Our Garden Estate shower room took four days.' },
+      { icon: 'fa-shower', title: 'Showers & Wet Areas', desc: 'Sealed with Supreme Seal for daily water.' },
+      { icon: 'fa-palette', title: '24 Colours', desc: 'Across wall, floor and outdoor ranges.' },
     ],
+    ctaHeading: 'Ready to Redo a Room With Mixx?',
+    ctaBody: 'Send us photos of the space, or visit our Vision Plaza showroom, and we\u2019ll quote for your surfaces.',
     faqs: [
-      { q: 'What is Mixx Cement?', a: 'Mixx Cement is a decorative micro-cement finish — one bag of cement powder and one bottle of binder, mixed 1:1 — that creates a Venetian-plaster look on walls, floors and worktops.' },
-      { q: 'Can Mixx Cement be applied over existing tiles?', a: 'Yes — Mixx can be applied directly over most existing surfaces, including tiles, without the cost and mess of demolition.' },
-      { q: 'Is Mixx Cement suitable for wet areas like bathrooms and showers?', a: 'Yes — Mixx is water-based and non-hazardous, and is designed for wet and dry areas alike, including showers, when finished with the correct sealer.' },
-      { q: 'How many colours does Mixx Cement come in?', a: 'Mixx is available in 24 designer colours across its three finishes — Designer Wall, Easy Floor and Outdoor Plaster.' },
-      { q: 'Is Mixx Cement suitable for outdoor use?', a: 'Yes — the Outdoor Plaster finish is formulated specifically for exterior surfaces, with a durable, mottled, weatherproof appearance.' },
+      { q: 'Can Mixx go over existing tiles?', a: 'Yes. Mixx goes directly over sound existing tiles, plaster or screed, so there is no demolition or rubble. Cracked, loose or moving surfaces must be repaired first, because a cement-based finish follows what is underneath it.' },
+      { q: 'Can Mixx be used in a shower?', a: 'Yes. Showers and other wet areas get an extra coat of Supreme Seal, a two-part polyurethane sealer made for surfaces that are regularly exposed to water.' },
+      { q: 'How much does Mixx cost per m\u00b2?', a: 'It depends on the surface, its condition, the finish and whether it is a wet area that needs Supreme Seal. As a guide, one 12.5kg bag with 5 litres of Neutral Binder covers about 17.5 m\u00b2 at two coats, and there is usually no demolition to pay for. Send us photos and rough measurements for an accurate quote.' },
+      { q: 'Does Mixx crack?', a: 'Mixx is applied in thin coats with Neutral Binder, which improves its flexibility and limits shrinkage as it dries. Cracks in the surface underneath must be repaired before application, which is why preparation and an experienced installer matter as much as the product.' },
+      { q: 'How do you clean Mixx?', a: 'Wipe it with warm water and a mild, pH-neutral cleaner using a soft cloth or mop. Avoid scouring pads, abrasive powders and strong acidic or bleach-based cleaners, which wear down the sealer.' },
+      { q: 'Can I buy Mixx and apply it myself?', a: 'Yes. We sell Mixx plaster, Neutral Binder and every sealer for DIY projects, and can advise on the right finish and quantities. Hands-on application training is planned for 2027; ask us to let you know when dates are set.' },
     ],
     sections: [
       {
-        type: 'feature-grid',
-        heading: 'The Finishes',
-        items: [
-          { img: '/assets/mixx-cement/finishes/designer-wall.jpeg', title: 'Designer Wall', desc: 'For interior walls, countertops and ceilings \u2014 even wet areas. Film thickness 1.4\u20131.6mm.', spec: '12.5kg + 5L Binder = 35 sqm \u00b7 Seal with Silly Seal' },
-          { img: '/assets/mixx-cement/finishes/easy-floor.jpeg', title: 'Easy Floor', desc: 'For tiled floors, new screed or previously coated floors. Film thickness 1.4\u20131.8mm.', spec: '12.5kg + 5L Binder = 35 sqm \u00b7 Seal with Serious Seal' },
-          { img: '/assets/mixx-cement/finishes/outdoor-plaster.jpeg', title: 'Outdoor Plaster', desc: 'A durable external coat with a beautiful mottled appearance.', spec: '25kg + 9L Water, no binder \u00b7 Seal with Silly Seal' },
-        ],
-      },
-      {
-        type: 'colour',
-        heading: 'Designer Colour Range',
-        intro: '24 curated colours across the three finishes \u2014 from Wish List and Cutting Edge to Wet Cement and Bone.',
+        type: 'gallery',
+        heading: 'Our Work: A Garden Estate Bathroom',
+        intro: 'Our installers took a bathroom in Garden Estate, Nairobi, from bare plaster to a seamless Mixx shower room, floor and vanity in four days.',
         images: [
-          { src: '/assets/mixx-cement/colour-charts/designer-wall-colours.jpeg', caption: 'Designer Wall' },
-          { src: '/assets/mixx-cement/colour-charts/easy-floor-colours.jpeg', caption: 'Easy Floor' },
-          { src: '/assets/mixx-cement/colour-charts/outdoor-plaster-colours.jpeg', caption: 'Outdoor Plaster' },
+          { src: '/assets/blog/almasi-woods-shower/curved-shower-wall.jpg', alt: 'A curved shower wall finished in seamless Mixx Cement, in a bathroom in Garden Estate, Nairobi' },
+          { src: '/assets/blog/almasi-woods-shower/shower-floor-drain.jpg', alt: 'The Mixx Cement shower floor falling to a stainless-steel drain, with no grout lines' },
+          { src: '/assets/blog/almasi-woods-shower/vanity-tile-insets.jpg', alt: 'A built-in Mixx Cement vanity with small hand-painted tile insets' },
+          { src: '/assets/blog/almasi-woods-shower/installers-trowelling.jpg', alt: 'Two Pavilion Master Builders installers trowelling Mixx Cement onto a wall' },
+        ],
+        more: { href: '/blog/almasi-woods-shower-room-mixx-cement/', label: 'Read how we did it' },
+      },
+      {
+        type: 'feature-grid',
+        heading: 'Choose Your Finish and Colour',
+        intro: 'Three ranges and 24 colours. See every colour full size at our showroom.',
+        cols: 3,
+        items: [
+          { img: '/assets/mixx-cement/finishes/designer-wall.jpeg', title: 'Designer Wall', desc: 'For interior walls, ceilings, worktops and vanities, including showers.', swatches: mixxColours('designer-wall', ['Wish List', 'Vogue Green', 'Cutting Edge', 'Grey Matter', 'Midnight Charcoal', 'Old Soul', 'Blending In', 'Most Wanted', 'Just Cruising', 'Balancing Act']) },
+          { img: '/assets/mixx-cement/finishes/easy-floor.jpeg', title: 'Easy Floor', desc: 'For floors: over existing tiles, new screed or previously coated floors.', swatches: mixxColours('easy-floor', ['Rain Queen', 'Cracked Clay', 'Wet Cement', 'Off Shutter', 'Head Over Heels', 'Steamed Milk', 'Coastal Plain', 'Bleached Linen']) },
+          { img: '/assets/mixx-cement/finishes/outdoor-plaster.jpeg', title: 'Outdoor Plaster', desc: 'A tough exterior coat with a mottled finish, mixed with water instead of binder.', swatches: mixxColours('outdoor-plaster', ['Stone', 'Smoke', 'Ash', 'Shadow', 'Ivory', 'Bone']) },
         ],
       },
       {
         type: 'feature-grid',
-        heading: 'The Sealers',
+        heading: 'How It Works With Pavilion',
+        intro: 'Our installers handle every step, from the quote to the final coat of sealer.',
+        cols: 4,
         items: [
-          { img: '/assets/mixx-cement/products/silly-seal.jpeg', title: 'Silly Seal', desc: 'For \u201cDesigner Wall\u201d finishes.' },
-          { img: '/assets/mixx-cement/products/serious-seal.jpeg', title: 'Serious Seal', desc: 'For \u201cEasy Floor\u201d finishes.' },
-          { img: '/assets/mixx-cement/products/supreme-seal.jpeg', title: 'Supreme Seal', desc: 'For wet areas such as showers.' },
+          { step: '1', title: 'Photos & Quote', desc: 'Send photos and rough measurements, or visit the showroom, and we quote for your surfaces.' },
+          { step: '2', title: 'Preparation', desc: 'We repair cracks and prepare the tiles, plaster or screed underneath.' },
+          { step: '3', title: 'Two Coats', desc: 'Our installers trowel on two coats of Mixx in your chosen colour.' },
+          { step: '4', title: 'Sealed', desc: 'Silly Seal on walls, Serious Seal on floors, and Supreme Seal in showers.' },
+        ],
+      },
+      {
+        type: 'split',
+        heading: 'See It, Buy It, Learn It',
+        intro: 'Micro-cement is best judged in person: the texture and the way it catches the light don\u2019t show in a photo. Finished samples of every range are on display at our Nairobi showroom.',
+        image: '/assets/blog/almasi-woods-shower/neutral-binder-white-linen.jpg',
+        imageAlt: 'A container of Mixx Neutral Binder beside a bag of Mixx plaster in the colour White Linen',
+        items: [
+          'Showroom: Vision Plaza, Mombasa Road, Nairobi.',
+          'Doing it yourself? We sell Mixx plaster, Neutral Binder and every sealer.',
+          'Hands-on application training is planned for 2027. Ask us to let you know when dates are set.',
+        ],
+        cta: { href: `${whatsapp.split('?')[0]}?text=${encodeURIComponent('Hello Pavilion Master Builders, I\u2019d like to ask about Mixx Cement.')}`, label: 'Ask About Mixx on WhatsApp' },
+      },
+      {
+        type: 'gallery',
+        heading: 'More Mixx Finishes',
+        images: [
+          { src: '/assets/mixx-cement/finishes/easy-floor-bathroom.jpeg', alt: 'A bathroom with a double vanity and a seamless Mixx Easy Floor finish' },
+          { src: '/assets/mixx-cement/finishes/outdoor-plaster-aerial.jpeg', alt: 'An outdoor area finished in Mixx Outdoor Plaster, seen from above' },
+          { src: '/assets/mixx-cement/applications/application-01.jpeg', alt: 'Close-up of a textured Mixx Cement wall finish' },
+          { src: '/assets/mixx-cement/applications/application-05.jpeg', alt: 'A house exterior finished in Mixx Outdoor Plaster' },
         ],
       },
       {
         type: 'spec-table',
         heading: 'Application Guide',
-        columns: ['Application', 'Plaster', 'Coats', 'Sealer'],
+        intro: 'Walls are sealed with Silly Seal, floors with the tougher Serious Seal, and showers and other wet areas get an extra coat of Supreme Seal, a two-part polyurethane.',
+        collapsible: 'Show the mix, coverage and sealer for every surface',
+        columns: ['Surface', 'Mix', 'Coverage (2 coats)', 'Sealer'],
         rows: [
-          ['Internal Wall', '12.5kg + 5L Neutral Binder', '2 coats = 17.5 sqm', '2 coats Silly Seal'],
-          ['Internal Wall \u2013 Wet Area', '12.5kg + 5L Binder', '2 coats = 17.5 sqm', '2 Silly Seal + 1 Supreme Seal'],
-          ['Internal Floor', '12.5kg + 5L Binder', '2 coats = 17.5 sqm', '2 coats Serious Seal'],
-          ['Internal Floor \u2013 Wet Area', '12.5kg + 5L Binder', '2 coats = 17.5 sqm', '2 Serious Seal + 1 Supreme Seal'],
-          ['External Wall', '25kg + 9L Water', '2 coats = 17.5 sqm', '2 Silly Seal (optional Serious)'],
-          ['External Floor', '12.5kg + 5L Binder', '2 coats = 17.5 sqm', '2 Serious Seal + 1 Supreme Seal'],
-        ],
-      },
-      {
-        type: 'gallery',
-        heading: 'Applications',
-        images: [
-          '/assets/mixx-cement/finishes/easy-floor-bathroom.jpeg',
-          '/assets/mixx-cement/finishes/outdoor-plaster-aerial.jpeg',
-          '/assets/mixx-cement/applications/application-01.jpeg',
-          '/assets/mixx-cement/applications/application-05.jpeg',
+          ['Internal wall', '12.5kg + 5L Neutral Binder', '17.5 m\u00b2', '2 coats Silly Seal'],
+          ['Internal wall, wet area', '12.5kg + 5L Neutral Binder', '17.5 m\u00b2', '2 Silly Seal + 1 Supreme Seal'],
+          ['Internal floor', '12.5kg + 5L Neutral Binder', '17.5 m\u00b2', '2 coats Serious Seal'],
+          ['Internal floor, wet area', '12.5kg + 5L Neutral Binder', '17.5 m\u00b2', '2 Serious Seal + 1 Supreme Seal'],
+          ['External wall', '25kg + 9L water (Outdoor Plaster)', '17.5 m\u00b2', '2 Silly Seal (optional Serious Seal)'],
+          ['External floor', '12.5kg + 5L Neutral Binder', '17.5 m\u00b2', '2 Serious Seal + 1 Supreme Seal'],
         ],
       },
     ],
