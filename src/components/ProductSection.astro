@@ -90,12 +90,16 @@ const { block, alt = false } = Astro.props;
         <h2>{block.heading}</h2>
         {block.intro && <p>{block.intro}</p>}
       </div>
+      {/* Click-to-open accordion: only the questions show until one is
+          opened. <details> needs no script, works from the keyboard, and keeps
+          the answers in the HTML for the FAQPage schema. Blog posts get the
+          same markup from src/plugins/rehype-faq-accordion.mjs. */}
       <div class="pfaq">
         {block.items.map((qa) => (
-          <div class="pfaq-item">
-            <h3>{qa.q}</h3>
-            <p>{qa.a}</p>
-          </div>
+          <details class="pfaq-item">
+            <summary><h3>{qa.q}</h3></summary>
+            <div class="pfaq-answer"><p>{qa.a}</p></div>
+          </details>
         ))}
       </div>
     </div>
