@@ -13,8 +13,9 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
-// "Explore other solutions" — the other product cards
-const others = products.filter((p) => p.slug !== product.slug).slice(0, 4);
+// "Explore other solutions": three other product cards, so they fill one row
+// of the three-column grid instead of leaving a fourth card on a second row.
+const others = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
 const origin = Astro.site.origin;
 const pageUrl = `${origin}/products/${product.slug}/`;

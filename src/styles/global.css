@@ -1745,7 +1745,11 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
 .product-intro { padding: 5.5rem 2rem; background: var(--background); }
 .product-intro-inner { max-width: 1150px; margin: 0 auto; }
 .product-intro-text { font-size: 1.25rem; line-height: 1.85; color: var(--text); text-align: center; max-width: 860px; margin: 0 auto 3.5rem; }
-.highlight-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.5rem; }
+/* Every product and project page has exactly four highlight cards: four
+   across, two by two, then one column. auto-fit left a 3 + 1 row. */
+.highlight-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.5rem; }
+@media (max-width: 900px) { .highlight-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .highlight-grid { grid-template-columns: 1fr; } }
 .highlight-card {
     background: rgba(255, 255, 255, 0.9); border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 20px; padding: 2rem 1.5rem; text-align: center;
@@ -1764,6 +1768,18 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
 .pblock-head p { color: var(--text-light); font-size: 1.05rem; line-height: 1.7; }
 
 .pfeature-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 2rem; }
+/* Fixed column counts (feature-grid `cols`), so six cards are 3 + 3, not 4 + 2. */
+.pfeature-grid.cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.pfeature-grid.cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 1100px) { .pfeature-grid.cols-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .pfeature-grid.cols-3 { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .pfeature-grid.cols-3, .pfeature-grid.cols-4 { grid-template-columns: 1fr; } }
+/* Whole tile strip on a light panel (feature-grid fit: 'contain'). */
+.pfeature-grid.tiles .pfeature-photo {
+    height: 150px; padding: 1.4rem; background: #f2f5ef;
+    display: flex; align-items: center; justify-content: center;
+}
+.pfeature-grid.tiles .pfeature-photo img { object-fit: contain; }
 .pfeature-card {
     background: rgba(255, 255, 255, 0.92); border: 1px solid rgba(255, 255, 255, 0.9);
     border-radius: 22px; overflow: hidden; box-shadow: 0 15px 45px rgba(15, 101, 57, 0.08);
@@ -1858,6 +1874,35 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
     .pfaq-answer { animation: none; }
     .pfaq-item summary::after { transition: none; }
 }
+
+/* Collapsible spec table (spec-table `collapsible`), styled like the FAQ. */
+.pspec-details { max-width: 1100px; margin: 0 auto; }
+.pspec-summary { font-weight: 500; color: var(--primary); font-size: 1.05rem; }
+.pspec-body { padding: 0 1.2rem 1.2rem; }
+
+/* Image beside heading, intro and checklist (block type 'split'). */
+.psplit { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr); gap: 3.5rem; align-items: center; }
+.psplit-media {
+    margin: 0; background: #fff; border-radius: 22px; padding: 2rem;
+    box-shadow: 0 15px 45px rgba(15, 101, 57, 0.08);
+}
+.psplit-media img { width: 100%; height: auto; display: block; }
+.psplit-media figcaption { margin-top: 1rem; font-size: 0.9rem; color: var(--text-light); text-align: center; }
+.psplit-body h2 { font-size: 2.2rem; color: var(--primary); margin-bottom: 1rem; line-height: 1.2; }
+.psplit-intro { font-size: 1.05rem; line-height: 1.75; color: var(--text); margin-bottom: 1.6rem; }
+.psplit-body .pbenefits { max-width: none; margin: 0; }
+@media (max-width: 860px) {
+    .psplit { grid-template-columns: 1fr; gap: 2rem; }
+    .psplit-body h2 { font-size: 1.7rem; }
+}
+
+/* Colour chips on a profile card (feature-grid item `swatches`). */
+.pchip-list { list-style: none; margin: 1rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.45rem; }
+.pchip-list img {
+    width: 34px; height: 34px; object-fit: cover; border-radius: 50%; display: block;
+    box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(15, 101, 57, 0.18);
+}
+.pchip-names { margin: 0.7rem 0 0; font-size: 0.85rem; line-height: 1.55; color: var(--text-light); }
 
 .related { padding: 5.5rem 2rem; background: var(--background); }
 .related .products-grid { max-width: 1300px; margin: 0 auto; }
