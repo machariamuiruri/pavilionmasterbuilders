@@ -1,5 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
+import rehypeFaqAccordion from './src/plugins/rehype-faq-accordion.mjs';
 
 // Static site — outputs plain HTML/CSS/JS to dist/, deploys anywhere (cPanel, Netlify, etc.)
 // `site` is required by the sitemap integration and by the canonical URLs in BaseLayout.
@@ -13,6 +14,12 @@ export default defineConfig({
   // redirect hop. 'always' makes the dev server enforce in development what the
   // host enforces in production, so the mismatch cannot silently return.
   trailingSlash: 'always',
+
+  // A blog post's FAQ section renders as a click-to-open accordion, the same
+  // as the FAQs on the product pages.
+  markdown: {
+    rehypePlugins: [rehypeFaqAccordion],
+  },
 
   integrations: [
     // lastmod lets Google prioritise recrawls instead of treating every URL
