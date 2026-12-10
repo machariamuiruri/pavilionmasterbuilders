@@ -98,6 +98,119 @@ export const productDetails = {
     ],
   },
 
+  // DRS facts all come from Pavilion's DRS Roofing Tiles brochure (Dec 2026).
+  // Product shots are cropped from it; the brochure's estate and cover photos
+  // are not ours, so the page uses our own Nairobi housing roofs instead.
+  'drs-roofing-tiles': {
+    slug: 'drs-roofing-tiles',
+    title: 'DRS Roofing Tiles',
+    tag: 'Stone-Coated Roofing',
+    tagline: 'DRS stone-coated steel roof tiles from Longbow International, England, in six profiles and nine colours, with a 40-year transferable warranty.',
+    metaDescription: 'DRS stone-coated steel roofing tiles in Kenya: six profiles, nine colours and a 40-year transferable warranty. Supplied by Pavilion Master Builders.',
+    heroImage: '/assets/projects/nairobi-housing/nairobi-housing-finished-row.webp',
+    // JPEG share image: WhatsApp link previews don't reliably show WebP.
+    shareImage: '/assets/projects/nairobi-housing/nairobi-housing-share.jpg',
+    intro: 'DRS Roofing Systems combine a steel core with a natural stone-granule finish, giving a roof that is light, tough and suits both modern and traditional homes. The tiles are made by Longbow International in England and supplied in Kenya by Pavilion Master Builders, and every roof carries a 40-year limited warranty that passes to later owners. See DRS on real roofs in our <a href="/projects/nairobi-housing-development/">Nairobi housing development</a> project, where we also built the <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structures.',
+    highlights: [
+      { icon: 'fa-shield-halved', title: '40-Year Warranty', desc: 'Weatherproof warranty that transfers to later owners.' },
+      { icon: 'fa-feather', title: 'Lightweight Steel', desc: 'About 2.7kg per tile, on a 0.4mm steel core.' },
+      { icon: 'fa-layer-group', title: 'Six Profiles', desc: 'Heritage, Milano, Roman, Shake, Shingle and W-Tile.' },
+      { icon: 'fa-palette', title: 'Nine Colours', desc: 'Every colour is available in every profile.' },
+    ],
+    faqs: [
+      { q: 'What are DRS roofing tiles made of?', a: 'A 0.4mm high-strength steel core, protected on both sides by an alu-zinc layer (AZ120) and a protective coat. On top, a basecoat bonds natural stone chips to the tile, and an acrylic resin finish seals them.' },
+      { q: 'Who makes DRS roofing tiles?', a: 'DRS Roofing Systems are made by Longbow International in England. Pavilion Master Builders supplies them in Kenya.' },
+      { q: 'What warranty do DRS tiles have?', a: 'A 40-year limited weatherproof warranty and a 20-year surface-coating warranty, both starting on the date of installation and both transferable to later owners. The full cost of a valid claim is covered for the first 20 years of the weatherproof warranty and the first 10 years of the coating warranty; after that, the cost is shared on a pro-rata basis.' },
+      { q: 'How many DRS tiles do I need per square metre?', a: 'About 2.1 tiles per square metre for every profile. Each tile weighs about 2.7kg.' },
+      { q: 'How much does a DRS roof cost in Kenya?', a: 'It depends on the profile, the size and pitch of your roof, and the trims and accessories needed to finish it. Request a free quote from Pavilion Master Builders for an accurate price.' },
+    ],
+    sections: [
+      {
+        type: 'feature-grid',
+        heading: 'Six Profiles',
+        intro: 'From classic tile shapes to the textured look of timber shakes and shingles.',
+        items: [
+          { img: '/assets/roofing-drs/drs-heritage.webp', title: 'Heritage', desc: 'A classic, gently curved tile profile.', spec: '1,345 x 420mm' },
+          { img: '/assets/roofing-drs/drs-milano.webp', title: 'Milano', desc: 'Deep, rounded barrels for a bold roofline.', spec: '1,345 x 420mm' },
+          { img: '/assets/roofing-drs/drs-roman.webp', title: 'Roman', desc: 'A traditional Roman tile shape.', spec: '1,360 x 420mm' },
+          { img: '/assets/roofing-drs/drs-shake.webp', title: 'Shake', desc: 'The look of split timber shakes.', spec: '1,355 x 420mm' },
+          { img: '/assets/roofing-drs/drs-shingle.webp', title: 'Shingle', desc: 'A flat, layered shingle look.', spec: '1,345 x 420mm' },
+          { img: '/assets/roofing-drs/drs-w-tile.webp', title: 'W-Tile', desc: 'A crisp W-shaped tile profile.', spec: '1,345 x 420mm' },
+        ],
+      },
+      {
+        type: 'spec-table',
+        heading: 'Profile Sizes',
+        intro: 'Every profile is 420mm wide, about 2.7kg per tile, and covers roughly 2.1 tiles per square metre.',
+        columns: ['Profile', 'Tile Length', 'Installed Length', 'Installed Width', 'Coverage per Tile', 'Tiles per m\u00b2', 'Weight per Tile'],
+        rows: [
+          ['Heritage', '1,345mm', '1,280mm', '370mm', '0.473m\u00b2', '2.1', '2.7kg'],
+          ['Milano', '1,345mm', '1,245mm', '370mm', '0.46m\u00b2', '2.1', '2.7kg'],
+          ['Roman', '1,360mm', '1,280mm', '370mm', '0.473m\u00b2', '2.1', '2.7kg'],
+          ['Shake', '1,355mm', '1,280mm', '370mm', '0.473m\u00b2', '2.1', '2.7kg'],
+          ['Shingle', '1,345mm', '1,300mm', '370mm', '0.481m\u00b2', '2.1', '2.7kg'],
+          ['W-Tile', '1,345mm', '1,280mm', '370mm', '0.473m\u00b2', '2.1', '2.7kg'],
+        ],
+      },
+      {
+        type: 'colour',
+        heading: 'Nine Colours',
+        intro: 'Clay Red, Red, Coffee, Orange, Green, Blue, Brown, Grey and Black, in every profile.',
+        images: [{ src: '/assets/roofing-drs/drs-colour-chart.webp', caption: 'The DRS colour range, shown on the Heritage profile' }],
+      },
+      {
+        type: 'spec-table',
+        heading: 'How a DRS Tile Is Made',
+        intro: 'Eight layers, from the finish you see down to the coating on the underside.',
+        columns: ['Layer', 'What It Does'],
+        rows: [
+          ['Acrylic resin', 'Adds brightness, bonding strength and waterproofing'],
+          ['Stone chips', 'UV-protected natural stone that gives the roof its finish'],
+          ['Basecoat', 'Bonds the stone chips so they do not wash off'],
+          ['Protective coat', 'Protects the alu-zinc and helps the basecoat adhere'],
+          ['Alu-zinc', 'Corrosion-resistant, heat-reflective layer that protects the steel'],
+          ['Steel core', '0.4mm high-strength steel'],
+          ['Alu-zinc', 'Corrosion-resistant, heat-reflective layer on the underside'],
+          ['Protective coat', 'Protects the underside alu-zinc'],
+        ],
+      },
+      {
+        type: 'spec-table',
+        heading: 'The DRS Warranty',
+        intro: 'Both warranties start on the date of installation and transfer to later owners of the property.',
+        columns: ['Warranty', 'Length', 'Full Cost Covered', 'After That'],
+        rows: [
+          ['Weatherproof', '40 years', 'First 20 years', 'Years 21 to 40, shared pro-rata'],
+          ['Surface coating', '20 years', 'First 10 years', 'Years 11 to 20, shared pro-rata'],
+        ],
+      },
+      {
+        type: 'benefits',
+        heading: 'Complete the System',
+        intro: 'Stone-coated trims and accessories to finish every edge, hip and valley.',
+        columns: 2,
+        items: [
+          'Flat Sheet (2,000 x 450mm)',
+          'Stone-Coated Valley (2,000 x 100mm)',
+          'Box Barge (2,000 x 150mm)',
+          'Side Flashing (2,000mm)',
+          'Circular Hip and Circular Hip End',
+          'Angle Hip and Angle Hip End',
+        ],
+      },
+      {
+        type: 'gallery',
+        heading: 'On Our Projects',
+        intro: 'DRS roofs we have installed on a housing development in Nairobi.',
+        images: [
+          { src: '/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp', alt: 'Two-storey houses in Nairobi with red DRS stone-coated steel roofs' },
+          { src: '/assets/projects/nairobi-housing/nairobi-housing-finished-row-next-to-site.webp', alt: 'A row of finished houses with DRS roofs' },
+          { src: '/assets/projects/nairobi-housing/nairobi-housing-finished-rows-towards-gate.webp', alt: 'Rows of houses roofed with DRS stone-coated steel tiles' },
+          { src: '/assets/projects/nairobi-housing/nairobi-housing-finished-row-behind-fence.webp', alt: 'Finished houses with DRS roofs behind the site fence' },
+        ],
+      },
+    ],
+  },
   'light-gauge-steel': {
     slug: 'light-gauge-steel',
     title: 'Light Gauge Steel',
@@ -619,6 +732,6 @@ export const productDetails = {
 // Order for "explore other solutions" and static path generation
 export const productOrder = [
   'light-gauge-steel', 'a-frame-structures', 'alternative-building', 'mixx-cement',
-  'decra-roofing', 'fiber-cement', 'upvc-gutters', 'rust-converter',
+  'decra-roofing', 'drs-roofing-tiles', 'fiber-cement', 'upvc-gutters', 'rust-converter',
   'reroofing-cleaning',
 ];
