@@ -11,6 +11,14 @@
 // - Light Gauge Steel is always written in full, never "LGS".
 // - Some clients must not be named at all. Give those projects a generic title,
 //   slug, alt text and image file names (e.g. "Nairobi Housing Development").
+//
+// Two optional fields:
+// - `href`: the project's write-up lives elsewhere (e.g. a blog post), so no
+//   /projects/<slug>/ page is built; the card links there instead. Such an
+//   entry needs only the card fields (title, sector, location, summary,
+//   cardImage, cardAlt, scope, cta?).
+// - `homepage: false`: listed on /projects/ but not in the homepage grid,
+//   which is designed for exactly four cards.
 const dir = '/assets/projects/karen-a-frame';
 const kakamega = '/assets/projects/kakamega-shed';
 const toa = '/assets/projects/toa-corporation';
@@ -102,6 +110,7 @@ export const caseStudies = [
   },
   {
     slug: 'toa-corporation-mombasa',
+    homepage: false,
     title: 'TOA Corporation Office Complex',
     seoTitle: 'TOA Corporation Mombasa: Light Gauge Steel Offices',
     sector: 'Commercial',
@@ -195,4 +204,28 @@ export const caseStudies = [
     ],
     relatedProducts: ['light-gauge-steel', 'drs-roofing-tiles'],
   },
+  {
+    // Mixx interior, written up as a blog post; the card links there. Named
+    // as the owner asked: a bathroom in Garden Estate, Nairobi.
+    slug: 'garden-estate-bathroom',
+    href: '/blog/almasi-woods-shower-room-mixx-cement/',
+    cta: 'Read the Project',
+    title: 'Garden Estate Bathroom',
+    sector: 'Interiors',
+    location: 'Garden Estate, Nairobi',
+    summary:
+      'A bathroom in Garden Estate taken from bare plaster to a seamless Mixx Cement shower room, floor and vanity by our own installers in four days.',
+    cardImage: '/assets/projects/garden-estate-bathroom/garden-estate-bathroom-card.webp',
+    cardAlt: 'A curved shower wall finished in seamless Mixx Cement in a Garden Estate bathroom',
+    scope: ['Mixx Cement walls, floor and vanity', 'Supreme Seal in the shower', 'Four days on site'],
+  },
 ];
+
+// Where a project's card links: its own case-study page, or its write-up.
+export const projectUrl = (p) => p.href ?? `/projects/${p.slug}/`;
+
+// Projects that get a /projects/<slug>/ page of their own.
+export const projectPages = caseStudies.filter((p) => !p.href);
+
+// The four shown in the homepage grid.
+export const homepageProjects = caseStudies.filter((p) => p.homepage !== false);
