@@ -1,7 +1,8 @@
 ---
-// Homepage project showcase. One card per real case study, each linking to
-// its /projects/<slug>/ page; add or reorder projects in src/data/caseStudies.js.
-import { caseStudies } from '../data/caseStudies.js';
+// Homepage project showcase: the four projects without `homepage: false`, each
+// linking to its case study or write-up. Add or reorder them in
+// src/data/caseStudies.js; /projects/ lists them all.
+import { homepageProjects, projectUrl } from '../data/caseStudies.js';
 ---
 <section class="projects" id="projects">
   <div class="projects-container">
@@ -11,8 +12,8 @@ import { caseStudies } from '../data/caseStudies.js';
     </div>
 
     <div class="projects-carousel">
-      {caseStudies.map((p) => (
-        <a class="project-card" href={`/projects/${p.slug}/`}>
+      {homepageProjects.map((p) => (
+        <a class="project-card" href={projectUrl(p)}>
           <div class="project-image">
             <img src={p.cardImage} alt={p.cardAlt} loading="lazy" />
           </div>

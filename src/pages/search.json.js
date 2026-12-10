@@ -72,7 +72,9 @@ export async function GET() {
   }
 
   // Project case studies
-  for (const project of caseStudies) {
+  // Projects written up elsewhere (`href`, e.g. a blog post) are already
+  // indexed at that address.
+  for (const project of caseStudies.filter((p) => !p.href)) {
     docs.push({
       u: `/projects/${project.slug}/`,
       t: project.title,

@@ -1,12 +1,12 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { caseStudies } from '../../data/caseStudies.js';
+import { projectPages } from '../../data/caseStudies.js';
 import { products } from '../../data/products.js';
 import { whatsapp } from '../../data/site.js';
 
 export function getStaticPaths() {
-  return caseStudies.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+  return projectPages.map((project) => ({ params: { slug: project.slug }, props: { project } }));
 }
 
 const { project } = Astro.props;
