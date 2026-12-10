@@ -10,6 +10,7 @@
 // - Facts (build time, scope) come from the projects team, not from guesses.
 // - Light Gauge Steel is always written in full, never "LGS".
 const dir = '/assets/projects/karen-a-frame';
+const kakamega = '/assets/projects/kakamega-shed';
 
 export const caseStudies = [
   {
@@ -56,5 +57,43 @@ export const caseStudies = [
       caption: "Artist's impression of the finished design. Not a photograph of the site.",
     },
     relatedProducts: ['a-frame-structures', 'light-gauge-steel', 'fiber-cement'],
+  },
+  {
+    slug: 'kakamega-multipurpose-shed',
+    title: 'Kakamega Multipurpose Shed',
+    seoTitle: 'Kakamega Multipurpose Shed: Light Gauge Steel',
+    sector: 'Events',
+    location: 'Kakamega',
+    summary:
+      'A multipurpose shed in Kakamega, used mostly for events. We designed, supplied and installed the Light Gauge Steel structure, and it was finished, roof cover included, in about 21 days.',
+    metaDescription:
+      'A Light Gauge Steel events shed in Kakamega, designed, supplied and installed by Pavilion and finished in about 21 days, roof cover included.',
+    heroImage: `${kakamega}/kakamega-shed-finished-interior-view.webp`,
+    shareImage: `${kakamega}/kakamega-shed-share.jpg`,
+    cardImage: `${kakamega}/kakamega-shed-finished.webp`,
+    cardAlt: 'The finished Kakamega multipurpose shed, an open-sided Light Gauge Steel structure with a green roof',
+    scope: ['Light Gauge Steel design', 'Supply and installation', 'About 21 days, start to finish'],
+    facts: [
+      { icon: 'fa-location-dot', title: 'Location', desc: 'Kakamega' },
+      { icon: 'fa-people-group', title: 'Use', desc: 'Multipurpose shed, mostly for events' },
+      { icon: 'fa-calendar-check', title: 'Build Time', desc: 'About 21 days from start to finish, including the roof cover' },
+      { icon: 'fa-layer-group', title: 'Our Scope', desc: 'Designed, supplied and installed the Light Gauge Steel structure' },
+    ],
+    intro:
+      'This open-sided shed in Kakamega is used mostly for events. We designed the <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof trusses in FRAMECAD software, then supplied and installed the steel structure on site. From start to finish, including the roof cover, it took about 21 days.',
+    stages: [
+      { img: `${kakamega}/kakamega-shed-truss-design.webp`, title: '1. Design', desc: 'The roof trusses are designed in FRAMECAD software before anything is made.' },
+      { img: `${kakamega}/kakamega-shed-erection.webp`, title: '2. Erection', desc: 'The columns and first trusses go up on site.' },
+      { img: `${kakamega}/kakamega-shed-trusses.webp`, title: '3. Trusses', desc: 'The full set of Light Gauge Steel trusses spans the shed.' },
+      { img: `${kakamega}/kakamega-shed-battening.webp`, title: '4. Battening', desc: 'Battens are fixed across the trusses to carry the roof sheets.' },
+      { img: `${kakamega}/kakamega-shed-roof-covering.webp`, title: '5. Roof Cover', desc: 'The roof sheets go on, with clear panels to let in daylight.' },
+      { img: `${kakamega}/kakamega-shed-finished.webp`, title: '6. Finished', desc: 'The shed is complete and ready for events.' },
+    ],
+    gallery: [
+      { src: `${kakamega}/kakamega-shed-batten-installation.webp`, alt: 'Installers fixing battens across the Light Gauge Steel trusses of the Kakamega shed' },
+      { src: `${kakamega}/kakamega-shed-roof-cover-nearly-complete.webp`, alt: 'The Kakamega shed with its green roof cover nearly complete' },
+      { src: `${kakamega}/kakamega-shed-finished-interior-view.webp`, alt: 'Looking up at the finished Kakamega shed roof, with green sheets and clear daylight panels' },
+    ],
+    relatedProducts: ['light-gauge-steel', 'alternative-building'],
   },
 ];
