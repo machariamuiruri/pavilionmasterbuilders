@@ -725,12 +725,33 @@
             margin: 0 auto;
         }
 
+        /* Fixed column counts rather than auto-fit, so a card left alone on
+           the last row can be centered: three across on wide screens, two
+           below 1200px, one on phones. */
         .products-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 2.5rem;
             max-width: 1400px;
             margin: 0 auto;
+        }
+
+        @media (min-width: 1201px) {
+            .products-grid > :last-child:nth-child(3n+1) { grid-column: 2; }
+        }
+
+        @media (max-width: 1200px) {
+            .products-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+            .products-grid > :last-child:nth-child(2n+1) {
+                grid-column: 1 / -1;
+                justify-self: center;
+                width: calc(50% - 1.25rem);
+            }
+        }
+
+        @media (max-width: 700px) {
+            .products-grid { grid-template-columns: 1fr; }
+            .products-grid > :last-child:nth-child(2n+1) { grid-column: auto; width: auto; justify-self: stretch; }
         }
 
         .products-all {

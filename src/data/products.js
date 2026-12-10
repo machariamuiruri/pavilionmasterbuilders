@@ -57,6 +57,17 @@ export const products = [
     features: ["30-year lifespan", "Rust, UV & corrosion resistant", "Full range of profiles & colours"],
   },
   {
+    tag: "Roofing",
+    img: "/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp",
+    alt: "Two-storey houses with red DRS stone-coated steel roofs",
+    title: "DRS Roofing Tiles",
+    slug: "drs-roofing-tiles",
+    link: "/products/drs-roofing-tiles/",
+    cta: "View Details",
+    desc: "DRS stone-coated steel roof tiles from Longbow International, England, in six profiles and nine colours.",
+    features: ["40-year transferable warranty", "Six profiles, nine colours", "Lightweight 0.4mm steel core"],
+  },
+  {
     tag: "Boards & Cladding",
     img: "/assets/fiber-cement/fiber-cement-09.jpeg",
     alt: "Fiber cement cladding",
