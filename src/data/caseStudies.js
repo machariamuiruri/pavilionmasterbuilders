@@ -169,7 +169,7 @@ export const caseStudies = [
       { icon: 'fa-layer-group', title: 'Our Scope', desc: 'Light Gauge Steel roof structure and DRS stone-coated roofing tiles, on every house' },
     ],
     intro:
-      'This housing development in Nairobi is made up of three- and four-bedroom houses, built in phases. The walls are block; the roofs are ours. On every house we built the <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structure and supplied the DRS stone-coated steel roofing tiles, made by Longbow International in England and backed by a 40-year transferable warranty. Each roof takes about 21 days, from delivery of the steel to the tiles, fascia boards and gutters.',
+      'This housing development in Nairobi is made up of three- and four-bedroom houses, built in phases. The walls are block; the roofs are ours. On every house we built the <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structure and supplied the <a href="/products/drs-roofing-tiles/">DRS stone-coated steel roofing tiles</a>, made by Longbow International in England and backed by a 40-year transferable warranty. Each roof takes about 21 days, from delivery of the steel to the tiles, fascia boards and gutters.',
     stages: [
       { img: `${housing}/nairobi-housing-truss-assembly-1.webp`, title: '1. Truss Assembly', desc: 'Light Gauge Steel trusses are assembled on the ground beside the houses.' },
       { img: `${housing}/nairobi-housing-labelled-truss-joint.webp`, title: '2. Screw-Fixed Joints', desc: 'Every member is labelled, and the joints are screw-fixed.' },
@@ -193,6 +193,6 @@ export const caseStudies = [
       { src: `${housing}/nairobi-housing-finished-row-behind-fence.webp`, alt: 'Finished houses behind the site fence' },
       { src: `${housing}/nairobi-housing-finished-rows-towards-gate.webp`, alt: 'Rows of finished houses with stone-coated steel roofs' },
     ],
-    relatedProducts: ['light-gauge-steel'],
+    relatedProducts: ['light-gauge-steel', 'drs-roofing-tiles'],
   },
 ];
