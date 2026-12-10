@@ -1,0 +1,143 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import { caseStudies } from '../../data/caseStudies.js';
+import { products } from '../../data/products.js';
+import { whatsapp } from '../../data/site.js';
+
+export function getStaticPaths() {
+  return caseStudies.map((project) => ({ params: { slug: project.slug }, props: { project } }));
+}
+
+const { project } = Astro.props;
+const origin = Astro.site.origin;
+const pageUrl = `${origin}/projects/${project.slug}/`;
+
+// "Discuss a similar project" opens WhatsApp with the project already named,
+// so the team knows which case study the enquiry came from.
+const waBase = whatsapp.split('?')[0];
+const waText = `Hello Pavilion Master Builders, I saw the ${project.title} project on your website and I'd like to discuss a similar build.`;
+const waLink = `${waBase}?text=${encodeURIComponent(waText)}`;
+
+const related = project.relatedProducts
+  .map((slug) => products.find((p) => p.slug === slug))
+  .filter(Boolean);
+
+const extraSchema = [
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${origin}/` },
+      { '@type': 'ListItem', position: 2, name: 'Projects', item: `${origin}/projects/` },
+      { '@type': 'ListItem', position: 3, name: project.title, item: pageUrl },
+    ],
+  },
+];
+---
+<BaseLayout
+  title={project.title}
+  seoTitle={project.seoTitle}
+  description={project.metaDescription}
+  image={project.shareImage ?? project.heroImage}
+  extraSchema={extraSchema}
+>
+  {/* Hero and share image are always a real site photo, never the render. */}
+  <section class="product-hero" style={`background-image: url('${project.heroImage}');`}>
+    <div class="product-hero-inner">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span>{project.title}</span>
+      </nav>
+      <span class="product-hero-tag">{project.sector} &middot; {project.location}</span>
+      <h1>{project.title}</h1>
+      <p class="product-hero-tagline">{project.summary}</p>
+      <div class="product-hero-ctas">
+        <a class="btn-primary" href={waLink} target="_blank" rel="noopener noreferrer">Discuss a Similar Project</a>
+        <a class="btn-secondary" href="/projects/">All Projects</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="product-intro">
+    <div class="product-intro-inner">
+      <p class="product-intro-text" set:html={project.intro}></p>
+      <div class="highlight-grid">
+        {project.facts.map((f) => (
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class={`fas ${f.icon}`} aria-hidden="true"></i></div>
+            <h3>{f.title}</h3>
+            <p>{f.desc}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="pblock">
+    <div class="pblock-inner">
+      <div class="pblock-head">
+        <h2>The Build, Stage by Stage</h2>
+        <p>Photos from the site at each stage of the build.</p>
+      </div>
+      <div class="pfeature-grid">
+        {project.stages.map((s) => (
+          <div class="pfeature-card">
+            <div class="pfeature-photo"><img src={s.img} alt={`${project.title}: ${s.desc}`} loading="lazy" /></div>
+            <div class="pfeature-body">
+              <h3>{s.title}</h3>
+              <p>{s.desc}</p>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {project.gallery?.length > 0 && (
+    <section class="pblock alt">
+      <div class="pblock-inner">
+        <div class="pblock-head">
+          <h2>More From the Site</h2>
+        </div>
+        <div class="pgallery">
+          {project.gallery.map((im) => <div class="pgallery-item"><img src={im.src} alt={im.alt} loading="lazy" /></div>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  {/* A render is shown only here, and always captioned as one. Its alt text
+      starts "Artist's impression" too, because the lightbox shows the alt
+      text as its caption, not the figcaption. */}
+  {project.render && (
+    <section class={`pblock${project.gallery?.length > 0 ? '' : ' alt'}`}>
+      <div class="pblock-inner">
+        <div class="pblock-head">
+          <h2>The Finished Design</h2>
+        </div>
+        <div class="pcolour-grid single">
+          <figure class="pcolour">
+            <img src={project.render.src} alt={project.render.alt} loading="lazy" />
+            <figcaption>{project.render.caption}</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="final-cta">
+    <h2>Planning Something Similar?</h2>
+    <p>Tell us about your site and we'll talk you through the build, the timeline and a free quote.</p>
+    <a class="btn-primary" href={waLink} target="_blank" rel="noopener noreferrer">Discuss a Similar Project</a>
+  </section>
+
+  {related.length > 0 && (
+    <section class="related">
+      <div class="section-header">
+        <h2>Solutions Used on This Project</h2>
+      </div>
+      <div class="products-grid">
+        {related.map((p) => <ProductCard {...p} />)}
+      </div>
+    </section>
+  )}
+</BaseLayout>

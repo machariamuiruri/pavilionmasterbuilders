@@ -145,7 +145,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // Keep this list in sync with the `cursor: zoom-in` rule in global.css.
         var ZOOMABLE = '.pgallery-item img, .pcolour img, .pfeature-photo img, ' +
             '.chart-panel img, .finish-photo img, .sealer-photo img, ' +
-            '.project-image img, .aframe-media img, ' +
+            '.aframe-media img, ' +
             '.blog-post-hero img, .blog-post-body img';
 
         var lb = null;        // overlay elements, created on first open

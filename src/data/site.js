@@ -47,18 +47,18 @@ export const navLinks = [
   { label: "About", href: "/about/" },
   {
     label: "Solutions", href: "/#products", dropdown: [
-      { label: "Decra Roofing", href: "/products/decra-roofing/" },
       { label: "Light Gauge Steel", href: "/products/light-gauge-steel/" },
+      { label: "A-Frame Structures", href: "/products/a-frame-structures/" },
+      { label: "Alternative Building", href: "/products/alternative-building/" },
       { label: "Mixx Cement", href: "/products/mixx-cement/" },
+      { label: "Decra Roofing", href: "/products/decra-roofing/" },
       { label: "Fiber Cement", href: "/products/fiber-cement/" },
       { label: "UPVC Gutters", href: "/products/upvc-gutters/" },
       { label: "Rust Converter", href: "/products/rust-converter/" },
-      { label: "Alternative Building", href: "/products/alternative-building/" },
-      { label: "A-Frame Structures", href: "/products/a-frame-structures/" },
       { label: "Re-roofing & Cleaning", href: "/products/reroofing-cleaning/" },
     ],
   },
-  { label: "Projects", href: "/#projects" },
+  { label: "Projects", href: "/projects/" },
   { label: "Blog", href: "/blog/" },
   { label: "Contact", href: "/#contact" },
 ];
@@ -76,36 +76,9 @@ export const services = [
   "A-Frame Structures", "Re-roofing & Roof Cleaning", "General Enquiry",
 ];
 
-// Photos live in public/assets/, like every other image on the site. These
-// three previously pointed at /wp-content/uploads/ on the old WordPress install
-// — files the Astro build does not produce and the deploy does not manage.
-export const projects = [
-  {
-    img: "/assets/project-showcase/showcase-01.jpeg",
-    alt: "Two-storey stone commercial building under construction, with light gauge steel roof trusses being lifted into place",
-    category: "Commercial",
-    title: "Premium Office Complex",
-    desc: "State-of-the-art commercial development featuring advanced LGS technology and sustainable design practices.",
-  },
-  {
-    img: "/assets/project-showcase/showcase-07.jpeg",
-    alt: "Completed two-storey private home at dusk, finished in white render with a dark tiled roof",
-    category: "Residential",
-    title: "Luxury Residential Estate",
-    desc: "Elegant residential community with premium finishes, Decra roofing systems, and modern architectural design.",
-  },
-  {
-    img: "/assets/project-showcase/showcase-08.jpeg",
-    alt: "Broad micro-cement entrance steps leading to a timber front door, finished as one seamless surface",
-    category: "Finishes",
-    title: "Seamless Micro-Cement Entrance",
-    desc: "Entrance steps and landing finished in Mixx micro-cement — one continuous surface with no tiles, joints or grout lines to weather.",
-  },
-];
-
 export const testimonials = [
   { initials: "SK", name: "Sarah Kimani", role: "Residential - Karen", text: "Pavilion Master Builders transformed our vision into reality. Their professionalism, attention to detail, and timeline management were impeccable. The quality of work exceeded our expectations!" },
-  { initials: "DO", name: "David Omondi", role: "Commercial Director", text: "As a property developer, we needed partners we could trust. PMB's LGS technology cut our construction timeline by 40% while maintaining premium quality standards. Outstanding partnership!" },
+  { initials: "DO", name: "David Omondi", role: "Commercial Director", text: "As a property developer, we needed partners we could trust. PMB's light gauge steel technology cut our construction timeline by 40% while maintaining premium quality standards. Outstanding partnership!" },
   { initials: "GM", name: "Grace Mwangi", role: "Architect", text: "The fibre cement solutions provided perfect aesthetics and durability for our office renovation. Eight months later, everything still looks flawless. Highly recommended for quality construction!" },
 ];
 

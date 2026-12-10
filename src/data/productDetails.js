@@ -20,19 +20,19 @@ export const productDetails = {
     slug: 'decra-roofing',
     title: 'Decra Roofing',
     tag: 'Stone-Coated Roofing',
-    tagline: 'Genuine DECRA\u00ae stone-coated steel roofing \u2014 lightweight, elegant, and built to last 50+ years.',
-    metaDescription: 'Genuine DECRA\u00ae stone-coated steel roofing in Kenya \u2014 50+ year lifespan, lightweight and weatherproof. Request a free quote from Pavilion Master Builders.',
+    tagline: 'Genuine DECRA\u00ae stone-coated steel roofing \u2014 lightweight, elegant, and built to last 30 years.',
+    metaDescription: 'Genuine DECRA\u00ae stone-coated steel roofing in Kenya \u2014 30-year lifespan, lightweight and weatherproof. Request a free quote from Pavilion Master Builders.',
     heroImage: '/assets/roofing-decra/decra-roof-example-01.jpeg',
     intro: 'Decra roofing tiles are lightweight metal roofing systems coated with natural stone chips for durability and timeless style. First developed in New Zealand in the 1950s as a stronger roofing solution, Decra combines the elegance of classic tiles with modern performance. As a Pavilion Master Builders supply, every tile is #GenuineDecra \u2014 the world\u2019s No.1 stone-coated metal roof tile.',
     highlights: [
-      { icon: 'fa-hourglass-half', title: '50+ Year Lifespan', desc: 'Long life with very low maintenance.' },
+      { icon: 'fa-hourglass-half', title: '30-Year Lifespan', desc: 'Long life with very low maintenance.' },
       { icon: 'fa-feather', title: 'Lightweight & Strong', desc: 'Reduces structural load without losing strength.' },
       { icon: 'fa-cloud-sun-rain', title: 'Weatherproof', desc: 'Resists rust, corrosion and UV rays.' },
       { icon: 'fa-palette', title: 'Style Options', desc: 'Six profiles and a wide range of colours.' },
     ],
     faqs: [
       { q: 'What is DECRA roofing made of?', a: 'DECRA roofing is lightweight steel roofing coated in natural stone chips, combining the look of traditional tiles with the strength and weight of a steel roof.' },
-      { q: 'How long does DECRA roofing last?', a: 'Genuine DECRA tiles are built for a 50+ year lifespan with very low maintenance, backed by the manufacturer’s guarantee.' },
+      { q: 'How long does DECRA roofing last?', a: 'Genuine DECRA tiles are built for a 30-year lifespan with very low maintenance, backed by the manufacturer’s guarantee.' },
       { q: 'What is the cost of DECRA roofing in Kenya?', a: 'Cost depends on the profile you choose, your roof’s size and pitch, and the trim and accessories needed to complete the system — request a free quote from Pavilion Master Builders for an accurate price.' },
       { q: 'Is DECRA roofing suitable for Kenya’s climate?', a: 'Yes — DECRA resists rust, corrosion and UV rays, making it well suited to Kenya’s intense sun and heavy rains.' },
       { q: 'What DECRA profiles are available?', a: 'Six genuine profiles — Heritage, Shingle, Milano, Shake, Fortiza Tile and Fortiza Shingle — each available in a range of colours.' },
@@ -65,7 +65,7 @@ export const productDetails = {
         items: [
           'Lightweight yet strong \u2014 reduces structural load',
           'Resistant to rust, corrosion and UV rays',
-          'Long 50+ year lifespan with very low maintenance',
+          'Long 30-year lifespan with very low maintenance',
           'Eco-friendly stone-coated steel',
           'Wide variety of colours and styles',
           'Genuine #GenuineDecra quality and warranty',
@@ -103,9 +103,9 @@ export const productDetails = {
     title: 'Light Gauge Steel',
     tag: 'Alternative Build',
     tagline: 'FRAMECAD\u00ae light gauge steel \u2014 intelligent, automated framing for speed, precision and sustainability.',
-    metaDescription: 'FRAMECAD\u00ae light gauge steel framing in Kenya \u2014 faster, precise and sustainable construction. Get a free LGS project quote from Pavilion Master Builders.',
+    metaDescription: 'FRAMECAD\u00ae light gauge steel framing in Kenya \u2014 faster, precise and sustainable construction. Get a free light gauge steel quote from Pavilion Master Builders.',
     heroImage: '/assets/light-gauge-steel/lgs-04.jpeg',
-    intro: 'Pavilion Master Builders has partnered with FRAMECAD\u00ae to provide light gauge steel (LGS) \u2014 an innovative building solution that meets the growing demand for alternative construction. We leverage world-class technology for intelligent, automated steel-frame design and manufacturing that delivers unparalleled project efficiency. Our automated production and pre-assembled panels significantly reduce on-site labour and construction time, while software-driven precision eliminates human error and material waste, delivering frames with superior strength and durability.',
+    intro: 'Pavilion Master Builders has partnered with FRAMECAD\u00ae to provide light gauge steel \u2014 an innovative building solution that meets the growing demand for alternative construction. We leverage world-class technology for intelligent, automated steel-frame design and manufacturing that delivers unparalleled project efficiency. Our automated production and pre-assembled panels significantly reduce on-site labour and construction time, while software-driven precision eliminates human error and material waste, delivering frames with superior strength and durability.',
     highlights: [
       { icon: 'fa-bolt', title: 'Up to 40% Faster', desc: 'Pre-assembled panels cut on-site time.' },
       { icon: 'fa-bullseye', title: 'Precision', desc: 'Software-driven, near-zero material waste.' },
@@ -113,11 +113,11 @@ export const productDetails = {
       { icon: 'fa-shapes', title: 'Versatile', desc: 'Commercial, residential, modular & industrial.' },
     ],
     faqs: [
-      { q: 'What is light gauge steel (LGS) construction?', a: 'Light gauge steel construction uses FRAMECAD®-engineered steel trusses, wall panels and floor joists, designed by software and pre-assembled for fast, precise builds.' },
+      { q: 'What is light gauge steel construction?', a: 'Light gauge steel construction uses FRAMECAD®-engineered steel trusses, wall panels and floor joists, designed by software and pre-assembled for fast, precise builds.' },
       { q: 'How durable is light gauge steel?', a: 'Galvanized light gauge steel resists rust, warping, termites and rot, giving frames superior strength and a longer structural life than timber framing.' },
-      { q: 'Is light gauge steel faster to build with than traditional construction?', a: 'Yes — pre-assembled LGS panels and trusses cut on-site construction time by up to 40% compared with conventional masonry or timber building.' },
+      { q: 'Is light gauge steel faster to build with than traditional construction?', a: 'Yes — pre-assembled light gauge steel panels and trusses cut on-site construction time by up to 40% compared with conventional masonry or timber building.' },
       { q: 'Does light gauge steel rust or attract termites?', a: 'No — galvanized steel is immune to termite damage and, properly coated, resists rust and corrosion far better than untreated timber.' },
-      { q: 'What can light gauge steel be used for?', a: 'LGS suits commercial buildings, residential homes, modular construction and industrial structures, from trusses and wall panels to full floor systems.' },
+      { q: 'What can light gauge steel be used for?', a: 'Light gauge steel suits commercial buildings, residential homes, modular construction and industrial structures, from trusses and wall panels to full floor systems.' },
     ],
     sections: [
       {
@@ -618,7 +618,7 @@ export const productDetails = {
 
 // Order for "explore other solutions" and static path generation
 export const productOrder = [
-  'decra-roofing', 'light-gauge-steel', 'mixx-cement', 'fiber-cement',
-  'upvc-gutters', 'rust-converter', 'alternative-building', 'a-frame-structures',
+  'light-gauge-steel', 'a-frame-structures', 'alternative-building', 'mixx-cement',
+  'decra-roofing', 'fiber-cement', 'upvc-gutters', 'rust-converter',
   'reroofing-cleaning',
 ];

@@ -1,26 +1,30 @@
 ---
-import { projects } from '../data/site.js';
+// Homepage project showcase. One card per real case study, each linking to
+// its /projects/<slug>/ page; add or reorder projects in src/data/caseStudies.js.
+import { caseStudies } from '../data/caseStudies.js';
 ---
 <section class="projects" id="projects">
   <div class="projects-container">
     <div class="section-header">
       <h2>Iconic Projects</h2>
-      <p>Transforming visions into reality. See our portfolio of excellence across East Africa</p>
+      <p>Real builds, photographed on site. See how each one went up and what we used.</p>
     </div>
 
     <div class="projects-carousel">
-      {projects.map((p) => (
-        <div class="project-card">
+      {caseStudies.map((p) => (
+        <a class="project-card" href={`/projects/${p.slug}/`}>
           <div class="project-image">
-            <img src={p.img} alt={p.alt} loading="lazy" />
+            <img src={p.cardImage} alt={p.cardAlt} loading="lazy" />
           </div>
           <div class="project-content">
-            <div class="project-category">{p.category}</div>
-            <h4 class="project-title">{p.title}</h4>
-            <p class="project-description">{p.desc}</p>
+            <div class="project-category">{p.sector} &middot; {p.location}</div>
+            <h3 class="project-title">{p.title}</h3>
+            <p class="project-description">{p.summary}</p>
           </div>
-        </div>
+        </a>
       ))}
     </div>
+
+    <p class="projects-all"><a href="/projects/">See all projects <span aria-hidden="true">&rarr;</span></a></p>
   </div>
 </section>
