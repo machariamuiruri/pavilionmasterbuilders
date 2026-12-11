@@ -1893,6 +1893,7 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
 .psplit-body .pbenefits { max-width: none; margin: 0; }
 .psplit-cta { display: inline-block; margin-top: 1.8rem; }
 .pgallery-more { text-align: center; margin: 2.2rem 0 0; }
+.pfeature-link { display: inline-block; margin-top: 0.9rem; color: var(--primary); font-weight: 500; text-decoration: underline; text-underline-offset: 4px; }
 .pchip-row { list-style: none; display: flex; flex-wrap: wrap; justify-content: center; gap: 1.1rem 1.4rem; margin: 0 auto 2.6rem; padding: 0; max-width: 760px; }
 .pchip-row li { display: flex; flex-direction: column; align-items: center; gap: 0.4rem; font-size: 0.85rem; color: #555; }
 .pchip-row img { width: 44px; height: 44px; border-radius: 50%; object-fit: cover; box-shadow: 0 0 0 2px #fff, 0 0 0 3px rgba(0,0,0,0.12); }

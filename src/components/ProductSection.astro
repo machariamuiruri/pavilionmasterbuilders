@@ -11,6 +11,7 @@
 // A feature-grid item may carry swatches: [{name, img}], shown as colour chips
 // with their names under the card text. A feature-grid block may carry them
 // too, shown once as a labelled row above the cards (colours shared by all).
+// A feature-grid item may carry link: {href, label}, shown under its text.
 const { block, alt = false } = Astro.props;
 const gridClass = [
   'pfeature-grid',
@@ -52,6 +53,7 @@ const gridClass = [
               )}
               {it.swatches && <p class="pchip-names">{it.swatches.map((c) => c.name).join(' \u00b7 ')}</p>}
               {it.spec && <div class="pfeature-spec">{it.spec}</div>}
+              {it.link && <a class="pfeature-link" href={it.link.href}>{it.link.label} <span aria-hidden="true">&rarr;</span></a>}
             </div>
           </div>
         ))}
