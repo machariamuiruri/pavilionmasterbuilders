@@ -64,8 +64,8 @@ export const products = [
     slug: "drs-roofing-tiles",
     link: "/products/drs-roofing-tiles/",
     cta: "View Details",
-    desc: "DRS stone-coated steel roof tiles from Longbow International, England, in six profiles and nine colours.",
-    features: ["40-year transferable warranty", "Six profiles, nine colours", "Lightweight 0.4mm steel core"],
+    desc: "Stone-coated steel roof tiles in six profiles and nine colours, supplied and installed only by Pavilion in Kenya.",
+    features: ["40-year transferable warranty", "Supplied and installed by our team", "Six profiles, nine colours"],
   },
   {
     tag: "Boards & Cladding",

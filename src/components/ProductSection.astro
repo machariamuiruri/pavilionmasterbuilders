@@ -9,7 +9,8 @@
 //   split         image beside a heading, intro and checklist; cta?: {href, label}
 //   gallery       more?: {href, label} adds a link under the photos
 // A feature-grid item may carry swatches: [{name, img}], shown as colour chips
-// with their names under the card text.
+// with their names under the card text. A feature-grid block may carry them
+// too, shown once as a labelled row above the cards (colours shared by all).
 const { block, alt = false } = Astro.props;
 const gridClass = [
   'pfeature-grid',
@@ -24,6 +25,13 @@ const gridClass = [
         <h2>{block.heading}</h2>
         {block.intro && <p>{block.intro}</p>}
       </div>
+      {block.swatches && (
+        <ul class="pchip-row" aria-label="Colours">
+          {block.swatches.map((c) => (
+            <li><img src={c.img} alt="" loading="lazy" width="44" height="44" /><span>{c.name}</span></li>
+          ))}
+        </ul>
+      )}
       <div class={gridClass}>
         {block.items.map((it) => (
           <div class="pfeature-card">
