@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 600" role="img" aria-labelledby="t d">
+  <title id="t">The parts of a uPVC gutter system</title>
+  <desc id="d">A roof edge with a 125mm gutter, stop end, brackets, joint bracket and running outlet, and a 74mm downpipe below it with clips, a branch, a connector and a shoe at ground level.</desc>
+  <defs>
+    <pattern id="tiles" width="40" height="18" patternUnits="userSpaceOnUse">
+      <rect width="40" height="18" fill="#8E5638"/>
+      <path d="M0 18 Q10 6 20 18 Q30 6 40 18" fill="none" stroke="#734328" stroke-width="2"/>
+    </pattern>
+  </defs>
+
+  <!-- Wall, fascia and roof -->
+  <rect x="0" y="160" width="640" height="380" fill="#F4F2EC"/>
+  <rect x="0" y="126" width="640" height="40" fill="#E2DED4"/>
+  <rect x="0" y="64" width="640" height="68" fill="url(#tiles)"/>
+  <rect x="0" y="540" width="640" height="60" fill="#E3DCCB"/>
+  <line x1="0" y1="540" x2="640" y2="540" stroke="#CFC6B2" stroke-width="2"/>
+
+  <!-- Gutter run with stop end, brackets, joint bracket and running outlet -->
+  <rect x="40" y="134" width="560" height="32" rx="6" fill="#A7ADB3"/>
+  <rect x="40" y="134" width="560" height="6" rx="3" fill="#C3C8CD"/>
+  <rect x="32" y="131" width="14" height="38" rx="3" fill="#8B9197"/>
+  <rect x="146" y="128" width="16" height="10" rx="2" fill="#7D838A"/>
+  <rect x="262" y="128" width="16" height="10" rx="2" fill="#7D838A"/>
+  <rect x="566" y="128" width="16" height="10" rx="2" fill="#7D838A"/>
+  <rect x="352" y="129" width="36" height="42" rx="4" fill="#8B9197"/>
+  <rect x="458" y="129" width="60" height="42" rx="4" fill="#8B9197"/>
+  <rect x="476" y="170" width="24" height="16" fill="#8B9197"/>
+
+  <!-- Branch pipe coming in from a second outlet -->
+  <line x1="300" y1="238" x2="478" y2="312" stroke="#A7ADB3" stroke-width="24"/>
+
+  <!-- Downpipe with clips, branch, connector and shoe -->
+  <rect x="476" y="184" width="24" height="316" fill="#A7ADB3"/>
+  <rect x="478" y="184" width="5" height="316" fill="#C3C8CD"/>
+  <rect x="470" y="236" width="36" height="12" rx="3" fill="#7D838A"/>
+  <rect x="470" y="436" width="36" height="12" rx="3" fill="#7D838A"/>
+  <rect x="472" y="298" width="32" height="54" rx="5" fill="#8B9197"/>
+  <rect x="472" y="390" width="32" height="18" rx="3" fill="#8B9197"/>
+  <path d="M488 494 Q488 524 528 524" fill="none" stroke="#8B9197" stroke-width="26"/>
+
+  <!-- Leader lines -->
+  <g stroke="#0F6539" stroke-width="1.5" fill="#0F6539">
+    <line x1="39" y1="192" x2="39" y2="169"/><circle cx="39" cy="169" r="3.5"/>
+    <line x1="262" y1="54" x2="262" y2="150"/><circle cx="262" cy="150" r="3.5"/>
+    <line x1="124" y1="50" x2="154" y2="128"/><circle cx="154" cy="128" r="3.5"/>
+    <line x1="400" y1="50" x2="370" y2="129"/><circle cx="370" cy="129" r="3.5"/>
+    <line x1="540" y1="50" x2="505" y2="129"/><circle cx="505" cy="129" r="3.5"/>
+    <line x1="250" y1="212" x2="476" y2="212"/><circle cx="476" cy="212" r="3.5"/>
+    <line x1="250" y1="330" x2="472" y2="330"/><circle cx="472" cy="330" r="3.5"/>
+    <line x1="250" y1="399" x2="472" y2="399"/><circle cx="472" cy="399" r="3.5"/>
+    <line x1="250" y1="442" x2="470" y2="442"/><circle cx="470" cy="442" r="3.5"/>
+    <line x1="546" y1="512" x2="536" y2="520"/><circle cx="536" cy="520" r="3.5"/>
+  </g>
+
+  <!-- Labels -->
+  <g font-family="Arial, Helvetica, sans-serif" fill="#1E2B24">
+    <g font-size="20" font-weight="700">
+      <text x="12" y="212">Stop end</text>
+      <text x="262" y="26" text-anchor="middle">Gutter</text>
+      <text x="120" y="42" text-anchor="middle">Bracket</text>
+      <text x="410" y="42" text-anchor="middle">Joint bracket</text>
+      <text x="562" y="42" text-anchor="middle">Running outlet</text>
+      <text x="240" y="208" text-anchor="end">Downpipe</text>
+      <text x="240" y="335" text-anchor="end">Branch</text>
+      <text x="240" y="404" text-anchor="end">Connector</text>
+      <text x="240" y="447" text-anchor="end">Downpipe clip</text>
+      <text x="550" y="508">Shoe</text>
+    </g>
+    <g font-size="16" fill="#4A5550">
+      <text x="262" y="47" text-anchor="middle">125mm · 4m lengths</text>
+      <text x="240" y="230" text-anchor="end">74mm · 4m lengths</text>
+    </g>
+  </g>
+</svg>
