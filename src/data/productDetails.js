@@ -301,7 +301,7 @@ export const productDetails = {
         intro: 'Real builds, photographed on site, with how long each one took.',
         cols: 4,
         items: [
-          { img: '/assets/projects/karen-a-frame/karen-a-frame-truss-erection-2.webp', title: 'Karen A-Frame', desc: 'A resort unit in Karen, framed in Light Gauge Steel and lined with fiber cement boards.', spec: 'About 5 weeks', link: { href: '/projects/karen-a-frame/', label: 'View project' } },
+          { img: '/assets/projects/karen-a-frame/karen-a-frame-truss-erection-2-v2.webp', title: 'Karen A-Frame', desc: 'A resort unit in Karen, framed in Light Gauge Steel and lined with fiber cement boards.', spec: 'About 5 weeks', link: { href: '/projects/karen-a-frame/', label: 'View project' } },
           { img: '/assets/projects/kakamega-shed/kakamega-shed-finished.webp', title: 'Kakamega Multipurpose Shed', desc: 'An events shed we designed, supplied and installed, roof cover included.', spec: 'About 21 days', link: { href: '/projects/kakamega-multipurpose-shed/', label: 'View project' } },
           { img: '/assets/projects/toa-corporation/toa-corporation-finished-waterfront.webp', title: 'TOA Corporation Office Complex', desc: 'Waterfront offices in Mombasa: design, supply, installation, insulation and cladding.', spec: 'About 5 months, in phases', link: { href: '/projects/toa-corporation-mombasa/', label: 'View project' } },
           { img: '/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp', title: 'Nairobi Housing Development', desc: 'Light Gauge Steel roof structures for three- and four-bedroom houses.', spec: 'About 21 days per roof', link: { href: '/projects/nairobi-housing-development/', label: 'View project' } },

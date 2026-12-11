@@ -38,7 +38,7 @@ export const caseStudies = [
     heroImage: `${dir}/karen-a-frame-standing-seam-cladding.webp`,
     // JPEG, not WebP: WhatsApp link previews do not reliably show WebP.
     shareImage: `${dir}/karen-a-frame-share.jpg`,
-    cardImage: `${dir}/karen-a-frame-truss-erection-2.webp`,
+    cardImage: `${dir}/karen-a-frame-truss-erection-2-v2.webp`,
     cardAlt: 'Light Gauge Steel A-frame trusses standing over the floor frame of the Karen resort unit',
     scope: ['Light Gauge Steel frame', 'Fiber cement boards', 'About 5 weeks on site'],
     facts: [
@@ -59,7 +59,7 @@ export const caseStudies = [
       { img: `${dir}/karen-a-frame-fibre-cement-interior.webp`, title: '7. Interior Boards', desc: 'Fiber cement boards line the inside walls.' },
     ],
     gallery: [
-      { src: `${dir}/karen-a-frame-truss-erection-2.webp`, alt: 'Workers inside the Light Gauge Steel frame as the A-frame trusses go up' },
+      { src: `${dir}/karen-a-frame-truss-erection-2-v2.webp`, alt: 'Workers inside the Light Gauge Steel frame as the A-frame trusses go up' },
       { src: `${dir}/karen-a-frame-purlin-installation.webp`, alt: 'Purlins being fixed along the Light Gauge Steel A-frame trusses' },
       { src: `${dir}/karen-a-frame-gable-frame.webp`, alt: 'The gable end of the Karen A-frame in bare Light Gauge Steel' },
     ],
