@@ -69,14 +69,14 @@ export const products = [
   },
   {
     tag: "Boards & Cladding",
-    img: "/assets/fiber-cement/fiber-cement-09.jpeg",
-    alt: "Fiber cement cladding",
+    img: "/assets/fiber-cement/fiber-cement-08.jpeg",
+    alt: "Wood-look fiber cement cladding planks on a house",
     title: "Fiber Cement",
     slug: "fiber-cement",
     link: "/products/fiber-cement/",
     cta: "View Details",
-    desc: "Fire-, termite- and weather-resistant fiber cement boards for ceilings, wall cladding and flooring \u2014 indoors and out.",
-    features: ["Water & fire resistant", "Asbestos-free", "Indoor & outdoor use"],
+    desc: "Fiber cement boards for ceilings, walls, floors and wood-look cladding, supplied and installed by our team.",
+    features: ["Supplied and installed", "Fire-rated, quiet walls", "Asbestos-free"],
   },
   {
     tag: "Rainwater",
