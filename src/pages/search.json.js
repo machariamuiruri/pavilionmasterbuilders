@@ -161,7 +161,7 @@ export async function GET() {
     u: '/',
     t: 'Pavilion Master Builders',
     k: 'Home',
-    d: 'Sustainable building solutions across East Africa — roofing, light gauge steel, decorative cement, cladding and more.',
+    d: 'Sustainable building solutions across East Africa — roofing, Light Gauge Steel, decorative cement, cladding and more.',
     b: textOf({ stats, services, whyChoose, testimonials }),
     w: WEIGHT.home,
   });
