@@ -3,14 +3,14 @@
 export const products = [
   {
     tag: "Alternative Build",
-    img: "/assets/light-gauge-steel/lgs-01.jpeg",
-    alt: "Light gauge steel framing",
+    img: "/assets/projects/nairobi-housing/nairobi-housing-trusses-erected.webp",
+    alt: "Light Gauge Steel roof trusses on a house in Nairobi",
     title: "Light Gauge Steel",
     slug: "light-gauge-steel",
     link: "/products/light-gauge-steel/",
     cta: "View Details",
-    desc: "FRAMECAD\u00ae automated light gauge steel \u2014 trusses, wall panels and floor joists engineered with software-driven precision for speed and strength.",
-    features: ["Up to 40% faster builds", "Software-driven precision", "Trussing, panels & joists"],
+    desc: "Roof trusses, wall panels and floors designed and made in-house, then supplied to your builder or built by our team.",
+    features: ["Up to 40% faster builds", "Frames made in-house", "Design, frames or full build"],
   },
   {
     tag: "Steel Framed",
@@ -20,7 +20,7 @@ export const products = [
     slug: "a-frame-structures",
     link: "/products/a-frame-structures/",
     cta: "View Details",
-    desc: "Steel-framed A-Frame homes, cabins and lodges \u2014 the classic steep roofline, built in light gauge steel instead of timber.",
+    desc: "Steel-framed A-Frame homes, cabins and lodges \u2014 the classic steep roofline, built in Light Gauge Steel instead of timber.",
     features: ["Faster to build than timber", "No termites or rot", "Homes, cabins & lodges"],
   },
   {
