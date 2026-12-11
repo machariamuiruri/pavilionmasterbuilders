@@ -647,7 +647,7 @@ export const productDetails = {
       { icon: 'fa-landmark', title: 'Built to Last', desc: 'Durable in adverse weather.' },
     ],
     faqs: [
-      { q: 'What is alternative building technology?', a: 'Alternative building technology uses modern materials and methods — such as light gauge steel framing — in place of conventional masonry, to deliver durable structures faster and more sustainably.' },
+      { q: 'What is alternative building technology?', a: 'Alternative building technology uses modern materials and methods — such as Light Gauge Steel framing — in place of conventional masonry, to deliver durable structures faster and more sustainably.' },
       { q: 'What types of buildings can be delivered with alternative building methods?', a: 'Homes, schools, churches, cabins, hotels and hospitals can all be delivered using Pavilion Master Builders’ alternative building approach.' },
       { q: 'Is alternative building more affordable than traditional construction?', a: 'Alternative building reduces on-site labour and construction time, which lowers overall project costs compared with conventional masonry construction — request a free quote for figures specific to your project.' },
     ],
@@ -705,7 +705,7 @@ export const productDetails = {
     // /products/ index builds its card from here and needs real alt text for
     // the hero image. Optional everywhere else.
     heroAlt: 'Steel-framed A-Frame cabin under construction, viewed from the gable end',
-    intro: 'The A-Frame has long been the shape of the classic retreat — steep, symmetrical rooflines that shed rain, flood the interior with light, and make a small footprint feel dramatic. We build ours in light-gauge steel, not timber. That means faster construction, no risk of termite damage or rot, and a frame engineered to hold its shape for decades with minimal upkeep. It’s built on the same <a href="/products/light-gauge-steel/">light-gauge steel framing system</a> behind our other steel structures.',
+    intro: 'The A-Frame has long been the shape of the classic retreat — steep, symmetrical rooflines that shed rain, flood the interior with light, and make a small footprint feel dramatic. We build ours in Light Gauge Steel, not timber. That means faster construction, no risk of termite damage or rot, and a frame engineered to hold its shape for decades with minimal upkeep. It’s built on the same <a href="/products/light-gauge-steel/">Light Gauge Steel framing system</a> behind our other steel structures.',
     ctaHeading: 'Ready to Build Your A-Frame?',
     ctaBody: 'Tell us about your site and vision, and we’ll put together a free consultation and quote.',
     highlights: [
@@ -715,7 +715,7 @@ export const productDetails = {
       { icon: 'fa-wrench', title: 'Low Maintenance', desc: 'No repainting, no seasonal pest treatment.' },
     ],
     faqs: [
-      { q: 'What is an A-Frame structure built from?', a: 'Pavilion’s A-Frame structures are built on light-gauge steel framing rather than timber, giving the classic A-Frame shape a termite-proof, low-maintenance structure.' },
+      { q: 'What is an A-Frame structure built from?', a: 'Pavilion’s A-Frame structures are built on Light Gauge Steel framing rather than timber, giving the classic A-Frame shape a termite-proof, low-maintenance structure.' },
       { q: 'Are steel A-Frame homes more durable than timber A-Frames?', a: 'Yes — galvanized steel resists termites, rot and warping even in humid or high-rainfall conditions, which timber-framed A-Frames are prone to.' },
       { q: 'What are A-Frame structures typically used for?', a: 'A-Frames suit weekend and holiday homes, glamping cabins, guest cottages, garden studios and farm retreats.' },
       { q: 'How long does it take to build a steel A-Frame?', a: 'Prefabricated steel components are fabricated off-site and assembled on-site, so steel A-Frames go up faster than conventional timber or masonry construction.' },
@@ -762,9 +762,9 @@ export const productDetails = {
       {
         type: 'gallery',
         heading: 'From Foundation to Peak',
-        intro: 'Under construction: our light-gauge steel A-Frame, from foundation to peak.',
+        intro: 'Under construction: our Light Gauge Steel A-Frame, from foundation to peak.',
         images: [
-          { src: '/assets/a-frame-structures/a-frame-progress-1.jpeg', alt: 'Light-gauge steel A-Frame under construction, side elevation showing the full length of the steel roof trusses' },
+          { src: '/assets/a-frame-structures/a-frame-progress-1.jpeg', alt: 'Light Gauge Steel A-Frame under construction, side elevation showing the full length of the steel roof trusses' },
           { src: '/assets/a-frame-structures/a-frame-progress-2.jpeg', alt: 'Steel-framed A-Frame viewed from the gable end, with the floor structure and apex trusses in place' },
         ],
       },

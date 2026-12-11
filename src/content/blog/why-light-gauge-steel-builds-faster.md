@@ -1,15 +1,15 @@
 ---
 title: "Why Light Gauge Steel Builds Faster"
-description: "Light gauge steel framing can cut a build programme substantially — but the saving comes from the factory, not the site. Here is where the time actually goes."
+description: "Light Gauge Steel framing can cut a build programme substantially — but the saving comes from the factory, not the site. Here is where the time actually goes."
 pubDate: 2026-08-26
 category: "Construction Methods"
 tags: ["light gauge steel", "framecad", "programme"]
 heroImage: "/assets/light-gauge-steel/lgs-01.jpeg"
-heroAlt: "Light gauge steel framing erected on site"
+heroAlt: "Light Gauge Steel framing erected on site"
 relatedProducts: ["light-gauge-steel", "alternative-building"]
 ---
 
-The claim that light gauge steel builds faster is repeated so often that it has stopped
+The claim that Light Gauge Steel builds faster is repeated so often that it has stopped
 meaning very much. It is true, but the reason is frequently misunderstood — and that
 misunderstanding leads people to expect savings in the wrong place.
 
@@ -19,7 +19,7 @@ Conventional framing is *made* on site. Members are measured, cut and fixed in p
 which means the programme absorbs every delay: weather, labour availability, rework from
 measurement error.
 
-Light gauge steel inverts this. Members are rolled to precise dimensions in a controlled
+Light Gauge Steel inverts this. Members are rolled to precise dimensions in a controlled
 environment, pre-punched for services, and labelled for assembly. What arrives on site is
 closer to a kit than a pile of raw material.
 
@@ -49,7 +49,7 @@ produces the programme certainty.
 
 ## Is it right for your project?
 
-Light gauge steel suits repetitive layouts, tight programmes and difficult sites. It is
+Light Gauge Steel suits repetitive layouts, tight programmes and difficult sites. It is
 less compelling for small one-off builds where design is still fluid.
 
 If you are weighing it against conventional construction, the useful comparison is not

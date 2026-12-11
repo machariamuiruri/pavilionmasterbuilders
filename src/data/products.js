@@ -26,7 +26,7 @@ export const products = [
   {
     tag: "Eco Build",
     img: "/assets/alternative-building/alt-building-toa-blue-roof.jpeg",
-    alt: "Light gauge steel commercial building under construction with blue roof sheeting",
+    alt: "Light Gauge Steel commercial building under construction with blue roof sheeting",
     title: "Alternative Building",
     slug: "alternative-building",
     link: "/products/alternative-building/",

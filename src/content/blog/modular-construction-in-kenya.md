@@ -1,11 +1,11 @@
 ---
 title: "Modular Construction in Kenya: A Turnkey Guide"
-description: "How modular construction works in Kenya — light gauge steel framing, fiber cement cladding and Decra roofing, designed and installed by one contractor."
+description: "How modular construction works in Kenya — Light Gauge Steel framing, fiber cement cladding and Decra roofing, designed and installed by one contractor."
 pubDate: 2026-09-04
 category: "Construction Methods"
 tags: ["modular construction", "light gauge steel", "turnkey"]
 heroImage: "/assets/blog/modular-lgs-frame.webp"
-heroAlt: "A complete light gauge steel frame standing on a concrete slab, walls braced and roof members in place, with green service pipes stubbed up through the floor"
+heroAlt: "A complete Light Gauge Steel frame standing on a concrete slab, walls braced and roof members in place, with green service pipes stubbed up through the floor"
 relatedProducts: ["light-gauge-steel", "fiber-cement", "decra-roofing", "mixx-cement", "alternative-building", "a-frame-structures"]
 draft: false
 ---
@@ -32,9 +32,9 @@ The commercial consequence matters more than the technical one. When fabrication
 controlled, cost becomes predictable — variation comes from design change, not from what
 the site did that week.
 
-## Light gauge steel construction in Kenya
+## Light Gauge Steel construction in Kenya
 
-The structural system is [light gauge steel framing](/products/light-gauge-steel/):
+The structural system is [Light Gauge Steel framing](/products/light-gauge-steel/):
 cold-formed sections rolled to a specific design, pre-punched for services and labelled
 for assembly.
 
