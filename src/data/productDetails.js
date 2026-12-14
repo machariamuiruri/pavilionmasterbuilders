@@ -48,33 +48,40 @@ export const productDetails = {
   // Rebuilt Dec 2026 around why to buy genuine Decra from Pavilion, rather than
   // the brochure. Owner-confirmed: Pavilion is the exclusive genuine Decra
   // distributor in Kenya and supplies AND installs; genuine tiles carry a DECRA
-  // stamp on the back; Decra's own photos may be used. Always 30 years.
+  // stamp on the back; Decra's own photos may be used. The warranty is 50 years
+  // (owner, Dec 2026); no lifespan figure is given. Written for search on
+  // "Decra roofing Kenya", "genuine Decra" and "Decra roofing price in Kenya".
   // Profile specs and colour names come from the Pavilion Decra colour guide
   // (/assets/roofing-decra/decra-colour-guide.jpeg).
   'decra-roofing': {
     slug: 'decra-roofing',
     brand: 'Decra',
     title: 'Decra Roofing',
+    h1: 'Genuine Decra Roofing in Kenya',
+    seoTitle: 'Genuine Decra Roofing in Kenya',
     tag: 'Exclusive Genuine Decra Distributor',
-    tagline: 'Genuine Decra stone-coated steel roofing, supplied and installed by Kenya\u2019s exclusive Decra distributor, with a 30-year warranty.',
-    metaDescription: 'Genuine Decra roofing in Kenya, supplied and installed by the exclusive Decra distributor. Six profiles, 36 colours, 30-year warranty. Free quote.',
+    tagline: 'Genuine Decra stone-coated steel roofing, supplied and installed by Kenya\u2019s exclusive Decra distributor, with a 50-year warranty.',
+    metaDescription: 'Genuine Decra roofing tiles in Kenya, supplied and installed by the exclusive Decra distributor. Six profiles, 36 colours and a 50-year warranty. Free quote.',
     heroImage: '/assets/roofing-decra/decra-roof-example-01.jpeg',
-    intro: 'Pavilion Master Builders is the exclusive distributor of genuine Decra roofing in Kenya. Decra tiles are pressed from steel and coated in natural stone chips, so you get the look of a classic tile roof at a fraction of the weight, on a roof that resists rust, corrosion and UV. We supply the tiles and our own team installs them, from the site visit to the last ridge cap. Building new? Decra sits well on a <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structure, which we also design and build.',
+    intro: 'Pavilion Master Builders is the exclusive distributor of genuine Decra roofing in Kenya. Decra roofing tiles are stone-coated steel: pressed from steel and coated in natural stone chips, so you get the look of a classic tile roof at a fraction of the weight, on a roof that resists rust, corrosion and UV. We supply the tiles from our Nairobi office and our own team installs them, from the site visit to the last ridge cap, with a 50-year warranty on the finished genuine Decra roof. Building new? Decra sits well on a <a href="/products/light-gauge-steel/">Light Gauge Steel</a> roof structure, which we also design and build.',
     highlights: [
       { icon: 'fa-certificate', title: 'Exclusive Distributor', desc: 'Genuine Decra in Kenya comes through us.' },
       { icon: 'fa-helmet-safety', title: 'Supplied & Installed', desc: 'One team from the quote to the finished roof.' },
-      { icon: 'fa-shield-halved', title: '30-Year Warranty', desc: 'On genuine Decra tiles, fixed with Decra nails.' },
+      { icon: 'fa-shield-halved', title: '50-Year Warranty', desc: 'On genuine Decra tiles, fixed with Decra nails.' },
       { icon: 'fa-feather', title: 'Light Steel Roof', desc: 'About 6kg per m\u00b2, far lighter than clay tiles.' },
     ],
     ctaHeading: 'Ready for a Genuine Decra Roof?',
     ctaBody: 'Tell us about your roof and we\u2019ll arrange a site visit and a free quote.',
     faqs: [
-      { q: 'How can I tell if Decra roofing is genuine?', a: 'Turn a tile over: every genuine Decra tile has the DECRA stamp on the back. In Kenya, genuine Decra comes through Pavilion Master Builders, the exclusive distributor, and only genuine Decra carries the 30-year Decra warranty.' },
+      { q: 'How can I tell if Decra roofing is genuine?', a: 'Turn a tile over: every genuine Decra tile has the DECRA stamp on the back. In Kenya, genuine Decra comes through Pavilion Master Builders, the exclusive distributor, and only genuine Decra carries the 50-year Decra warranty.' },
       { q: 'Do you install Decra roofs, or only supply the tiles?', a: 'Both. We supply genuine Decra tiles and accessories, and our own team installs them, so one company is responsible for your roof from the quote to the finished job.' },
-      { q: 'How long does a Decra roof last?', a: 'Genuine Decra tiles are built for a 30-year lifespan with very low maintenance, and are backed by a 30-year warranty.' },
+      { q: 'What warranty does a Decra roof have?', a: 'Genuine Decra roofing tiles come with a 50-year warranty when they are fixed with genuine Decra nails. Fake stone-coated tiles do not carry the Decra warranty, so check for the DECRA stamp on the back of the tile before you buy.' },
       { q: 'Can Decra go on a low-pitched roof?', a: 'The Heritage profile can be fitted on roofs pitched from 12\u00b0. The other five profiles need a pitch of at least 15\u00b0.' },
       { q: 'Is a Decra roof noisy in the rain?', a: 'No. The stone-chip coating softens the sound of rain, so a Decra roof is much quieter than bare metal sheets.' },
-      { q: 'What does a Decra roof cost in Kenya?', a: 'It depends on the profile, the size and pitch of your roof, and the trims and accessories needed to finish it. We visit the site and give you a free, itemised quote.' },
+      { q: 'How much does Decra roofing cost in Kenya?', a: 'It depends on the profile, the size and pitch of your roof, and the trims and accessories needed to finish it. We visit the site and give you a free, itemised quote for supply and installation. Be wary of \u201cDecra\u201d sold far below the going price: it is often not genuine and carries no Decra warranty.' },
+      { q: 'How many Decra tiles do I need per square metre?', a: 'About 2.15 tiles per square metre of roof for the Heritage, Shingle, Milano and Shake profiles, and 2 for the two Fortiza profiles, before allowing for cuts at hips and valleys. We measure your roof and work out the exact number in your quote.' },
+      { q: 'Where can I buy genuine Decra roofing in Kenya?', a: 'From Pavilion Master Builders, the exclusive distributor of genuine Decra in Kenya. Contact our Nairobi office for a site visit and a free quote, or call +254 705 697 163.' },
+      { q: 'Is every stone-coated tile Decra?', a: 'No. Decra is a brand, but many people in Kenya call any stone-coated steel tile \u201cDecra\u201d. Only genuine Decra has the DECRA stamp on the back of every tile and comes with the 50-year Decra warranty.' },
     ],
     sections: [
       {
@@ -114,7 +121,7 @@ export const productDetails = {
           { step: '1', title: 'Site Visit & Quote', desc: 'We measure the roof, help you choose a profile and colour, and send a free quote.' },
           { step: '2', title: 'Supply', desc: 'Genuine Decra tiles with the foil, nails, ridges, barges, flashings and valleys, all trims in your tile colour.' },
           { step: '3', title: 'Installation', desc: 'Our own installers fix the tiles, ridges, flashings and valleys.' },
-          { step: '4', title: '30-Year Warranty', desc: 'Your finished genuine Decra roof is covered for 30 years.' },
+          { step: '4', title: '50-Year Warranty', desc: 'Your finished genuine Decra roof is covered for 50 years.' },
         ],
       },
       {
@@ -128,7 +135,19 @@ export const productDetails = {
           ['Look', 'Tile look, in six profiles', 'Sheet look', 'Classic tile look'],
           ['Breakage', 'Steel tiles do not crack', 'Can dent', 'Brittle: can crack when walked on or struck'],
           ['Roof structure', 'Light timber or Light Gauge Steel', 'Light timber or Light Gauge Steel', 'Heavier trusses for the extra weight'],
-          ['Warranty', '30 years on genuine Decra', 'Depends on brand and gauge', 'Depends on the manufacturer'],
+          ['Warranty', '50 years on genuine Decra', 'Depends on brand and gauge', 'Depends on the manufacturer'],
+        ],
+      },
+      {
+        type: 'feature-grid',
+        heading: 'Decra Roofing Price in Kenya',
+        intro: 'We price every Decra roof from a site visit, in a free quote that lists the tiles, trims and installation. Four things set the price.',
+        cols: 4,
+        items: [
+          { icon: 'fa-layer-group', title: 'Profile', desc: 'Each of the six Decra profiles is priced differently.' },
+          { icon: 'fa-ruler-combined', title: 'Roof Size and Pitch', desc: 'About 2 tiles cover a square metre, so the roof area sets the tile count.' },
+          { icon: 'fa-puzzle-piece', title: 'Trims and Accessories', desc: 'Ridges, barges, valleys, flashings, foil and Decra nails, all in your tile colour.' },
+          { icon: 'fa-helmet-safety', title: 'Installation', desc: 'Fitted by our own team. Height, hips and valleys add to the work.', link: { href: '/?service=Decra%20Roofing#contact', label: 'Get a free Decra quote' } },
         ],
       },
       {
@@ -185,7 +204,7 @@ export const productDetails = {
     ctaBody: 'Send us your roof plan or measurements and we’ll quote DRS supplied and installed. Weighing it up against Decra? We can quote both for the same roof.',
     faqs: [
       { q: 'Where can I buy DRS roofing tiles in Kenya?', a: 'Only from Pavilion Master Builders. We supply DRS tiles with all their trims and accessories, and our own team installs them.' },
-      { q: 'Should I choose DRS or Decra?', a: 'Both are stone-coated steel roofs, and we supply and install both. Decra is the original stone-coated steel brand, with a 30-year warranty. DRS, made by Longbow International in England, is an alternative with a 40-year transferable warranty. Tell us about your roof and we can quote both so you can compare.' },
+      { q: 'Should I choose DRS or Decra?', a: 'Both are stone-coated steel roofs, and we supply and install both. Decra is the original stone-coated steel brand, with a 50-year warranty. DRS, made by Longbow International in England, is an alternative with a 40-year transferable warranty. Tell us about your roof and we can quote both so you can compare.' },
       { q: 'Can DRS tiles go on a Light Gauge Steel roof?', a: 'Yes. On our Nairobi housing development we built the Light Gauge Steel roof structures and roofed them in DRS. The tiles can also be fixed on a timber roof structure.' },
       { q: 'What warranty do DRS tiles have?', a: 'A 40-year limited weatherproof warranty and a 20-year surface-coating warranty, both starting on the date of installation and both transferable to later owners. The full cost of a valid claim is covered for the first 20 years of the weatherproof warranty and the first 10 years of the coating warranty; after that, the cost is shared on a pro-rata basis.' },
       { q: 'What are DRS roofing tiles made of?', a: 'A 0.4mm high-strength steel core, protected on both sides by an alu-zinc layer (AZ120) and a protective coat. On top, a basecoat bonds natural stone chips to the tile, and an acrylic resin finish seals them.' },
@@ -240,7 +259,7 @@ export const productDetails = {
         imageAlt: 'A DRS Heritage stone-coated steel roof tile',
         items: [
           'Both are stone-coated steel: light, strong and finished in natural stone chips.',
-          'Decra is the original stone-coated steel brand, with a 30-year warranty.',
+          'Decra is the original stone-coated steel brand, with a 50-year warranty.',
           'DRS is made by Longbow International in England, with a 40-year transferable warranty.',
           'Not sure? We can quote both for the same roof so you can compare.',
         ],
