@@ -5,18 +5,29 @@
 //   feature-grid  cols: 3 | 4      fixed column count instead of auto-fit
 //                 fit: 'contain'   show the whole image on a light panel
 //                                  (tile strips) instead of cropping it
+//                 fit: 'product'   a taller white panel for packshots;
+//                                  an item with imgFit: 'cover' fills it
 //   spec-table    collapsible: 'Label'  start closed behind that label
 //   split         image beside a heading, intro and checklist; cta?: {href, label}
 //   gallery       more?: {href, label} adds a link under the photos
 // A feature-grid item may carry swatches: [{name, img}], shown as colour chips
 // with their names under the card text. A feature-grid block may carry them
 // too, shown once as a labelled row above the cards (colours shared by all).
-// A feature-grid item may carry link: {href, label}, shown under its text.
+// A feature-grid item may carry link: {href, label}, shown under its text;
+// with button: true it shows as a button, and an external (http) link opens in
+// a new tab. An item's photo uses imgAlt for its alt text when given.
+//   calculator    "how much do I need": area and coats in, litres and packs
+//                 out, with a WhatsApp order link carrying the result.
+//                 rate (m² per litre per coat), packs ([{litres, label}] largest
+//                 first), upgradeAt (that many small packs become one large),
+//                 product (named in the order message), whatsapp (wa.me base).
+import { whatsapp } from '../data/site.js';
 const { block, alt = false } = Astro.props;
 const gridClass = [
   'pfeature-grid',
   block.cols && `cols-${block.cols}`,
   block.fit === 'contain' && 'tiles',
+  block.fit === 'product' && 'products',
 ].filter(Boolean).join(' ');
 ---
 {block.type === 'feature-grid' && (
@@ -37,7 +48,7 @@ const gridClass = [
         {block.items.map((it) => (
           <div class="pfeature-card">
             {it.img
-              ? <div class="pfeature-photo"><img src={it.img} alt={it.title} loading="lazy" /></div>
+              ? <div class={`pfeature-photo${it.imgFit === 'cover' ? ' cover' : ''}`}><img src={it.img} alt={it.imgAlt ?? it.title} loading="lazy" /></div>
               : it.step
                 ? <div class="pfeature-step" aria-hidden="true">{it.step}</div>
                 : <div class="pfeature-icon"><i class={`fas ${it.icon}`} aria-hidden="true"></i></div>}
@@ -53,7 +64,13 @@ const gridClass = [
               )}
               {it.swatches && <p class="pchip-names">{it.swatches.map((c) => c.name).join(' \u00b7 ')}</p>}
               {it.spec && <div class="pfeature-spec">{it.spec}</div>}
-              {it.link && <a class="pfeature-link" href={it.link.href}>{it.link.label} <span aria-hidden="true">&rarr;</span></a>}
+              {it.link && (() => {
+                const ext = it.link.href.startsWith('http');
+                const wa = it.link.href.includes('wa.me/');
+                return it.link.button
+                  ? <a class="btn-primary pfeature-btn" href={it.link.href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined}>{wa && <i class="fab fa-whatsapp" aria-hidden="true"></i>} {it.link.label}</a>
+                  : <a class="pfeature-link" href={it.link.href} target={ext ? '_blank' : undefined} rel={ext ? 'noopener noreferrer' : undefined}>{it.link.label} <span aria-hidden="true">&rarr;</span></a>;
+              })()}
             </div>
           </div>
         ))}
@@ -73,7 +90,7 @@ const gridClass = [
         <details class="pfaq-item pspec-details">
           <summary><span class="pspec-summary">{block.collapsible}</span></summary>
           <div class="applications-wrap pspec-body">
-            <table class="applications-table spec-table">
+            <table class={`applications-table spec-table${block.columns?.length === 2 ? ' two-col' : ''}`}>
               <thead><tr>{block.columns.map((c) => <th>{c}</th>)}</tr></thead>
               <tbody>
                 {block.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
@@ -83,7 +100,7 @@ const gridClass = [
         </details>
       ) : (
         <div class="applications-wrap">
-          <table class="applications-table spec-table">
+          <table class={`applications-table spec-table${block.columns?.length === 2 ? ' two-col' : ''}`}>
             <thead><tr>{block.columns.map((c) => <th>{c}</th>)}</tr></thead>
             <tbody>
               {block.rows.map((row) => <tr>{row.map((cell) => <td>{cell}</td>)}</tr>)}
@@ -177,6 +194,44 @@ const gridClass = [
   </section>
 )}
 
+{block.type === 'calculator' && (
+  <section class={`pblock${alt ? ' alt' : ''}`}>
+    <div class="pblock-inner">
+      <div class="pblock-head">
+        <h2>{block.heading}</h2>
+        {block.intro && <p>{block.intro}</p>}
+      </div>
+      <form class="pcalc" onsubmit="return false"
+        data-rate={block.rate}
+        data-packs={JSON.stringify(block.packs)}
+        data-upgrade-at={block.upgradeAt}
+        data-product={block.product}
+        data-wa={whatsapp.split('?')[0]}>
+        <div class="pcalc-fields">
+          <label class="pcalc-field">
+            <span>Area to treat (m²)</span>
+            <input type="number" name="area" min="0.5" step="0.5" value={block.defaultArea ?? 6} inputmode="decimal" required />
+          </label>
+          <label class="pcalc-field">
+            <span>Coats</span>
+            <select name="coats">
+              <option value="2" selected>2 coats</option>
+              <option value="3">3 coats (heavy or pitted rust)</option>
+            </select>
+          </label>
+          {block.example && <p class="pcalc-example">{block.example}</p>}
+        </div>
+        <div class="pcalc-result" aria-live="polite">
+          <p class="pcalc-litres">You need about <strong data-out="litres">–</strong> litres</p>
+          <p class="pcalc-packs">Order <strong data-out="packs">–</strong></p>
+          <a class="btn-primary pcalc-order" data-out="order" href={whatsapp} target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Order This on WhatsApp</a>
+        </div>
+      </form>
+      {block.note && <p class="pcalc-note">{block.note}</p>}
+    </div>
+  </section>
+)}
+
 {block.type === 'gallery' && (
   <section class={`pblock${alt ? ' alt' : ''}`}>
     <div class="pblock-inner">
@@ -198,3 +253,60 @@ const gridClass = [
     </div>
   </section>
 )}
+
+<script>
+  // "How much do I need?" calculators: litres = area x coats / rate, rounded up
+  // to 0.1 L, then made up from the packs on offer, largest first. When the
+  // small packs needed reach upgradeAt, one more large pack is suggested
+  // instead. The order button carries the result into a WhatsApp message.
+  document.querySelectorAll('form.pcalc').forEach((form) => {
+    const rate = parseFloat(form.dataset.rate);
+    const packs = JSON.parse(form.dataset.packs || '[]');
+    const upgradeAt = parseInt(form.dataset.upgradeAt || '0', 10);
+    const product = form.dataset.product;
+    const waBase = form.dataset.wa;
+    const area = form.querySelector('input[name="area"]');
+    const coats = form.querySelector('select[name="coats"]');
+    const out = (k) => form.querySelector(`[data-out="${k}"]`);
+
+    const plural = (n, label) => `${n} × ${label}`;
+
+    function update() {
+      const a = parseFloat(String(area.value).replace(',', '.'));
+      const c = parseInt(coats.value, 10);
+      const order = out('order');
+      if (!(a > 0) || !(rate > 0) || !packs.length) {
+        out('litres').textContent = '–';
+        out('packs').textContent = 'enter the area above';
+        order.setAttribute('href', `${waBase}?text=${encodeURIComponent(`Hello Pavilion Master Builders, I'd like to order ${product}. Please send the price and delivery details.`)}`);
+        return;
+      }
+      const litres = Math.ceil((a * c / rate) * 10) / 10;
+      // Packs, largest first; the smallest pack takes the remainder, rounded up.
+      const counts = packs.map(() => 0);
+      let left = litres;
+      packs.forEach((p, i) => {
+        if (i < packs.length - 1) {
+          counts[i] = Math.floor(left / p.litres + 1e-9);
+          left -= counts[i] * p.litres;
+        } else {
+          counts[i] = Math.max(0, Math.ceil(left / p.litres - 1e-9));
+        }
+      });
+      if (packs.length > 1 && upgradeAt > 0 && counts[packs.length - 1] >= upgradeAt) {
+        counts[packs.length - 1] = 0;
+        counts[packs.length - 2] += 1;
+      }
+      const parts = packs.map((p, i) => counts[i] ? plural(counts[i], p.label) : null).filter(Boolean);
+      const packText = parts.join(' + ');
+      out('litres').textContent = litres.toLocaleString('en-GB', { maximumFractionDigits: 1 });
+      out('packs').textContent = packText;
+      const msg = `Hello Pavilion Master Builders, I'd like to order ${product}: ${packText} (for about ${a} m², ${c} coats). Please send the price and delivery details.`;
+      order.setAttribute('href', `${waBase}?text=${encodeURIComponent(msg)}`);
+    }
+
+    area.addEventListener('input', update);
+    coats.addEventListener('change', update);
+    update();
+  });
+</script>

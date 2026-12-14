@@ -42,6 +42,10 @@ export const socials = [
 // WhatsApp deep link (primary Nairobi line)
 export const whatsapp = "https://wa.me/254705697163?text=Hello%20Pavilion%20Master%20Builders%2C%20I%27d%20like%20to%20ask%20about%20your%20construction%20services.";
 
+// A WhatsApp link to the same line with the message already written, so an
+// enquiry arrives saying what it is about (a product, a pack size).
+export const waLink = (text) => `${whatsapp.split('?')[0]}?text=${encodeURIComponent(text)}`;
+
 export const navLinks = [
   { label: "Home", href: "/" },
   { label: "About", href: "/about/" },
@@ -55,7 +59,7 @@ export const navLinks = [
       { label: "DRS Roofing Tiles", href: "/products/drs-roofing-tiles/" },
       { label: "Fiber Cement", href: "/products/fiber-cement/" },
       { label: "uPVC Gutters", href: "/products/upvc-gutters/" },
-      { label: "Rust Converter", href: "/products/rust-converter/" },
+      { label: "Neutrarust Rust Converter", href: "/products/rust-converter/" },
       { label: "Re-roofing & Cleaning", href: "/products/reroofing-cleaning/" },
     ],
   },
@@ -76,6 +80,22 @@ export const services = [
   "uPVC Gutters", "Rust Converter (Neutrarust)", "Alternative Building",
   "A-Frame Structures", "Re-roofing & Roof Cleaning", "General Enquiry",
 ];
+
+// Which `services` option a product page's "Request a Quote" button picks in
+// the enquiry form, so the visitor doesn't have to. Each value must match an
+// option above exactly; main.js ignores a value that matches none.
+export const quoteService = {
+  'decra-roofing': 'Decra Roofing',
+  'drs-roofing-tiles': 'DRS Roofing Tiles',
+  'light-gauge-steel': 'Light Gauge Steel',
+  'mixx-cement': 'Mixx Cement',
+  'fiber-cement': 'Fiber Cement Boards',
+  'upvc-gutters': 'uPVC Gutters',
+  'rust-converter': 'Rust Converter (Neutrarust)',
+  'alternative-building': 'Alternative Building',
+  'a-frame-structures': 'A-Frame Structures',
+  'reroofing-cleaning': 'Re-roofing & Roof Cleaning',
+};
 
 export const testimonials = [
   { initials: "SK", name: "Sarah Kimani", role: "Residential - Karen", text: "Pavilion Master Builders transformed our vision into reality. Their professionalism, attention to detail, and timeline management were impeccable. The quality of work exceeded our expectations!" },

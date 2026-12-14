@@ -122,13 +122,37 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
-        // GA4 phone/email click tracking. One delegated listener covers every
-        // tel:/mailto: link on the page, including ones inside blog posts.
+        // A product page's "Request a Quote" links here as /?service=<option>#contact,
+        // so the form opens with that product chosen. A value that matches no
+        // option is ignored and the form keeps its first option.
+        var serviceSelect = document.getElementById('cf-service');
+        if (serviceSelect) {
+            var wanted = new URLSearchParams(window.location.search).get('service');
+            if (wanted) {
+                Array.prototype.forEach.call(serviceSelect.options, function (opt) {
+                    if (opt.value === wanted) serviceSelect.value = wanted;
+                });
+            }
+        }
+
+        // GA4 phone/email/WhatsApp click tracking. One delegated listener covers
+        // every such link on the page, including ones inside blog posts. A
+        // WhatsApp click also records the opening message (which product, which
+        // pack size), cut to GA4's 100-character limit for parameter values.
         document.addEventListener('click', function (e) {
             if (typeof gtag !== 'function') return;
-            var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"]');
+            var link = e.target.closest && e.target.closest('a[href^="tel:"], a[href^="mailto:"], a[href*="wa.me/"]');
             if (!link) return;
             var href = link.getAttribute('href');
+            if (href.indexOf('wa.me/') !== -1) {
+                var text = '';
+                try { text = new URL(href).searchParams.get('text') || ''; } catch (err) { text = ''; }
+                gtag('event', 'whatsapp_click', {
+                    link_url: href.split('?')[0],
+                    whatsapp_message: text.slice(0, 100)
+                });
+                return;
+            }
             var name = href.indexOf('tel:') === 0 ? 'phone_click' : 'email_click';
             gtag('event', name, { link_url: href });
         });

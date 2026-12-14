@@ -2535,3 +2535,55 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
     .site-search,
     .site-search-inner { transition: none; }
 }
+
+/* Order buttons on product cards (feature-grid link with button: true) */
+.pfeature-btn { margin-top: 1.1rem; align-self: flex-start; padding: 0.8rem 1.6rem; font-size: 0.92rem; }
+.pfeature-btn i, .product-hero-ctas .btn-primary i, .final-cta-buttons .btn-primary i, .pcalc-order i { margin-right: 0.35rem; }
+
+/* Final call to action with two buttons: order on WhatsApp, request a quote */
+.final-cta-buttons { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; }
+.final-cta a.btn-secondary { color: #fff; border-color: rgba(255, 255, 255, 0.6); background: rgba(255, 255, 255, 0.06); }
+.final-cta a.btn-secondary:hover { background: rgba(255, 255, 255, 0.16); }
+
+/* "How much do I need?" calculator */
+.pcalc {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 2rem;
+    max-width: 900px; margin: 0 auto; padding: 2.2rem; background: #fff; border-radius: 22px;
+    box-shadow: 0 15px 45px rgba(15, 101, 57, 0.08);
+}
+.pcalc-fields { display: flex; flex-direction: column; gap: 1.2rem; }
+.pcalc-field { display: flex; flex-direction: column; gap: 0.45rem; font-weight: 500; color: var(--primary); }
+.pcalc-field input, .pcalc-field select {
+    font: inherit; font-weight: 400; color: var(--text); padding: 0.8rem 1rem;
+    border: 1px solid rgba(0, 0, 0, 0.18); border-radius: 12px; background: #fff;
+}
+.pcalc-field input:focus, .pcalc-field select:focus { outline: 2px solid var(--pavilion-green); outline-offset: 1px; }
+.pcalc-example { font-size: 0.88rem; color: var(--text-light); line-height: 1.6; }
+.pcalc-result {
+    display: flex; flex-direction: column; justify-content: center; gap: 0.6rem;
+    padding: 1.6rem; border-radius: 16px; background: var(--off-white);
+}
+.pcalc-litres { font-size: 1.15rem; color: var(--text); }
+.pcalc-litres strong { font-size: 2rem; color: var(--pavilion-green); }
+.pcalc-packs { font-size: 1.05rem; color: var(--text); }
+.pcalc-packs strong { color: var(--pavilion-green); }
+.pcalc-order { margin-top: 0.6rem; align-self: flex-start; }
+.pcalc-note { max-width: 900px; margin: 1.2rem auto 0; font-size: 0.88rem; color: var(--text-light); line-height: 1.6; text-align: center; }
+@media (max-width: 768px) {
+    .pcalc { grid-template-columns: 1fr; padding: 1.4rem; gap: 1.4rem; }
+    .pcalc-order, .pfeature-btn { align-self: stretch; text-align: center; }
+    .final-cta-buttons a { width: 100%; text-align: center; }
+}
+
+/* Packshots (feature-grid fit: 'product'): a taller white panel so a bottle
+   or tin shows whole and large; an item with imgFit: 'cover' fills it. */
+.pfeature-grid.products .pfeature-photo { height: 260px; background: #fff; padding: 1.2rem; }
+.pfeature-grid.products .pfeature-photo img { object-fit: contain; }
+.pfeature-grid.products .pfeature-photo.cover { padding: 0; }
+.pfeature-grid.products .pfeature-photo.cover img { object-fit: cover; }
+/* A two-column spec table fits a phone screen instead of scrolling sideways. */
+.applications-table.two-col { min-width: 0; }
+@media (max-width: 768px) {
+    .applications-table.two-col th, .applications-table.two-col td { padding: 0.8rem 0.9rem; font-size: 0.86rem; }
+    .pfeature-grid.products .pfeature-photo { height: 190px; }
+}

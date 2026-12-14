@@ -1,12 +1,16 @@
 ---
-import { whatsapp } from '../data/site.js';
+import { whatsapp, waLink } from '../data/site.js';
+// A page can pass its own opening message (a product page names the product),
+// so the chat arrives saying what it is about. Without one, the general line.
+const { text } = Astro.props;
+const href = text ? waLink(text) : whatsapp;
 ---
 <div class="whatsapp-chat">
-  <a class="whatsapp-chat__label" href={whatsapp} target="_blank" rel="noopener noreferrer">
+  <a class="whatsapp-chat__label" href={href} target="_blank" rel="noopener noreferrer">
     <i class="fab fa-whatsapp"></i>
     Chat on WhatsApp
   </a>
-  <a class="whatsapp-chat__button" href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
+  <a class="whatsapp-chat__button" href={href} target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp">
     <i class="fab fa-whatsapp"></i>
   </a>
 </div>

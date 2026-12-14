@@ -19,6 +19,14 @@ The usual fix is hours of grinding and wire-brushing to get back to bare metal, 
 
 This guide covers what causes rust, the three main ways to treat it, and exactly how to apply a rust converter so the job lasts.
 
+<div class="blog-inline-cta">
+  <p>We keep genuine Neutrarust 661 in stock in Nairobi, in 1 litre and 5 litre packs.</p>
+  <div class="blog-inline-cta__buttons">
+    <a class="btn-primary" href="/products/rust-converter/">See Sizes and Order</a>
+    <a class="btn-secondary btn-whatsapp" href="https://wa.me/254705697163?text=Hello%20Pavilion%20Master%20Builders%2C%20I%E2%80%99d%20like%20to%20order%20Neutrarust%20661%20rust%20converter.%20Please%20send%20the%20price%20and%20delivery%20details." target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> Order on WhatsApp</a>
+  </div>
+</div>
+
 ## What causes rust?
 
 Rust is iron oxide. It forms when iron or steel is exposed to water and oxygen together. Rain, humidity, condensation and salt all speed it up. Once rust starts, it's porous and flaky, so it holds moisture against the metal and keeps eating deeper. Painting straight over loose rust doesn't stop it. The rust keeps spreading underneath until the paint bubbles and peels off.
@@ -150,10 +158,10 @@ Use it within 12 months. Store it between 5°C and 35°C, out of direct sunlight
 
 ## Buy Neutrarust 661 rust converter in Kenya
 
-Pavilion Master Builders stocks [Neutrarust 661](/products/rust-converter/) in Nairobi. Contact us for current pack sizes and prices, or for advice on the right quantity for your project.
+Pavilion Master Builders keeps genuine [Neutrarust 661](/products/rust-converter/) in stock in Nairobi, in 1 litre and 5 litre packs. Order on WhatsApp and we'll send it by Bolt or Uber at your cost, or collect it from our office. Not sure how much you need? The [calculator on our Neutrarust page](/products/rust-converter/) works it out.
 
+- **WhatsApp:** [+254 705 697 163](https://wa.me/254705697163?text=Hello%20Pavilion%20Master%20Builders%2C%20I%E2%80%99d%20like%20to%20order%20Neutrarust%20661%20rust%20converter.%20Please%20send%20the%20price%20and%20delivery%20details.)
 - **Call:** [+254 705 697 163](tel:+254705697163) or [+254 731 760 545](tel:+254731760545)
-- **WhatsApp:** [+254 705 697 163](https://wa.me/254705697163)
 - **Visit:** our Nairobi office at Vision Plaza, Mombasa Road
 - **Email:** [info@pavilionmasterbuilders.com](mailto:info@pavilionmasterbuilders.com)
 
