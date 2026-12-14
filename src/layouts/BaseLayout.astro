@@ -26,6 +26,9 @@ const {
   // page rather than one per schema type, since repeated @context blocks are
   // what trip up Google's Rich Results linter on multi-schema pages.
   extraSchema = [],
+  // Opening message for the floating WhatsApp button. Product pages name their
+  // product; other pages leave it unset and get the general message.
+  whatsappText,
 } = Astro.props;
 
 // Pages pass the bare page title; the company name is appended here rather than
@@ -147,7 +150,7 @@ const schema = {
   <Nav />
   <slot />
   <Footer />
-  <WhatsApp />
+  <WhatsApp text={whatsappText} />
   <script>
     import '../scripts/main.js';
     import '../scripts/search.js';

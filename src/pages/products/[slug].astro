@@ -4,6 +4,7 @@ import ProductSection from '../../components/ProductSection.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { productDetails, productOrder } from '../../data/productDetails.js';
 import { products } from '../../data/products.js';
+import { waLink, quoteService } from '../../data/site.js';
 
 export function getStaticPaths() {
   return productOrder.map((slug) => ({
@@ -19,6 +20,16 @@ const others = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
 const origin = Astro.site.origin;
 const pageUrl = `${origin}/products/${product.slug}/`;
+
+// "Request a Quote" opens the enquiry form with this product already chosen.
+const service = quoteService[product.slug];
+const quoteHref = service ? `/?service=${encodeURIComponent(service)}#contact` : '/#contact';
+// A product sold off the shelf carries `order: {label, text}`: its main button
+// then opens WhatsApp with the order message written, and the quote button
+// moves to second place. Every product page's floating WhatsApp button names
+// the product.
+const orderHref = product.order ? waLink(product.order.text) : null;
+const whatsappText = `Hello Pavilion Master Builders, I'd like to ask about ${product.title}.`;
 
 // FAQPage and Product are additive, so a product missing `faqs` still gets a
 // valid graph — just without that node. No AggregateRating here: we have no
@@ -39,7 +50,11 @@ const extraSchema = [
     description: product.metaDescription ?? product.tagline,
     image: `${origin}${product.heroImage}`,
     url: pageUrl,
-    brand: { '@type': 'Organization', name: 'Pavilion Master Builders' },
+    // The maker's brand where the product is someone else's (Decra, DRS,
+    // Neutrarust); Pavilion's own name for what Pavilion designs and builds.
+    brand: product.brand
+      ? { '@type': 'Brand', name: product.brand }
+      : { '@type': 'Organization', name: 'Pavilion Master Builders' },
   },
   ...(product.faqs ? [{
     '@type': 'FAQPage',
@@ -51,7 +66,7 @@ const extraSchema = [
   }] : []),
 ];
 ---
-<BaseLayout title={product.title} description={product.metaDescription ?? product.tagline} image={product.shareImage ?? product.heroImage} extraSchema={extraSchema}>
+<BaseLayout title={product.title} description={product.metaDescription ?? product.tagline} image={product.shareImage ?? product.heroImage} extraSchema={extraSchema} whatsappText={whatsappText}>
   <!-- Product hero -->
   {/* The darkening layer is a flat Pavilion Green tint, applied by
       .product-hero::before -- a gradient overlay is off-brand. */}
@@ -64,8 +79,17 @@ const extraSchema = [
       <h1>{product.title}</h1>
       <p class="product-hero-tagline">{product.tagline}</p>
       <div class="product-hero-ctas">
-        <a class="btn-primary" href="/#contact">Request a Quote</a>
-        <a class="btn-secondary" href="/products/">All Solutions</a>
+        {orderHref ? (
+          <>
+            <a class="btn-primary" href={orderHref} target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {product.order.label}</a>
+            <a class="btn-secondary" href={quoteHref}>Request a Quote</a>
+          </>
+        ) : (
+          <>
+            <a class="btn-primary" href={quoteHref}>Request a Quote</a>
+            <a class="btn-secondary" href="/products/">All Solutions</a>
+          </>
+        )}
       </div>
     </div>
   </section>
@@ -103,7 +127,14 @@ const extraSchema = [
   <section class="final-cta">
     <h2>{product.ctaHeading ?? `Interested in ${product.title}?`}</h2>
     <p>{product.ctaBody ?? 'Get expert guidance and a comprehensive free quote from our team today.'}</p>
-    <a class="btn-primary" href="/#contact">Request a Quote</a>
+    {orderHref ? (
+      <div class="final-cta-buttons">
+        <a class="btn-primary" href={orderHref} target="_blank" rel="noopener noreferrer"><i class="fab fa-whatsapp" aria-hidden="true"></i> {product.order.label}</a>
+        <a class="btn-secondary" href={quoteHref}>Request a Quote</a>
+      </div>
+    ) : (
+      <a class="btn-primary" href={quoteHref}>Request a Quote</a>
+    )}
   </section>
 
   <!-- Explore other solutions -->

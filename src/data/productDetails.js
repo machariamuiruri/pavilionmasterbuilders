@@ -1,4 +1,4 @@
-import { whatsapp } from './site.js';
+import { whatsapp, waLink } from './site.js';
 
 // ============================================================================
 // Product detail content. One entry per product, keyed by slug.
@@ -53,6 +53,7 @@ export const productDetails = {
   // (/assets/roofing-decra/decra-colour-guide.jpeg).
   'decra-roofing': {
     slug: 'decra-roofing',
+    brand: 'Decra',
     title: 'Decra Roofing',
     tag: 'Exclusive Genuine Decra Distributor',
     tagline: 'Genuine Decra stone-coated steel roofing, supplied and installed by Kenya\u2019s exclusive Decra distributor, with a 30-year warranty.',
@@ -165,6 +166,7 @@ export const productDetails = {
   // own Nairobi housing development (never name that client).
   'drs-roofing-tiles': {
     slug: 'drs-roofing-tiles',
+    brand: 'DRS',
     title: 'DRS Roofing Tiles',
     tag: 'Only From Pavilion in Kenya',
     tagline: 'Stone-coated steel roof tiles with a 40-year transferable warranty, supplied and installed by Pavilion Master Builders, the only source of DRS in Kenya.',
@@ -610,60 +612,103 @@ export const productDetails = {
     ],
   },
 
+  // Rebuilt Dec 2026 as an order page: genuine Neutrarust 661 in stock in
+  // Nairobi, ordered on WhatsApp. Owner-confirmed: 1 litre and 5 litre packs;
+  // delivered by Bolt or Uber at the buyer's cost, or collected at Vision
+  // Plaza; Pavilion can also apply it, but most buyers do it themselves, many
+  // restoring classic cars. Never say "authorised", "official" or "only
+  // seller", and never name who Pavilion buys from. No prices were given.
+  // Product facts come from the maker (neutrarust.co.uk); its images are used
+  // with the maker's permission. It works on rusted ferrous metal only, never
+  // galvanised mabati, so the old "metal roof sheets" use is gone.
   'rust-converter': {
     slug: 'rust-converter',
-    title: 'Rust Converter',
-    tag: 'Metal Protection',
-    tagline: 'Neutrarust 661 \u2014 advanced rust converter and preventer that protects and extends the life of all metal.',
-    metaDescription: 'Neutrarust 661 rust converter in Kenya \u2014 neutralises rust and protects metal for longer life. Order or request a quote from Pavilion Master Builders.',
+    title: 'Neutrarust 661 Rust Converter',
+    brand: 'Neutrarust 661',
+    tag: 'In Stock in Nairobi',
+    tagline: 'Genuine British-made Neutrarust 661 in 1 litre and 5 litre packs. Order on WhatsApp for delivery in Nairobi, or collect from our office.',
+    metaDescription: 'Genuine Neutrarust 661 rust converter in stock in Nairobi, in 1 and 5 litre packs, for classic cars, gates and steelwork. Order on WhatsApp for delivery.',
     heroImage: '/assets/rust-converter/neutrarust-01.jpeg',
-    intro: 'Neutrarust 661 is our advanced rust-prevention system, designed to protect and extend the life of all metal surfaces. Its innovative formula creates a powerful barrier against moisture, corrosion and environmental damage, keeping assets in pristine condition. Easy to apply and suitable for a wide variety of applications, Neutrarust 661 is the ideal choice for both industrial and residential needs \u2014 safeguarding investments and prolonging their integrity for years to come.',
+    shareImage: '/assets/rust-converter/neutrarust-05.jpeg',
+    order: {
+      label: 'Order on WhatsApp',
+      text: 'Hello Pavilion Master Builders, I’d like to order Neutrarust 661 rust converter. Please send the price and delivery details.',
+    },
+    intro: 'Neutrarust 661 is a British-made rust converter, used for over 40 years on ships, cars and machinery and approved by the UK Ministry of Defence and NATO. Brush it onto rusted steel or iron and it turns the rust into a hard, dark, sealed layer that works as a primer, so you don’t have to grind back to bare metal. It is water-based and free of mineral acids. We keep genuine Neutrarust 661 in stock in Nairobi. Most of our customers apply it themselves, many of them restoring classic cars, and our team can apply it for you if you prefer. For the full method, read our <a href="/blog/rust-converter-how-to-treat-rust/">step-by-step guide to treating rust</a>.',
     highlights: [
-      { icon: 'fa-flask', title: 'Stops & Converts Rust', desc: 'Neutralises existing corrosion.' },
-      { icon: 'fa-paint-roller', title: 'Easy to Apply', desc: 'Straightforward on most metals.' },
-      { icon: 'fa-water', title: 'Marine-Grade', desc: 'Suited to harsh, wet environments.' },
-      { icon: 'fa-industry', title: 'Industrial & Residential', desc: 'One solution, many uses.' },
+      { icon: 'fa-certificate', title: 'Genuine Neutrarust 661', desc: 'British-made, approved by the UK MOD and NATO.' },
+      { icon: 'fa-box', title: 'In Stock in Nairobi', desc: '1 litre and 5 litre packs, ready to go.' },
+      { icon: 'fa-car', title: 'For Car Restorations', desc: 'Treats rust in place on chassis, floors and panels.' },
+      { icon: 'fa-truck-fast', title: 'Delivered or Collected', desc: 'Sent by Bolt or Uber at your cost, or collect from us.' },
     ],
+    ctaHeading: 'Order Genuine Neutrarust 661',
+    ctaBody: 'Message us on WhatsApp with the size you need. We’ll send it by Bolt or Uber at your cost, or you can collect it from our office at Vision Plaza, Mombasa Road.',
     faqs: [
-      { q: 'What does Neutrarust 661 do?', a: 'Neutrarust 661 converts existing rust into a stable, paintable surface and forms a barrier that prevents new corrosion from forming.' },
-      { q: 'Where can Neutrarust rust converter be used?', a: 'It suits roofs, railings, vehicles, bridges, marine equipment and industrial installations — anywhere metal is exposed to moisture and the elements.' },
-      { q: 'Is Neutrarust safe for residential use?', a: 'Yes — Neutrarust 661 is easy to apply and suitable for both industrial and residential applications.' },
+      { q: 'Where can I buy Neutrarust 661 in Nairobi?', a: 'From us. We keep genuine Neutrarust 661 in stock in 1 litre and 5 litre packs. Order on WhatsApp on +254 705 697 163 and we’ll send it by Bolt or Uber at your cost, or collect it from our office at Vision Plaza, Mombasa Road.' },
+      { q: 'How much Neutrarust 661 do I need?', a: 'The maker says one litre covers up to 12 m² per coat on smoother surfaces, less on rough or pitted rust, and you need 2 or 3 coats. As a guide, one litre treats about 4 to 6 m². The calculator on this page works out the litres and packs for your job.' },
+      { q: 'Can I use Neutrarust 661 on a classic car?', a: 'Yes, on rusted steel such as the chassis, floors, sills and panels. Wire-brush off the loose rust, leave the hard rust in place, apply 2 or 3 thin coats, let it cure for 24 to 48 hours, then prime and paint. Don’t use it on aluminium or galvanised panels, or on parts that get hotter than 60°C, such as exhausts.' },
+      { q: 'Do I have to remove all the rust first?', a: 'No. Remove only the loose, flaky rust and dirt. Neutrarust 661 needs the hard rust underneath to react with, so grinding back to bare metal stops it working.' },
+      { q: 'Can I paint over Neutrarust 661?', a: 'Yes. Once it has dried hard, after 24 to 48 hours, it makes a good base for most paints. A primer is preferable but not essential, and it is worth testing your paint on a small area first.' },
+      { q: 'Does it work on mabati, galvanised steel or aluminium?', a: 'No. It only works on rusted iron and steel. It does nothing on galvanised steel, aluminium, copper or stainless steel, or over sound paint.' },
+      { q: 'Can you apply it for me?', a: 'Yes. Most of our customers apply it themselves, but our team can treat rust on gates, steelwork and steel roof parts for you. Send us the details for a free quote.' },
+      { q: 'Is Neutrarust 661 safe to use at home?', a: 'It is water-based, free of mineral acids and classified as non-hazardous, and it cleans up with water and detergent. Wear gloves and eye protection, keep it away from children, and don’t swallow it.' },
     ],
     sections: [
       {
         type: 'feature-grid',
-        heading: 'Where to Use It',
-        intro: 'A powerful barrier for almost any metal surface exposed to the elements.',
+        heading: 'Order Neutrarust 661',
+        intro: 'Order on WhatsApp and we’ll send it by Bolt or Uber at your cost, or collect it from our office at Vision Plaza, Mombasa Road.',
+        fit: 'product',
+        cols: 3,
         items: [
-          { icon: 'fa-ship', title: 'Ships & Marine', desc: 'Hulls, decks and marine equipment.' },
-          { icon: 'fa-gas-pump', title: 'Oil & Gas', desc: 'Installations and pipework.' },
-          { icon: 'fa-bridge', title: 'Bridges', desc: 'Structural steel and railings.' },
-          { icon: 'fa-car', title: 'Vehicles', desc: 'Chassis, bodywork and trailers.' },
-          { icon: 'fa-chair', title: 'Outdoor Furniture', desc: 'Gates, railings and fittings.' },
-          { icon: 'fa-house-chimney', title: 'Roofs', desc: 'Metal roof sheets and ridges.' },
+          { img: '/assets/rust-converter/neutrarust-03.jpeg', imgAlt: 'A 1 litre bottle of Neutrarust 661 rust converter', title: '1 Litre', desc: 'Treats about 4 to 6 m\u00b2 at 2 or 3 coats: grilles, railings or part of a restoration.', spec: 'Up to 12 m² per coat', link: { href: waLink('Hello Pavilion Master Builders, I\u2019d like to order Neutrarust 661, 1 litre. Please send the price and delivery details.'), label: 'Order 1 Litre', button: true } },
+          { img: '/assets/rust-converter/neutrarust-04.jpeg', imgAlt: 'A 5 litre container of Neutrarust 661 rust converter', title: '5 Litres', desc: 'Treats about 20 to 30 m\u00b2 at 2 or 3 coats: a full restoration or large steelwork.', spec: 'Up to 60 m² per coat', link: { href: waLink('Hello Pavilion Master Builders, I\u2019d like to order Neutrarust 661, 5 litres. Please send the price and delivery details.'), label: 'Order 5 Litres', button: true } },
+          { img: '/assets/rust-converter/neutrarust-06.jpeg', imgFit: 'cover', imgAlt: 'A rusted steel box gutter on a roof being treated for rust', title: 'We Apply It', desc: 'Rather not do it yourself? Our team can treat rust on gates, steelwork and steel roof parts.', spec: 'Free quote', link: { href: '/?service=Rust%20Converter%20(Neutrarust)#contact', label: 'Request a Quote' } },
+        ],
+      },
+      {
+        type: 'calculator',
+        heading: 'How Much Do I Need?',
+        intro: 'Enter the area of rusted metal and the number of coats.',
+        rate: 10,
+        packs: [{ litres: 5, label: '5 litre' }, { litres: 1, label: '1 litre' }],
+        upgradeAt: 4,
+        product: 'Neutrarust 661',
+        defaultArea: 6,
+        example: 'Example: a steel gate 2 m wide and 1.5 m high is 3 m² a side, so 6 m² for both sides.',
+        note: 'We work it out at 10 m² per litre per coat, a little under the maker’s 12 m² for smooth surfaces, so you don’t run short. Rough or pitted rust can take more.',
+      },
+      {
+        type: 'feature-grid',
+        heading: 'How to Use It',
+        intro: 'The maker’s method, in four steps.',
+        cols: 4,
+        items: [
+          { step: '1', title: 'Prepare', desc: 'Wire-brush off loose, flaky rust and dirt, and wash off grease. Leave the hard rust in place.' },
+          { step: '2', title: 'Apply', desc: 'Stir, don’t dilute. Brush on 2 or 3 thin coats, about 2 hours apart, between 5°C and 40°C.' },
+          { step: '3', title: 'Let It Cure', desc: 'The rust turns dark as it converts. Leave it 24 to 48 hours to dry hard, out of the rain.' },
+          { step: '4', title: 'Paint', desc: 'Prime and paint over it for lasting protection. Test your paint on a small area first.' },
+        ],
+      },
+      {
+        type: 'spec-table',
+        heading: 'Where to Use It',
+        intro: 'Neutrarust 661 works only on rusted iron and steel.',
+        columns: ['Use it on', 'Don’t use it on'],
+        rows: [
+          ['Car chassis, floors, sills and panels', 'Galvanised steel, including mabati'],
+          ['Gates, grilles, burglar bars and railings', 'Aluminium, copper or stainless steel'],
+          ['Steel water tank stands, containers and trailers', 'Sound paint (scrape back to the rust first)'],
+          ['Steel roof parts, such as box gutters and trusses', 'Clean metal with no rust (use a metal primer)'],
+          ['Tractors, machinery and marine fittings', 'Parts hotter than 60°C, such as exhausts'],
         ],
       },
       {
         type: 'gallery',
-        heading: 'Before & After',
+        heading: 'Before and After',
         images: [
-          '/assets/rust-converter/neutrarust-01.jpeg',
-          '/assets/rust-converter/neutrarust-05.jpeg',
-          '/assets/rust-converter/neutrarust-06.jpeg',
-          '/assets/rust-converter/neutrarust-03.jpeg',
-        ],
-      },
-      {
-        type: 'benefits',
-        heading: 'Why Neutrarust 661',
-        columns: 2,
-        items: [
-          'Creates a barrier against moisture & corrosion',
-          'Converts and prevents rust',
-          'Easy to apply on most surfaces',
-          'Suitable for industrial and residential use',
-          'Protects ships, vehicles, bridges and more',
-          'Prolongs asset life for years to come',
+          { src: '/assets/rust-converter/neutrarust-05.jpeg', alt: 'Rusted machinery before and after treatment with Neutrarust 661' },
+          { src: '/assets/rust-converter/neutrarust-01.jpeg', alt: 'A rusted steel surface, half of it treated with Neutrarust 661' },
         ],
       },
     ],
