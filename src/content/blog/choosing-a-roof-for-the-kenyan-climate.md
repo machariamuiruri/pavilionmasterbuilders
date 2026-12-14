@@ -34,7 +34,9 @@ For most inland residential work, stone-coated steel is the sensible default. It
 light enough to reduce structural load, the stone chip layer takes the UV punishment
 instead of the substrate, and the profile range means you are not forced to choose
 between performance and appearance. [Genuine Decra roofing](/products/decra-roofing/) is
-the original stone-coated steel tile, and it comes with a 50-year warranty.
+the original stone-coated steel tile, and it comes with a 50-year warranty. Copies are
+common, so [check for the DECRA logo on the back](/blog/how-to-spot-fake-decra-roofing-tiles/)
+before you buy.
 
 Near the coast, specify the corrosion protection explicitly rather than assuming it.
 Ask what the substrate is, what it is coated with, and what the warranty actually
