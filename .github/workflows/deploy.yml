@@ -161,55 +161,19 @@ jobs:
       # it compares the served page against the secret rather than comparing
       # the build against itself.
       #
-      # A previous comment claimed the site's bot challenge made HTTP checks
-      # impossible from CI. That is not true from a normal client, but a GitHub
-      # runner is a datacentre IP and may be treated differently. So the two
-      # failure modes are kept apart: if the site cannot be read at all, warn
-      # and move on -- being unable to verify is not the same as having
-      # verified something wrong. A page that *is* readable and disagrees fails
-      # the run.
+      # A GitHub runner is a datacentre IP, and the host's bot protection
+      # sometimes answers it with a "reload in 5 seconds" HTML challenge page
+      # (status 200) instead of the file asked for. That happened on 14 Dec 2026
+      # after a good deploy, and failed the run. So the failure modes are kept
+      # apart:
+      # - The site can't be read, or answers with something that isn't ours
+      #   (the challenge page): warn and move on. Being unable to verify is not
+      #   the same as having verified something wrong.
+      # - The site answers with a real stamp (a 40-character commit hash) or
+      #   our real homepage, and it disagrees: fail the run.
       - name: Verify the live site is serving this build
         env:
           EXPECTED_KEY: ${{ secrets.PUBLIC_WEB3FORMS_KEY }}
           SITE: https://www.pavilionmasterbuilders.com
-        run: |
-          stamp=""
-          for attempt in 1 2 3 4 5; do
-            stamp=$(curl -fsS --max-time 30 "$SITE/deploy-stamp.txt" 2>/dev/null | tr -d '[:space:]') || stamp=""
-            [ "$stamp" = "$GITHUB_SHA" ] && break
-            echo "Attempt $attempt: live stamp is '${stamp:-<unreadable>}', waiting for $GITHUB_SHA"
-            sleep 15
-          done
-
-          if [ -z "$stamp" ]; then
-            echo "::warning::Could not read $SITE/deploy-stamp.txt from CI, so this build is unverified."
-            echo "The upload itself succeeded. If this warns on every run, the host is likely"
-            echo "blocking GitHub runners and this step should be dropped rather than left noisy."
-            exit 0
-          fi
-
-          if [ "$stamp" != "$GITHUB_SHA" ]; then
-            echo "::error::The live site is not serving this build."
-            echo "Expected $GITHUB_SHA but the site reports $stamp."
-            echo "The upload reported success, so suspect FTP_SERVER_DIR pointing somewhere"
-            echo "other than the docroot, or a cache in front of the origin."
-            exit 1
-          fi
-
-          live_key=$(curl -fsS --max-time 30 "$SITE/" 2>/dev/null \
-            | grep -o 'name="access_key" value="[^"]*"' \
-            | sed 's/.*value="\([^"]*\)".*/\1/' | head -1) || live_key=""
-
-          if [ -z "$live_key" ]; then
-            echo "::error::The live homepage renders no contact form access_key."
-            exit 1
-          fi
-
-          if [ "$live_key" != "$EXPECTED_KEY" ]; then
-            echo "::error::The live contact form is not carrying the configured Web3Forms key."
-            echo "Enquiries are going to whichever inbox owns the key that is actually live."
-            exit 1
-          fi
-
-          echo "Live site is serving $GITHUB_SHA with the configured contact form key."
+        run: bash .github/scripts/verify-live.sh
 
