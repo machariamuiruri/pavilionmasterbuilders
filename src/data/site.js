@@ -54,7 +54,7 @@ export const navLinks = [
       { label: "Decra Roofing", href: "/products/decra-roofing/" },
       { label: "DRS Roofing Tiles", href: "/products/drs-roofing-tiles/" },
       { label: "Fiber Cement", href: "/products/fiber-cement/" },
-      { label: "UPVC Gutters", href: "/products/upvc-gutters/" },
+      { label: "uPVC Gutters", href: "/products/upvc-gutters/" },
       { label: "Rust Converter", href: "/products/rust-converter/" },
       { label: "Re-roofing & Cleaning", href: "/products/reroofing-cleaning/" },
     ],
@@ -73,7 +73,7 @@ export const stats = [
 
 export const services = [
   "Decra Roofing", "DRS Roofing Tiles", "Light Gauge Steel", "Mixx Cement", "Fiber Cement Boards",
-  "UPVC Gutters", "Rust Converter (Neutrarust)", "Alternative Building",
+  "uPVC Gutters", "Rust Converter (Neutrarust)", "Alternative Building",
   "A-Frame Structures", "Re-roofing & Roof Cleaning", "General Enquiry",
 ];
 
