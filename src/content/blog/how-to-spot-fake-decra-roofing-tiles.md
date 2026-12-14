@@ -4,8 +4,8 @@ description: "Fake Decra is sold all over Kenya, often as \"New Zealand technolo
 pubDate: 2026-12-14
 category: "Roofing"
 tags: ["decra", "genuine decra", "fake decra", "stone-coated roofing", "roofing"]
-heroImage: "/assets/roofing-decra/decra-roof-example-02.jpeg"
-heroAlt: "Close-up of red genuine Decra stone-coated steel roofing tiles"
+heroImage: "/assets/blog/genuine-decra-stone-coated-roof.jpg"
+heroAlt: "A two-storey building with a grey genuine Decra stone-coated steel roof"
 relatedProducts: ["decra-roofing", "reroofing-cleaning"]
 draft: false
 ---
