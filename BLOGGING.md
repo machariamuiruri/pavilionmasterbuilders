@@ -62,7 +62,7 @@ More text. Leave a blank line between paragraphs.
 | `relatedProducts` | No | Product slugs, listed below. Links appear at the foot of the post |
 | `draft` | No | `true` hides it from the live site |
 | `updatedDate` | No | Shows "Updated <date>" under the title |
-| `author` | No | Shows "By <name>" under the title. Leave it out to credit Franklin Macharia |
+| `author` | No | Shows "By <name>" under the title. Leave it out to credit Franklin Macharia. The name links to the author's LinkedIn profile if it is listed in `authorLinks` in `src/utils/blog.js` |
 
 Valid `relatedProducts` slugs:
 

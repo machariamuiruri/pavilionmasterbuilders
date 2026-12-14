@@ -10,6 +10,14 @@ export const slugify = (value) =>
 export const formatDate = (date) =>
   new Intl.DateTimeFormat('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
 
+// Profile links for post authors, keyed by the name in a post's `author` field.
+// A post's byline links to its author's profile, and search engines are told
+// the profile belongs to the author. An author not listed here gets a plain
+// name with no link.
+export const authorLinks = {
+  'Franklin Macharia': 'https://www.linkedin.com/in/franklin-macharia-1643a5114',
+};
+
 // Drafts stay visible while running `npm run dev` so you can preview them,
 // but are dropped from the production build.
 export const isPublished = (post) => import.meta.env.DEV || !post.data.draft;
