@@ -96,6 +96,7 @@ export const productDetails = {
           'Buy from Pavilion Master Builders, the exclusive distributor of genuine Decra in Kenya.',
           'Fix it with genuine Decra nails: they are required for the warranty.',
         ],
+        cta: { href: '/blog/how-to-spot-fake-decra-roofing-tiles/', label: 'How to Spot Fake Decra' },
       },
       {
         type: 'feature-grid',
