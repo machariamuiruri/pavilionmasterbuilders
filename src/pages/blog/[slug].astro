@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { products } from '../../data/products.js';
-import { faqsOf, formatDate, publishedPosts, slugify } from '../../utils/blog.js';
+import { authorLinks, faqsOf, formatDate, publishedPosts, slugify } from '../../utils/blog.js';
 
 export async function getStaticPaths() {
   const posts = publishedPosts(await getCollection('blog'));
@@ -10,7 +10,7 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, seoTitle, description, pubDate, updatedDate, category, tags, heroImage, heroAlt, relatedProducts } = post.data;
+const { title, seoTitle, description, pubDate, updatedDate, author, category, tags, heroImage, heroAlt, relatedProducts } = post.data;
 const { Content } = await post.render();
 
 // Match frontmatter slugs against the product list so a typo silently drops the
@@ -18,6 +18,8 @@ const { Content } = await post.render();
 const related = relatedProducts
   .map((slug) => products.find((p) => p.slug === slug))
   .filter(Boolean);
+
+const authorUrl = authorLinks[author];
 
 const origin = Astro.site.origin;
 const pageUrl = `${origin}/blog/${post.slug}/`;
@@ -41,7 +43,13 @@ const extraSchema = [
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
     ...(heroImage ? { image: `${origin}${heroImage}` } : {}),
-    author: { '@id': `${origin}/#organization` },
+    // A named person as author, working for the company that publishes it.
+    author: {
+      '@type': 'Person',
+      name: author,
+      ...(authorUrl ? { url: authorUrl, sameAs: [authorUrl] } : {}),
+      worksFor: { '@id': `${origin}/#organization` },
+    },
     publisher: { '@id': `${origin}/#organization` },
   },
   ...(faqs.length > 0 ? [{
@@ -67,6 +75,10 @@ const extraSchema = [
       <h1>{title}</h1>
       <p class="blog-post-lede">{description}</p>
       <div class="blog-post-meta">
+        <span class="blog-post-author">By {authorUrl
+          ? <a href={authorUrl} rel="author noopener noreferrer" target="_blank">{author}</a>
+          : author}</span>
+        <span aria-hidden="true">·</span>
         <time datetime={pubDate.toISOString()}>{formatDate(pubDate)}</time>
         {updatedDate && <span>· Updated {formatDate(updatedDate)}</span>}
       </div>

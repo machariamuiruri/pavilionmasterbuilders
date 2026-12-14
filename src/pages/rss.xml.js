@@ -8,6 +8,9 @@ import rss from '@astrojs/rss';
 import { getCollection } from 'astro:content';
 import { publishedPosts } from '../utils/blog.js';
 
+const escapeXml = (s) =>
+  s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
 export async function GET(context) {
   const posts = publishedPosts(await getCollection('blog'));
 
@@ -23,10 +26,13 @@ export async function GET(context) {
       pubDate: post.data.pubDate,
       link: `/blog/${post.slug}/`,
       categories: [post.data.category, ...post.data.tags],
+      // RSS's own <author> must be an email address, so the writer's name goes
+      // in dc:creator, which feed readers show as the author.
+      customData: `<dc:creator>${escapeXml(post.data.author)}</dc:creator>`,
     })),
     // atom:link rel="self" tells feed readers the feed's own canonical address;
     // the W3C Feed Validator recommends it for RSS 2.0.
-    xmlns: { atom: 'http://www.w3.org/2005/Atom' },
+    xmlns: { atom: 'http://www.w3.org/2005/Atom', dc: 'http://purl.org/dc/elements/1.1/' },
     customData: [
       '<language>en-ke</language>',
       `<atom:link href="${new URL('rss.xml', context.site)}" rel="self" type="application/rss+xml" />`,
