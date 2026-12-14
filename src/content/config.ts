@@ -19,6 +19,9 @@ const blog = defineCollection({
     description: z.string(),
     pubDate: z.coerce.date(),
     updatedDate: z.coerce.date().optional(),
+    // Shown as "By ..." under the title and named as the author for search
+    // engines. Leave it out to credit Franklin Macharia, who writes the blog.
+    author: z.string().default('Franklin Macharia'),
     category: z.string(),
     tags: z.array(z.string()).default([]),
     // Path under public/, e.g. '/assets/blog/my-photo.jpg'
