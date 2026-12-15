@@ -913,7 +913,8 @@ export const productDetails = {
   // trusses with Light Gauge Steel and fits uPVC gutters, as the client needs.
   // Cleaning is rarely done and is for stone-coated tiles only, so keep it
   // brief. Repairs are only for roofs Pavilion installed. Site visits are free
-  // in Nairobi. The quote form keeps its "Re-roofing & Roof Cleaning" option.
+  // in Nairobi. There are no photos of our own re-roofing jobs yet: the old
+  // white-house pair was not a Pavilion job and must not come back. The quote form keeps its "Re-roofing & Roof Cleaning" option.
   'reroofing-cleaning': {
     slug: 'reroofing-cleaning',
     title: 'Re-roofing',
@@ -921,8 +922,8 @@ export const productDetails = {
     tag: 'Roof Replacement',
     tagline: 'Old roof past repair? We replace it with genuine Decra or DRS stone-coated steel tiles, and new trusses and gutters if you need them.',
     metaDescription: 'Re-roofing in Kenya with genuine Decra or DRS tiles. We strip or cover the old roof, replace trusses and fit gutters. Free site visit in Nairobi.',
-    heroImage: '/assets/reroofing-cleaning/reroof-clean-01.jpeg',
-    heroAlt: 'A large house with a dark tiled roof after re-roofing',
+    heroImage: '/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp',
+    heroAlt: 'A house in Nairobi with a red DRS stone-coated steel tile roof built by Pavilion',
     intro: 'A roof that leaks in several places, or has rusted or faded past saving, is often better replaced than patched again. We take off the old roof or, where it is suitable, fit the new one over it. You choose between <a href="/products/decra-roofing/">genuine Decra</a> and <a href="/products/drs-roofing-tiles/">DRS</a> stone-coated steel tiles, and our own team installs them. If the timber underneath has gone too, we can replace it with <a href="/products/light-gauge-steel/">Light Gauge Steel</a> trusses.',
     highlights: [
       { icon: 'fa-rotate', title: 'Strip or Cover', desc: 'We remove the old roof, or fit over it where suitable.' },
@@ -956,22 +957,13 @@ export const productDetails = {
         ],
       },
       {
-        type: 'colour',
-        heading: 'What a New Roof Changes',
-        intro: 'The same house before and after re-roofing.',
-        images: [
-          { src: '/assets/reroofing-cleaning/reroofing-before.jpg', caption: 'Before: a faded, patchy red roof' },
-          { src: '/assets/reroofing-cleaning/reroof-clean-01.jpeg', caption: 'After: a new dark tiled roof' },
-        ],
-      },
-      {
         type: 'feature-grid',
         heading: 'What Goes on Your New Roof',
         intro: 'We supply and install all three.',
         cols: 3,
         items: [
           { img: '/assets/blog/genuine-decra-stone-coated-roof.jpg', imgAlt: 'A two-storey building with a grey genuine Decra stone-coated steel roof', title: 'Genuine Decra', desc: 'Stone-coated steel tiles from Kenya\u2019s exclusive genuine Decra distributor.', spec: '50-year warranty', link: { href: '/products/decra-roofing/', label: 'See Decra' } },
-          { img: '/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp', imgAlt: 'A finished house in Nairobi with a DRS stone-coated steel tile roof', title: 'DRS Roofing Tiles', desc: 'Stone-coated steel tiles, as used on our Nairobi housing development.', spec: '40-year warranty', link: { href: '/products/drs-roofing-tiles/', label: 'See DRS' } },
+          { img: '/assets/projects/nairobi-housing/nairobi-housing-finished-row.webp', imgAlt: 'A row of houses in Nairobi with DRS stone-coated steel tile roofs', title: 'DRS Roofing Tiles', desc: 'Stone-coated steel tiles, as used on our Nairobi housing development.', spec: '40-year warranty', link: { href: '/products/drs-roofing-tiles/', label: 'See DRS' } },
           { img: '/assets/upvc-gutters/upvc-gutter-in-rain.webp', imgAlt: 'A uPVC gutter carrying rainwater off a roof', title: 'uPVC Gutters', desc: 'Gutters and downpipes in white, brown or grey.', spec: 'Fitted with the roof or on their own', link: { href: '/products/upvc-gutters/', label: 'See gutters' } },
         ],
       },

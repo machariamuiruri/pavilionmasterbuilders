@@ -102,8 +102,8 @@ export const products = [
   },
   {
     tag: "Services",
-    img: "/assets/reroofing-cleaning/reroof-clean-01.jpeg",
-    alt: "A large house with a dark tiled roof after re-roofing",
+    img: "/assets/projects/nairobi-housing/nairobi-housing-finished-row.webp",
+    alt: "A row of houses in Nairobi with red stone-coated steel tile roofs built by Pavilion",
     title: "Re-roofing",
     slug: "reroofing-cleaning",
     link: "/products/reroofing-cleaning/",
