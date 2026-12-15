@@ -708,6 +708,15 @@
             font-weight: 500;
         }
 
+        .stats-note {
+            max-width: 900px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.95rem;
+            color: rgba(255, 255, 255, 0.85);
+        }
+        .stats-note a { color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+
         /* Products Section */
         .products {
             padding: 7rem 4rem;
@@ -1184,7 +1193,7 @@
         .why-icon {
             font-size: 2.6rem;
             line-height: 1;
-            color: var(--accent);
+            color: var(--leaf-green);
             margin-bottom: 1.5rem;
             transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
         }
@@ -1952,7 +1961,7 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
 
 .related { padding: 5.5rem 2rem; background: var(--background); }
 .related .products-grid { max-width: 1300px; margin: 0 auto; }
-.final-cta a.btn-primary { background: #fff; color: var(--success); }
+.final-cta .btn-primary { background: #fff; color: var(--success); }
 
 /* Product pages — responsive */
 @media (max-width: 768px) {

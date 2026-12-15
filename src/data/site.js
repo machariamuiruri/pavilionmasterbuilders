@@ -68,11 +68,14 @@ export const navLinks = [
   { label: "Contact", href: "/#contact" },
 ];
 
+// Figures on the home and About pages. Only numbers the company can show go
+// here: build times come from src/data/caseStudies.js. The company's age and
+// any count of projects or clients stay out until there are records for them.
 export const stats = [
-  { number: "20+", label: "Years Experience" },
-  { number: "500+", label: "Projects Completed" },
-  { number: "1000+", label: "Satisfied Clients" },
-  { number: "100%", label: "Quality Assured" },
+  { number: "3", label: "Countries Built In" },
+  { number: "21", label: "Days for an Events Shed" },
+  { number: "5", label: "Weeks for a Resort Unit" },
+  { number: "50", label: "Year Decra Warranty" },
 ];
 
 export const services = [
@@ -104,8 +107,8 @@ export const testimonials = [
 ];
 
 export const whyChoose = [
-  { icon: "fa-award", title: "20+ Years Expertise", desc: "Over two decades of proven excellence delivering exceptional construction solutions across East Africa." },
-  { icon: "fa-certificate", title: "Quality Assured", desc: "Licensed, insured, and guaranteed work. Premium materials and certified professionals on every project." },
-  { icon: "fa-bolt", title: "Fast & Reliable", desc: "Same-day consultations and efficient project completion without compromising quality standards." },
-  { icon: "fa-gears", title: "Modern Technology", desc: "Cutting-edge building technologies and sustainable materials for durable, eco-friendly structures." },
+  { icon: "fa-certificate", title: "NCA Registered", desc: "Registered as a contractor with Kenya's National Construction Authority." },
+  { icon: "fa-helmet-safety", title: "Our Own Installers", desc: "Our own crews put up the frames and fit the roofs, so there is one company to call." },
+  { icon: "fa-bolt", title: "Faster Builds", desc: "Frames made to size in-house cut building time by up to 40%, by our estimate against traditional materials." },
+  { icon: "fa-shield-halved", title: "Genuine Decra", desc: "We are the exclusive distributor of genuine Decra roofing in Kenya, with a 50-year warranty." },
 ];
