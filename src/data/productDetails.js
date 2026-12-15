@@ -797,15 +797,15 @@ export const productDetails = {
         ],
       },
       {
-        // Renders of our own 3D model, not photographs: the caption must keep
-        // saying "Artist's impression", and they are never the hero, card or
-        // share image. Replace them when there are photos of a real school.
-        type: 'before-after',
-        heading: 'A Steel-Framed School Block',
-        intro: 'Three classrooms and a veranda, shown during the build and finished.',
-        before: { label: 'During the build', src: '/assets/alternative-building/school-block-steel-frame-render.webp', alt: "Artist's impression of a school block being built: bare steel frame and roof trusses on one side, insulation, boards and a green roof on the other" },
-        after: { label: 'Finished', src: '/assets/alternative-building/school-block-finished-render.webp', alt: "Artist's impression of the finished school block: three classrooms with white walls, a green roof and a veranda" },
-        caption: "Artist's impression of a three-classroom block",
+        // A render of our own 3D model, not a photograph: the caption must keep
+        // saying "Artist's impression", and it is never the hero, card or share
+        // image. Replace it when there are photos of a real school.
+        type: 'colour',
+        heading: 'A Steel-Framed School',
+        intro: 'What a two-level classroom block could look like, from bare frame to finished building.',
+        images: [
+          { src: '/assets/alternative-building/steel-framed-school-render.webp', caption: "Artist's impression: the steel frame of a school block, with the finished building behind" },
+        ],
       },
       {
         type: 'feature-grid',
