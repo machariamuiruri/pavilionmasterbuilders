@@ -2,6 +2,7 @@
 // Homepage project showcase: the four projects without `homepage: false`, each
 // linking to its case study or write-up. Add or reorder them in
 // src/data/caseStudies.js; /projects/ lists them all.
+import { smallPhoto } from '../utils/photos.js';
 import { homepageProjects, projectUrl } from '../data/caseStudies.js';
 ---
 <section class="projects" id="projects">
@@ -15,7 +16,7 @@ import { homepageProjects, projectUrl } from '../data/caseStudies.js';
       {homepageProjects.map((p) => (
         <a class="project-card" href={projectUrl(p)}>
           <div class="project-image">
-            <img src={p.cardImage} alt={p.cardAlt} loading="lazy" />
+            <img src={smallPhoto(p.cardImage)} alt={p.cardAlt} loading="lazy" />
           </div>
           <div class="project-content">
             <div class="project-category">{p.sector} &middot; {p.location}</div>

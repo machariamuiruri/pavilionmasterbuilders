@@ -24,6 +24,7 @@
 //                 first), upgradeAt (that many small packs become one large),
 //                 product (named in the order message), whatsapp (wa.me base).
 import { whatsapp } from '../data/site.js';
+import { photo } from '../utils/photos.js';
 const { block, alt = false } = Astro.props;
 const gridClass = [
   'pfeature-grid',
@@ -50,7 +51,7 @@ const gridClass = [
         {block.items.map((it) => (
           <div class="pfeature-card">
             {it.img
-              ? <div class={`pfeature-photo${it.imgFit === 'cover' ? ' cover' : ''}`}><img src={it.img} alt={it.imgAlt ?? it.title} loading="lazy" /></div>
+              ? <div class={`pfeature-photo${it.imgFit === 'cover' ? ' cover' : ''}`}><img {...photo(it.img)} alt={it.imgAlt ?? it.title} loading="lazy" /></div>
               : it.step
                 ? <div class="pfeature-step" aria-hidden="true">{it.step}</div>
                 : <div class="pfeature-icon"><i class={`fas ${it.icon}`} aria-hidden="true"></i></div>}
@@ -118,7 +119,7 @@ const gridClass = [
   <section class={`pblock${alt ? ' alt' : ''}`}>
     <div class="pblock-inner psplit">
       <figure class="psplit-media">
-        <img src={block.image} alt={block.imageAlt} loading="lazy" />
+        <img {...photo(block.image)} alt={block.imageAlt} loading="lazy" />
         {block.caption && <figcaption>{block.caption}</figcaption>}
       </figure>
       <div class="psplit-body">
@@ -148,7 +149,7 @@ const gridClass = [
       <div class={`pcolour-grid${block.images.length === 1 ? ' single' : ''}`}>
         {block.images.map((im) => (
           <figure class="pcolour">
-            <img src={im.src} alt={im.caption || block.heading} loading="lazy" />
+            <img {...photo(im.src)} alt={im.caption || block.heading} loading="lazy" />
             {im.caption && <figcaption>{im.caption}</figcaption>}
           </figure>
         ))}
@@ -168,7 +169,7 @@ const gridClass = [
         <div class="pbefore-after-pair">
           {[['Before', block.before], ['After', block.after]].map(([label, im]) => (
             <div class="pbefore-after-item">
-              <img src={im.src} alt={im.alt} loading="lazy" />
+              <img {...photo(im.src)} alt={im.alt} loading="lazy" />
               <span class={`pbefore-after-label ${label.toLowerCase()}`}>{label}</span>
             </div>
           ))}
@@ -273,7 +274,7 @@ const gridClass = [
           // Images may be a bare src string, or {src, alt} for descriptive alt text.
           const src = typeof im === 'string' ? im : im.src;
           const alt = (typeof im === 'string' ? null : im.alt) ?? block.heading ?? 'Project image';
-          return <div class="pgallery-item"><img src={src} alt={alt} loading="lazy" /></div>;
+          return <div class="pgallery-item"><img {...photo(src)} alt={alt} loading="lazy" /></div>;
         })}
       </div>
       {block.more && <p class="pgallery-more"><a href={block.more.href}>{block.more.label} <span aria-hidden="true">&rarr;</span></a></p>}

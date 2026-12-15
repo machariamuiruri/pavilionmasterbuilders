@@ -1,4 +1,6 @@
 ---
+import { photo } from '../utils/photos.js';
+
 // Featured section on the homepage, sitting directly after the Products grid.
 // A-Frame also has a card in that grid (src/data/products.js), second after
 // Light Gauge Steel; this section is the longer pitch.
@@ -7,7 +9,7 @@
   <div class="aframe-inner">
     <div class="aframe-media">
       <img
-        src="/assets/a-frame-structures/a-frame-progress-2.jpeg"
+        {...photo('/assets/a-frame-structures/a-frame-progress-2-logo.jpeg')}
         alt="Steel-framed A-Frame cabin under construction, viewed from the gable end"
         loading="lazy"
       />

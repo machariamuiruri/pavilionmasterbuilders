@@ -5,6 +5,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import { productDetails, productOrder } from '../../data/productDetails.js';
 import { products } from '../../data/products.js';
 import { waLink, quoteService } from '../../data/site.js';
+import { smallPhoto } from '../../utils/photos.js';
 
 export function getStaticPaths() {
   return productOrder.map((slug) => ({
@@ -70,7 +71,7 @@ const extraSchema = [
   <!-- Product hero -->
   {/* The darkening layer is a flat Pavilion Green tint, applied by
       .product-hero::before -- a gradient overlay is off-brand. */}
-  <section class="product-hero" style={`background-image: url('${product.heroImage}');`}>
+  <section class="product-hero" style={`background-image: url('${smallPhoto(product.heroImage)}');`}>
     <div class="product-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><a href="/products/">Solutions</a><span>/</span><span>{product.title}</span>

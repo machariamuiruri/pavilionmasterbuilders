@@ -213,12 +213,17 @@ document.addEventListener('DOMContentLoaded', function () {
             });
         }
 
+        // Project photos are shown as small copies and name their full-size
+        // file in data-full (see src/utils/photos.js). For any other image,
+        // currentSrc is what the browser already fetched, so it is reused.
+        function fullSrc(img) {
+            return img.dataset.full || img.currentSrc || img.src;
+        }
+
         function show(i) {
             var source = group[i];
             index = i;
-            // currentSrc is whatever the browser actually fetched, so the
-            // lightbox reuses the cached bitmap rather than issuing a request.
-            lb.img.src = source.currentSrc || source.src;
+            lb.img.src = fullSrc(source);
             lb.img.alt = source.alt || '';
             lb.caption.textContent = source.alt || '';
             var many = group.length > 1;
@@ -228,7 +233,7 @@ document.addEventListener('DOMContentLoaded', function () {
             // Warm the neighbours so arrowing through a gallery is instant.
             if (many) {
                 [group[(i + 1) % group.length], group[(i - 1 + group.length) % group.length]]
-                    .forEach(function (n) { new Image().src = n.currentSrc || n.src; });
+                    .forEach(function (n) { new Image().src = fullSrc(n); });
             }
         }
 

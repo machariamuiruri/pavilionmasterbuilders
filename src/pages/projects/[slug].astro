@@ -4,6 +4,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import { projectPages } from '../../data/caseStudies.js';
 import { products } from '../../data/products.js';
 import { whatsapp } from '../../data/site.js';
+import { photo, smallPhoto } from '../../utils/photos.js';
 
 export function getStaticPaths() {
   return projectPages.map((project) => ({ params: { slug: project.slug }, props: { project } }));
@@ -42,7 +43,7 @@ const extraSchema = [
   extraSchema={extraSchema}
 >
   {/* Hero and share image are always a real site photo, never the render. */}
-  <section class="product-hero" style={`background-image: url('${project.heroImage}');`}>
+  <section class="product-hero" style={`background-image: url('${smallPhoto(project.heroImage)}');`}>
     <div class="product-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><a href="/projects/">Projects</a><span>/</span><span>{project.title}</span>
@@ -81,7 +82,7 @@ const extraSchema = [
       <div class="pfeature-grid">
         {project.stages.map((s) => (
           <div class="pfeature-card">
-            <div class="pfeature-photo"><img src={s.img} alt={`${project.title}: ${s.desc}`} loading="lazy" /></div>
+            <div class="pfeature-photo"><img {...photo(s.img)} alt={`${project.title}: ${s.desc}`} loading="lazy" /></div>
             <div class="pfeature-body">
               <h3>{s.title}</h3>
               <p>{s.desc}</p>
@@ -99,7 +100,7 @@ const extraSchema = [
           <h2>More From the Site</h2>
         </div>
         <div class="pgallery">
-          {project.gallery.map((im) => <div class="pgallery-item"><img src={im.src} alt={im.alt} loading="lazy" /></div>)}
+          {project.gallery.map((im) => <div class="pgallery-item"><img {...photo(im.src)} alt={im.alt} loading="lazy" /></div>)}
         </div>
       </div>
     </section>

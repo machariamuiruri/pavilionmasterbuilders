@@ -3,7 +3,7 @@
 export const products = [
   {
     tag: "Alternative Build",
-    img: "/assets/projects/nairobi-housing/nairobi-housing-trusses-erected.webp",
+    img: "/assets/projects/nairobi-housing/nairobi-housing-trusses-erected-logo.webp",
     alt: "Light Gauge Steel roof trusses on a house in Nairobi",
     title: "Light Gauge Steel",
     slug: "light-gauge-steel",
@@ -14,7 +14,7 @@ export const products = [
   },
   {
     tag: "Steel Framed",
-    img: "/assets/a-frame-structures/a-frame-progress-2.jpeg",
+    img: "/assets/a-frame-structures/a-frame-progress-2-logo.jpeg",
     alt: "Steel-framed A-Frame cabin under construction, viewed from the gable end",
     title: "A-Frame Structures",
     slug: "a-frame-structures",
@@ -25,7 +25,7 @@ export const products = [
   },
   {
     tag: "Complete Buildings",
-    img: "/assets/projects/toa-corporation/toa-corporation-finished-blocks.webp",
+    img: "/assets/projects/toa-corporation/toa-corporation-finished-blocks-logo.webp",
     alt: "Finished white and blue office blocks in Mombasa, built on Light Gauge Steel frames",
     title: "Alternative Building",
     slug: "alternative-building",
@@ -58,7 +58,7 @@ export const products = [
   },
   {
     tag: "Roofing",
-    img: "/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp",
+    img: "/assets/projects/nairobi-housing/nairobi-housing-finished-house-logo.webp",
     alt: "Two-storey houses with red DRS stone-coated steel roofs",
     title: "DRS Roofing Tiles",
     slug: "drs-roofing-tiles",
@@ -102,7 +102,7 @@ export const products = [
   },
   {
     tag: "Services",
-    img: "/assets/projects/nairobi-housing/nairobi-housing-finished-row.webp",
+    img: "/assets/projects/nairobi-housing/nairobi-housing-finished-row-logo.webp",
     alt: "A row of houses in Nairobi with red stone-coated steel tile roofs built by Pavilion",
     title: "Re-roofing",
     slug: "reroofing-cleaning",

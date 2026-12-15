@@ -1,10 +1,11 @@
 ---
+import { smallPhoto } from '../utils/photos.js';
 const { tag, img, alt, title, link, cta, desc, features } = Astro.props;
 ---
 <div class="product-card" onclick={`location.href='${link}'`}>
   <div class="product-image">
     <span class="product-tag">{tag}</span>
-    <img src={img} alt={alt} loading="lazy" />
+    <img src={smallPhoto(img)} alt={alt} loading="lazy" />
   </div>
   <div class="product-content">
     <h3>{title}</h3>
