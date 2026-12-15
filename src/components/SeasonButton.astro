@@ -1,0 +1,57 @@
+---
+// The small round music button used by Festive.astro and NewYear.astro. The
+// label starts as "Play ..." and src/scripts/seasonal.ts switches it to "Stop ...".
+interface Props {
+  icon: string;
+  tune: string;
+  colour: string;
+}
+const { icon, tune, colour } = Astro.props;
+---
+<button class="season-button" type="button" data-tune={tune} aria-label={`Play ${tune}`} style={`--season-colour: ${colour}`}>
+  <span aria-hidden="true">{icon}</span>
+</button>
+
+<style>
+  /* Bottom left, level with the WhatsApp button in the opposite corner. These
+     offsets follow .whatsapp-chat in global.css. */
+  .season-button {
+    position: fixed;
+    left: 24px;
+    bottom: 31px;
+    z-index: 1100;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 2px solid #fff;
+    border-radius: 50%;
+    background: var(--season-colour);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.3);
+    font-size: 1.3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: filter 0.2s ease;
+  }
+  .season-button:hover { filter: brightness(0.88); }
+  .season-button:focus-visible { outline: 3px solid #0F6539; outline-offset: 3px; }
+  .season-button span { transform-origin: 50% 10%; }
+  .season-button.is-playing span { animation: season-wiggle 0.6s ease-in-out infinite; }
+
+  @keyframes season-wiggle {
+    0%, 100% { transform: rotate(0); }
+    25% { transform: rotate(18deg); }
+    75% { transform: rotate(-18deg); }
+  }
+
+  @media (max-width: 600px) {
+    .season-button { left: 16px; bottom: 19px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .season-button.is-playing span { animation: none; }
+  }
+  @media print {
+    .season-button { display: none; }
+  }
+</style>

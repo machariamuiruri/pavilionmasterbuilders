@@ -1,0 +1,299 @@
+---
+// Christmas effect: falling snow, candy canes and a "Jingle Bells" button.
+// BaseLayout.astro renders it just before </body>, so it covers every page.
+//
+//   <Festive />                              1 to 30 Dec, snow, canes and bell
+//   <Festive start="12-15" end="12-26" />    different dates
+//   <Festive density={40} canes={0.2} />     lighter snow, more candy canes
+//   <Festive bell={false} />                 snow only
+//   <Festive density={0} />                  bell only
+//
+// Props
+//   start, end  First and last day shown, every year, as "MM-DD", both
+//               included. "MM-DD HH:MM" sets a time too. A start later in the
+//               year than the end runs over New Year.
+//   density     Falling items on a desktop screen. Tablets get about two
+//               thirds of it and phones about 40%.
+//   canes       Share of the items that are candy canes, from 0 to 1.
+//   bell        Show the music button.
+//
+// The date is checked in the visitor's browser, not at build time, so the
+// effect turns itself on and off without a new deploy. To switch it off for
+// good, remove <Festive /> from BaseLayout.astro.
+//
+// Visitors who ask their device for reduced motion get no snow at all.
+import SeasonButton from './SeasonButton.astro';
+import { checkDates } from '../scripts/seasonal';
+
+interface Props {
+  start?: string;
+  end?: string;
+  density?: number;
+  canes?: number;
+  bell?: boolean;
+}
+
+const { start = '12-01', end = '12-30', density = 80, canes = 0.1, bell = true } = Astro.props;
+
+checkDates('Festive', { start, end });
+---
+<div class="festive" data-start={start} data-end={end} data-density={density} data-canes={canes} hidden>
+  <canvas class="festive-snow" aria-hidden="true"></canvas>
+  {bell && <SeasonButton icon="🔔" tune="Jingle Bells" colour="#c62828" />}
+</div>
+
+<style>
+  .festive[hidden] { display: none; }
+
+  /* Above the page and menu, below the WhatsApp button (1100), the search
+     panel (1500) and the photo viewer (2000). */
+  .festive-snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1090;
+  }
+
+  @media print {
+    .festive { display: none; }
+  }
+</style>
+
+<script>
+  import { inSeason, keepInSeason, random, setUpTuneButton } from '../scripts/seasonal';
+
+  interface Item {
+    sprite: HTMLCanvasElement;
+    x: number;
+    y: number;
+    size: number;
+    fall: number;      // px per second
+    drift: number;     // steady sideways speed, px per second
+    swing: number;     // how far it wanders either side of that
+    pace: number;      // how quickly it wanders
+    phase: number;
+    spin: number;      // radians per second; 0 for canes, which sway instead
+    sway: number;      // radians
+    opacity: number;
+  }
+
+  /* ---------- Drawing ----------
+     Each shape is drawn once, with its shadow, and then stamped every frame.
+     Drawing shadows live for every item would be far slower. */
+
+  const SPRITE = 96;
+
+  function sprite(draw: (c: CanvasRenderingContext2D) => void): HTMLCanvasElement {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = SPRITE;
+    const c = canvas.getContext('2d');
+    if (c) {
+      c.translate(SPRITE / 2, SPRITE / 2);
+      c.lineCap = 'round';
+      c.lineJoin = 'round';
+      draw(c);
+    }
+    return canvas;
+  }
+
+  // The shadow is what keeps white snow visible on the white sections. Shapes
+  // stamped very small need a softer, wider one to survive the shrinking.
+  function withShadow(shape: HTMLCanvasElement, blur = 8): HTMLCanvasElement {
+    return sprite((c) => {
+      c.shadowColor = 'rgba(30, 60, 90, 0.7)';
+      c.shadowBlur = blur;
+      c.shadowOffsetY = 2;
+      c.drawImage(shape, -SPRITE / 2, -SPRITE / 2);
+    });
+  }
+
+  const dot = () => withShadow(sprite((c) => {
+    c.fillStyle = '#fff';
+    c.beginPath();
+    c.arc(0, 0, 25, 0, Math.PI * 2);
+    c.fill();
+  }), 22);
+
+  const flake = (line: number, branches: number[]) => withShadow(sprite((c) => {
+    c.strokeStyle = '#fff';
+    c.lineWidth = line;
+    for (let arm = 0; arm < 6; arm++) {
+      c.beginPath();
+      c.moveTo(0, 0);
+      c.lineTo(0, -38);
+      for (const at of branches) {
+        const reach = (44 - at) * 0.55;
+        c.moveTo(-reach, -at - reach * 0.7);
+        c.lineTo(0, -at);
+        c.lineTo(reach, -at - reach * 0.7);
+      }
+      c.stroke();
+      c.rotate(Math.PI / 3);
+    }
+  }));
+
+  const cane = () => withShadow(sprite((c) => {
+    c.strokeStyle = '#fff';
+    c.lineWidth = 13;
+    c.beginPath();
+    c.moveTo(12, 36);
+    c.lineTo(12, -16);
+    c.arc(-3, -16, 15, 0, Math.PI, true);
+    c.lineTo(-18, -8);
+    c.stroke();
+
+    // From here on, paint lands only on the white cane.
+    c.globalCompositeOperation = 'source-atop';
+    c.strokeStyle = '#d32f2f';
+    c.lineWidth = 5.5;
+    c.lineCap = 'butt';
+    c.beginPath();
+    for (let y = -8; y < 48; y += 12) {
+      c.moveTo(2, y + 5);
+      c.lineTo(22, y - 5);
+    }
+    // Round the hook the stripes fan out from its centre.
+    for (const angle of [-0.45, -1.2, -1.95, -2.7]) {
+      c.moveTo(-3 + Math.cos(angle) * 6, -16 + Math.sin(angle) * 6);
+      c.lineTo(-3 + Math.cos(angle + 0.3) * 26, -16 + Math.sin(angle + 0.3) * 26);
+    }
+    // One more across the straight tip.
+    c.moveTo(-28, -9);
+    c.lineTo(-8, -9);
+    c.stroke();
+  }));
+
+  /* ---------- Snow ---------- */
+
+  function createSnow(canvas: HTMLCanvasElement, density: number, canes: number) {
+    const context = canvas.getContext('2d');
+    if (!context || density <= 0) return { start() {}, stop() {} };
+    const ctx = context;
+
+    const dots = [dot()];
+    const flakes = [flake(6, [22]), flake(5.5, [28]), flake(4.5, [18, 31])];
+    const caneSprites = [cane()];
+    const pick = (from: HTMLCanvasElement[]) => from[Math.floor(Math.random() * from.length)] ?? from[0]!;
+
+    let items: Item[] = [];
+    let width = 0;
+    let height = 0;
+    let frame = 0;     // 0 means the loop is not running
+    let last = 0;
+
+    function createItem(index: number): Item {
+      // Spreads the canes evenly through the list, so the share holds however
+      // many items the screen gets.
+      const isCane = Math.floor((index + 1) * canes) > Math.floor(index * canes);
+      const isFlake = !isCane && Math.random() < 0.45;
+      const size = isCane ? random(36, 50) : isFlake ? random(16, 28) : random(6, 12);
+      return {
+        sprite: pick(isCane ? caneSprites : isFlake ? flakes : dots),
+        x: random(0, width),
+        y: random(-height, height),
+        size,
+        fall: isCane ? random(38, 60) : random(22, 38) + size,
+        drift: random(-6, 16),
+        swing: random(8, 26),
+        pace: random(0.4, 1.1),
+        phase: random(0, Math.PI * 2),
+        spin: isFlake ? random(-0.5, 0.5) : 0,
+        sway: isCane ? random(0.2, 0.4) : 0,
+        opacity: isCane ? 0.95 : random(0.65, 0.95),
+      };
+    }
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+
+      const share = width < 600 ? 0.4 : width < 1024 ? 0.65 : 1;
+      const count = Math.round(density * share);
+      items = items.slice(0, count);
+      while (items.length < count) items.push(createItem(items.length));
+    }
+
+    function draw(now: number) {
+      frame = requestAnimationFrame(draw);
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      ctx.clearRect(0, 0, width, height);
+
+      for (const item of items) {
+        item.phase += item.pace * seconds;
+        item.y += item.fall * seconds;
+        item.x += (item.drift + Math.cos(item.phase) * item.swing) * seconds;
+        if (item.y > height + item.size) {
+          item.y = -item.size;
+          item.x = random(0, width);
+        }
+        if (item.x > width + item.size) item.x = -item.size;
+        else if (item.x < -item.size) item.x = width + item.size;
+
+        const angle = item.sway ? Math.sin(item.phase * 1.6) * item.sway : item.phase * item.spin;
+        ctx.save();
+        ctx.globalAlpha = item.opacity;
+        ctx.translate(item.x, item.y);
+        ctx.rotate(angle);
+        ctx.drawImage(item.sprite, -item.size / 2, -item.size / 2, item.size, item.size);
+        ctx.restore();
+      }
+    }
+
+    return {
+      start() {
+        if (frame) return;
+        resize();
+        window.addEventListener('resize', resize);
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+      },
+      stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        window.removeEventListener('resize', resize);
+        ctx.clearRect(0, 0, width, height);
+      },
+    };
+  }
+
+  // The chorus of Jingle Bells (James Lord Pierpont, 1857, out of copyright).
+  const JINGLE_BELLS =
+    'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:0.5 E5:4 ' +
+    'F5:1 F5:1 F5:1.5 F5:0.5 F5:1 E5:1 E5:1 E5:0.5 E5:0.5 E5:1 D5:1 D5:1 E5:1 D5:2 G5:2 ' +
+    'E5:1 E5:1 E5:2 E5:1 E5:1 E5:2 E5:1 G5:1 C5:1.5 D5:0.5 E5:4 ' +
+    'F5:1 F5:1 F5:1.5 F5:0.5 F5:1 E5:1 E5:1 E5:0.5 E5:0.5 G5:1 G5:1 F5:1 D5:1 C5:4';
+
+  /* ---------- Start ---------- */
+
+  const root = document.querySelector<HTMLElement>('.festive');
+  const canvas = root?.querySelector<HTMLCanvasElement>('.festive-snow');
+
+  if (root && canvas) {
+    const { start = '', end = '', density, canes } = root.dataset;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const button = root.querySelector<HTMLButtonElement>('.season-button');
+    let snow: ReturnType<typeof createSnow> | null = null;
+
+    const update = () => {
+      const active = inSeason(start, end);
+      root.hidden = !active;
+      if (active && !document.hidden && !reducedMotion.matches) {
+        snow ??= createSnow(canvas, Number(density), Number(canes));
+        snow.start();
+      } else {
+        snow?.stop();
+      }
+    };
+
+    if (button) setUpTuneButton(button, { notes: JINGLE_BELLS, beat: 0.29 });
+    reducedMotion.addEventListener('change', update);
+    keepInSeason(update);
+  }
+</script>

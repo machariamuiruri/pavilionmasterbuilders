@@ -1,0 +1,588 @@
+---
+// New Year effect: fireworks from the bottom and sides of the screen, a message
+// spelled out in sparks, and an "Auld Lang Syne" button.
+// BaseLayout.astro renders it just before </body>, so it covers every page.
+//
+//   <NewYear />                                 31 Dec, 11:59 pm, to 10 Jan
+//   <NewYear start="01-01" end="01-03" />       different dates
+//   <NewYear message="Happy New Year {year}" tagline="" />
+//   <NewYear rate={0} />                        the message only, then nothing
+//   <NewYear button={false} />                  no music button
+//
+// Props
+//   start, end  First and last day shown, every year, as "MM-DD", both
+//               included. "MM-DD HH:MM" sets a time too, in 24-hour time.
+//   message     The big line. {year} becomes the new year: next year's number
+//               in December, this year's number from January.
+//   tagline     The line under it. Empty for none.
+//   rate        Fireworks a minute once the message has gone. Phones get half.
+//   button      Show the music button. Tapping it also replays the message.
+//
+// The page darkens while the message shows, about 11 seconds, because sparks
+// do not show up on a white page. That happens once a visit, not on every
+// page, and a tap, scroll or key press ends it early. Nothing is ever blocked:
+// the same tap still reaches whatever is underneath.
+//
+// Visitors who ask their device for reduced motion get no fireworks at all.
+// To switch it off for good, remove <NewYear /> from BaseLayout.astro.
+import SeasonButton from './SeasonButton.astro';
+import { checkDates } from '../scripts/seasonal';
+
+interface Props {
+  start?: string;
+  end?: string;
+  message?: string;
+  tagline?: string;
+  rate?: number;
+  button?: boolean;
+}
+
+const {
+  start = '12-31 23:59',
+  end = '01-10',
+  message = 'Happy New {year}',
+  tagline = 'Innovate. Construct. Sustain.',
+  rate = 14,
+  button = true,
+} = Astro.props;
+
+checkDates('NewYear', { start, end });
+---
+<div class="new-year" data-start={start} data-end={end} data-message={message} data-tagline={tagline} data-rate={rate} hidden>
+  <canvas class="new-year-sky" aria-hidden="true"></canvas>
+  {button && <SeasonButton icon="🎉" tune="Auld Lang Syne" colour="#1b2745" />}
+</div>
+
+<style>
+  .new-year[hidden] { display: none; }
+
+  /* Above the page and menu, below the WhatsApp button (1100), the search
+     panel (1500) and the photo viewer (2000). */
+  .new-year-sky {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 1090;
+  }
+
+  @media print {
+    .new-year { display: none; }
+  }
+</style>
+
+<script>
+  import { inSeason, keepInSeason, random, setUpTuneButton } from '../scripts/seasonal';
+
+  interface Rocket {
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    age: number;
+    flight: number;    // seconds from launch to explosion
+    onBurst: () => void;
+  }
+
+  interface Spark {
+    x: number;
+    y: number;
+    vx: number;
+    vy: number;
+    age: number;
+    life: number;      // seconds
+    drag: number;
+    weight: number;    // pull downwards, px per second squared
+    width: number;
+    colour: string;
+  }
+
+  // One glowing dot of the message.
+  interface Glow {
+    fromX: number;
+    fromY: number;
+    toX: number;
+    toY: number;
+    bulgeX: number;    // how far it flies out before settling into place
+    bulgeY: number;
+    age: number;
+    fallX: number;     // speed once the message breaks up
+    size: number;
+    layer: number;     // which twinkling layer it settles into
+    settled: boolean;
+    sprite: HTMLCanvasElement;
+  }
+
+  interface Line {
+    text: string;
+    size: number;
+    y: number;         // middle of the line
+    colour: string;
+  }
+
+  // Mid-tones, so they show on both the white and the green sections.
+  const COLOURS = ['#f5a800', '#78bb35', '#e53935', '#2a8fe8', '#ab47bc', '#ff7a1a'];
+  const GOLD = '#ffcf4d';
+  const PALE = '#e9f7d2';
+  const FONT = "'Anton', Impact, sans-serif"; // the site's heading font
+
+  const pick = <T,>(from: T[]) => from[Math.floor(Math.random() * from.length)]!;
+
+  function glowSprite(colour: string): HTMLCanvasElement {
+    const canvas = document.createElement('canvas');
+    canvas.width = canvas.height = 32;
+    const c = canvas.getContext('2d');
+    if (c) {
+      const light = c.createRadialGradient(16, 16, 0, 16, 16, 16);
+      light.addColorStop(0, '#fff');
+      light.addColorStop(0.35, colour);
+      light.addColorStop(0.6, `${colour}55`);
+      light.addColorStop(1, `${colour}00`);
+      c.fillStyle = light;
+      c.fillRect(0, 0, 32, 32);
+    }
+    return canvas;
+  }
+
+  function createFireworks(canvas: HTMLCanvasElement, message: string, tagline: string, rate: number) {
+    const context = canvas.getContext('2d');
+    if (!context) return { start() {}, stop() {}, showMessage() {}, endMessage() {} };
+    const ctx = context;
+
+    let rockets: Rocket[] = [];
+    let sparks: Spark[] = [];
+    let glows: Glow[] = [];
+    let queue: { at: number; run: () => void }[] = [];
+
+    // The message is thousands of dots. Once a dot is in place it is stamped
+    // on one of these layers, and each layer brightens and dims as a whole.
+    // Drawing every dot on every frame is too slow for smooth motion.
+    let layers: CanvasRenderingContext2D[] = [];
+    let layersTop = 0;
+    let layersTall = 0;
+
+    let width = 0;
+    let height = 0;
+    let frame = 0;         // 0 means the loop is not running
+    let last = 0;
+    let clock = 0;         // seconds of animation; stands still in a hidden tab
+    let nextLaunch = 1;
+    let darkness = 0;
+    let showing = false;
+    let breakUp = 0;       // when the message started to fall apart; 0 = intact
+
+    const small = () => width < 600;
+
+    /* ---------- Fireworks ---------- */
+
+    // Climbs from the bottom, or curves in from either side, to the given spot.
+    function launch(toX: number, toY: number, onBurst: () => void) {
+      const route = Math.random();
+      const side = route < 0.25 ? -10 : route < 0.5 ? width + 10 : null;
+      rockets.push({
+        fromX: side ?? toX + random(-0.12, 0.12) * width,
+        fromY: side === null ? height + 10 : random(0.6, 0.95) * height,
+        toX,
+        toY,
+        age: 0,
+        flight: random(0.9, 1.3),
+        onBurst,
+      });
+    }
+
+    function burst(x: number, y: number, scale = 1) {
+      const colour = pick(COLOURS);
+      const second = Math.random() < 0.5 ? colour : pick(COLOURS);
+      const kind = pick(['ball', 'ball', 'ring', 'willow']);
+      const count = Math.round((small() ? 44 : 84) * scale);
+      const speed = (small() ? 270 : 520) * scale * random(0.85, 1.15);
+      for (let i = 0; i < count; i++) {
+        const angle = (i / count) * Math.PI * 2 + random(-0.05, 0.05);
+        // The square root fills the ball evenly instead of crowding its middle.
+        const reach = kind === 'ring' ? random(0.94, 1) : Math.sqrt(random(0.05, 1));
+        sparks.push({
+          x,
+          y,
+          vx: Math.cos(angle) * speed * reach,
+          vy: Math.sin(angle) * speed * reach,
+          age: 0,
+          life: kind === 'willow' ? random(1.6, 2.3) : random(0.9, 1.5),
+          drag: 2.3,
+          weight: kind === 'willow' ? 120 : 70,
+          width: small() ? 1.8 : 2.4,
+          colour: kind === 'willow' ? '#f5a800' : reach > 0.65 ? colour : second,
+        });
+      }
+    }
+
+    function launchAnywhere(scale = 1) {
+      const x = random(0.1, 0.9) * width;
+      const y = random(0.1, 0.45) * height;
+      launch(x, y, () => burst(x, y, scale));
+    }
+
+    /* ---------- Message ---------- */
+
+    function layOutLines(c: CanvasRenderingContext2D): Line[] {
+      const room = width * 0.84;
+      const fit = (text: string, largest: number) => {
+        c.font = `100px ${FONT}`;
+        return Math.min(largest, (room / c.measureText(text).width) * 100);
+      };
+      const lines: Line[] = [];
+      const big = message.toUpperCase();
+      if (big) lines.push({ text: big, size: fit(big, Math.min(170, height * 0.26)), y: 0, colour: GOLD });
+
+      const under = tagline.toUpperCase();
+      if (under) {
+        const size = fit(under, Math.min(72, height * 0.12));
+        // Too small to read in sparks on a phone, so one word to a line there.
+        const words = size < 34 && height > width ? under.split(' ') : [under];
+        for (const text of words) {
+          lines.push({ text, size: words.length > 1 ? fit(text, 40) : size, y: 0, colour: PALE });
+        }
+      }
+
+      const gap = small() ? 16 : 30;
+      const total = lines.reduce((sum, line) => sum + line.size, 0) + gap * (lines.length - 1);
+      // Higher up on a phone held sideways, clear of the WhatsApp button.
+      let y = Math.max(height * (height < 500 ? 0.36 : 0.44) - total / 2, 20);
+      for (const line of lines) {
+        line.y = y + line.size / 2;
+        y += line.size + gap;
+      }
+      return lines;
+    }
+
+    // Draws a line of text out of sight and returns the points that fill it.
+    function pointsIn(c: CanvasRenderingContext2D, line: Line): { x: number; y: number; step: number }[] {
+      const scale = 2;
+      const tall = Math.ceil(line.size * 1.3);
+      c.canvas.width = Math.ceil(width * scale);
+      c.canvas.height = tall * scale;
+      c.scale(scale, scale);
+      c.font = `${line.size}px ${FONT}`;
+      // Anton is set tight, and letters made of dots need air between them.
+      if ('letterSpacing' in c) c.letterSpacing = `${line.size * 0.05}px`;
+      c.textAlign = 'center';
+      c.textBaseline = 'middle';
+      c.fillText(line.text, width / 2, tall / 2);
+
+      const { data, width: across } = c.getImageData(0, 0, c.canvas.width, c.canvas.height);
+      const step = Math.min(Math.max(line.size / 18, 2.4), 8);
+      const points: { x: number; y: number; step: number }[] = [];
+      for (let y = step / 2; y < tall; y += step) {
+        for (let x = step / 2; x < width; x += step) {
+          const alpha = data[(Math.floor(y * scale) * across + Math.floor(x * scale)) * 4 + 3] ?? 0;
+          if (alpha < 128) continue;
+          // Nudged off the grid, so the letters look like sparks, not tiles.
+          points.push({
+            x: x + random(-0.18, 0.18) * step,
+            y: line.y - tall / 2 + y + random(-0.18, 0.18) * step,
+            step,
+          });
+        }
+      }
+      return points;
+    }
+
+    function makeLayers(lines: Line[]) {
+      const ratio = canvas.width / width;
+      layersTop = Math.min(...lines.map((line) => line.y - line.size));
+      layersTall = Math.max(...lines.map((line) => line.y + line.size)) - layersTop;
+      layers = [];
+      for (let i = 0; i < 4; i++) {
+        const layer = document.createElement('canvas');
+        layer.width = canvas.width;
+        layer.height = Math.ceil(layersTall * ratio);
+        const c = layer.getContext('2d');
+        if (!c) continue;
+        c.scale(ratio, ratio);
+        c.translate(0, -layersTop);
+        c.globalCompositeOperation = 'lighter';
+        layers.push(c);
+      }
+    }
+
+    function beginMessage() {
+      const c = document.createElement('canvas').getContext('2d', { willReadFrequently: true });
+      if (!c || !showing) return;
+      const lines = layOutLines(c);
+      if (!lines.length) return endMessage();
+      makeLayers(lines);
+
+      // A salvo first, then each line in turn. Every rocket carries the
+      // letters around the spot where it explodes.
+      const after = (seconds: number, run: () => void) => queue.push({ at: clock + seconds, run });
+      for (const seconds of [0, 0.25, 0.6, 0.9]) after(seconds, () => launchAnywhere());
+
+      lines.forEach((line, index) => {
+        const sprite = glowSprite(line.colour);
+        const points = pointsIn(c, line);
+        const left = Math.min(...points.map((point) => point.x));
+        const right = Math.max(...points.map((point) => point.x));
+        const shells = Math.max(1, Math.round((right - left) / (small() ? 110 : 190)));
+        const slice = (right - left + 1) / shells;
+        for (let shell = 0; shell < shells; shell++) {
+          const from = left + shell * slice;
+          const x = from + slice / 2;
+          const part = points.filter((point) => point.x >= from && point.x < from + slice);
+          after(1.1 + index * (small() ? 0.7 : 1.5) + shell * 0.12, () => {
+            launch(x, line.y, () => {
+              burst(x, line.y, 0.6);
+              for (const point of part) {
+                const angle = random(0, Math.PI * 2);
+                const reach = random(20, small() ? 70 : 140);
+                glows.push({
+                  fromX: x,
+                  fromY: line.y,
+                  toX: point.x,
+                  toY: point.y,
+                  bulgeX: Math.cos(angle) * reach,
+                  bulgeY: Math.sin(angle) * reach,
+                  age: 0,
+                  fallX: random(-30, 30),
+                  size: point.step * random(1.35, 1.95),
+                  layer: Math.floor(Math.random() * layers.length),
+                  settled: false,
+                  sprite,
+                });
+              }
+            });
+          });
+        }
+      });
+
+      // Keep the sky busy, but away from the words so they stay readable.
+      for (let seconds = 3; seconds < 9; seconds += small() ? 1 : 0.7) {
+        after(seconds, () => {
+          const x = random(0.06, 0.94) * width;
+          const y = (Math.random() < 0.6 ? random(0.05, 0.16) : random(0.72, 0.85)) * height;
+          launch(x, y, () => burst(x, y, 0.75));
+        });
+      }
+      after(10.5, endMessage);
+    }
+
+    function showMessage() {
+      queue = [];
+      glows = [];
+      layers = [];
+      breakUp = 0;
+      showing = true;
+      // Without this the first drawing could use a fallback font.
+      document.fonts.load(`100px ${FONT}`).then(beginMessage, beginMessage);
+    }
+
+    function endMessage() {
+      if (!showing) return;
+      showing = false;
+      queue = [];
+      breakUp = clock;
+      // The letters fade as a whole while some of their sparks drop away.
+      glows = glows.filter(() => Math.random() < 0.2);
+      nextLaunch = clock + 2.5;
+    }
+
+    /* ---------- Every frame ---------- */
+
+    function resize() {
+      // Phones resize as the address bar slides away. Only a new width, such
+      // as turning the phone, means the message no longer fits.
+      if (width && width !== window.innerWidth) endMessage();
+      width = window.innerWidth;
+      height = window.innerHeight;
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.lineCap = 'round';
+    }
+
+    function moveRockets(seconds: number) {
+      const flying: Rocket[] = [];
+      const arrived: Rocket[] = [];
+      for (const rocket of rockets) {
+        rocket.age += seconds;
+        (rocket.age < rocket.flight ? flying : arrived).push(rocket);
+      }
+      rockets = flying;
+      for (const rocket of arrived) rocket.onBurst();
+
+      ctx.globalAlpha = 1;
+      for (const rocket of rockets) {
+        const at = rocket.age / rocket.flight;
+        const x = rocket.fromX + (rocket.toX - rocket.fromX) * at;
+        const y = rocket.fromY + (rocket.toY - rocket.fromY) * (1 - (1 - at) ** 2);
+        sparks.push({
+          x, y, vx: random(-12, 12), vy: random(10, 50), age: 0, life: random(0.25, 0.5),
+          drag: 1, weight: 40, width: 1.6, colour: '#f5a800',
+        });
+        ctx.fillStyle = darkness > 0.2 ? '#fff3cf' : '#f5a800';
+        ctx.beginPath();
+        ctx.arc(x, y, 2.2, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function moveSparks(seconds: number) {
+      sparks = sparks.filter((spark) => (spark.age += seconds) < spark.life);
+      for (const spark of sparks) {
+        const slow = Math.exp(-spark.drag * seconds);
+        spark.vx *= slow;
+        spark.vy = spark.vy * slow + spark.weight * seconds;
+        spark.x += spark.vx * seconds;
+        spark.y += spark.vy * seconds;
+        ctx.globalAlpha = Math.min(1, (1 - spark.age / spark.life) * 1.6);
+        ctx.strokeStyle = spark.colour;
+        ctx.lineWidth = spark.width;
+        ctx.beginPath();
+        ctx.moveTo(spark.x, spark.y);
+        ctx.lineTo(spark.x - spark.vx * 0.045, spark.y - spark.vy * 0.045);
+        ctx.stroke();
+      }
+    }
+
+    function moveGlows(seconds: number) {
+      const falling = breakUp ? clock - breakUp : 0;
+      if (falling > 1.6) glows = [];
+      const twinkle = (layer: number) => 0.8 + 0.2 * Math.sin(clock * 6 + layer * 1.6);
+
+      if (falling < 0.7) {
+        layers.forEach((layer, index) => {
+          ctx.globalAlpha = twinkle(index) * (1 - falling / 0.7);
+          ctx.drawImage(layer.canvas, 0, layersTop, width, layersTall);
+        });
+      }
+      for (const glow of glows) {
+        if (glow.settled && !breakUp) continue;
+        glow.age += seconds;
+        const at = Math.min(glow.age / 1.1, 1);
+        const settle = 1 - (1 - at) ** 3;
+        const out = Math.sin(settle * Math.PI);
+        const x = glow.fromX + (glow.toX - glow.fromX) * settle + glow.bulgeX * out + glow.fallX * falling;
+        const y = glow.fromY + (glow.toY - glow.fromY) * settle + glow.bulgeY * out + 90 * falling ** 2;
+        ctx.globalAlpha = twinkle(glow.layer) * Math.max(0, 1 - falling / 1.6);
+        ctx.drawImage(glow.sprite, x - glow.size / 2, y - glow.size / 2, glow.size, glow.size);
+        const layer = layers[glow.layer];
+        if (at === 1 && !breakUp && layer) {
+          layer.drawImage(glow.sprite, x - glow.size / 2, y - glow.size / 2, glow.size, glow.size);
+          glow.settled = true;
+        }
+      }
+    }
+
+    function draw(now: number) {
+      frame = requestAnimationFrame(draw);
+      const seconds = Math.min((now - last) / 1000, 0.05);
+      last = now;
+      clock += seconds;
+
+      const due = queue.filter((item) => item.at <= clock);
+      queue = queue.filter((item) => item.at > clock);
+      for (const item of due) item.run();
+      if (!showing && rate > 0 && clock >= nextLaunch) {
+        launchAnywhere(0.8);
+        nextLaunch = clock + (60 / (small() ? rate / 2 : rate)) * random(0.6, 1.4);
+      }
+
+      darkness += ((showing ? 0.9 : 0) - darkness) * Math.min(1, seconds * 3);
+      if (!showing && darkness < 0.01) darkness = 0;
+
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      ctx.clearRect(0, 0, width, height);
+      if (darkness) {
+        ctx.fillStyle = `rgba(3, 16, 14, ${darkness})`;
+        ctx.fillRect(0, 0, width, height);
+      }
+      // Overlapping light adds up, but only against a dark sky.
+      if (darkness > 0.2) ctx.globalCompositeOperation = 'lighter';
+      moveRockets(seconds);
+      moveSparks(seconds);
+      moveGlows(seconds);
+    }
+
+    return {
+      start() {
+        if (frame) return;
+        resize();
+        window.addEventListener('resize', resize);
+        last = performance.now();
+        frame = requestAnimationFrame(draw);
+      },
+      stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+        window.removeEventListener('resize', resize);
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      },
+      showMessage,
+      endMessage,
+    };
+  }
+
+  // The verse of Auld Lang Syne (traditional, words by Robert Burns, 1788).
+  const AULD_LANG_SYNE =
+    'C5:1 F5:1.5 F5:0.5 F5:1 A5:1 G5:1.5 F5:0.5 G5:1 A5:1 ' +
+    'F5:1.5 F5:0.5 A5:1 C6:1 D6:3 ' +
+    'D6:1 C6:1.5 A5:0.5 A5:1 F5:1 G5:1.5 F5:0.5 G5:1 A5:1 ' +
+    'F5:1.5 D5:0.5 D5:1 C5:1 F5:3';
+
+  // Remembers for this visit that the message has been shown. Some privacy
+  // settings block storage, and then it simply shows again.
+  function firstTimeThisVisit(): boolean {
+    try {
+      const key = 'new-year-shown';
+      if (sessionStorage.getItem(key)) return false;
+      sessionStorage.setItem(key, '1');
+    } catch { /* storage blocked */ }
+    return true;
+  }
+
+  const root = document.querySelector<HTMLElement>('.new-year');
+  const canvas = root?.querySelector<HTMLCanvasElement>('.new-year-sky');
+
+  if (root && canvas) {
+    const { start = '', end = '', message = '', tagline = '', rate } = root.dataset;
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const button = root.querySelector<HTMLButtonElement>('.season-button');
+    let fireworks: ReturnType<typeof createFireworks> | null = null;
+
+    const update = () => {
+      const active = inSeason(start, end);
+      root.hidden = !active;
+      if (active && !document.hidden && !reducedMotion.matches) {
+        if (!fireworks) {
+          const today = new Date();
+          const year = today.getFullYear() + (today.getMonth() === 11 ? 1 : 0);
+          fireworks = createFireworks(canvas, message.replace('{year}', String(year)), tagline, Number(rate));
+          if (firstTimeThisVisit()) fireworks.showMessage();
+        }
+        fireworks.start();
+      } else {
+        fireworks?.stop();
+      }
+    };
+
+    // Anyone who starts using the page gets it back straight away.
+    const skip = (event: Event) => {
+      if (event.target instanceof Node && button?.contains(event.target)) return;
+      fireworks?.endMessage();
+    };
+    for (const type of ['pointerdown', 'wheel', 'keydown']) {
+      window.addEventListener(type, skip, { passive: true });
+    }
+
+    if (button) {
+      setUpTuneButton(button, { notes: AULD_LANG_SYNE, beat: 0.5 }, {
+        onPlay: () => fireworks?.showMessage(),
+        onStop: () => fireworks?.endMessage(),
+      });
+    }
+    reducedMotion.addEventListener('change', update);
+    keepInSeason(update);
+  }
+</script>
