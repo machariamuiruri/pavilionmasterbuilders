@@ -145,6 +145,15 @@ export async function GET() {
   });
 
   docs.push({
+    u: '/privacy-policy/',
+    t: 'Privacy and Cookies',
+    k: 'Section',
+    d: 'What we collect when you use this website, and how to switch cookies off.',
+    b: 'privacy policy cookies cloudflare google personal details data protection analytics consent rights',
+    w: WEIGHT.section,
+  });
+
+  docs.push({
     u: '/products/',
     t: 'Our Solutions',
     k: 'Section',
