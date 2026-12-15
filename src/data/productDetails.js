@@ -736,9 +736,11 @@ export const productDetails = {
 
   // Rebuilt Dec 2026 around complete steel-framed buildings, to stay distinct
   // from the Light Gauge Steel page, which is about frames. Owner-confirmed:
-  // turnkey or structure and shell, as the client needs; homes, schools or
-  // churches, and clinics or hospitals built; cheaper than block in our own cost
-  // comparisons (no figure); less waste and water; insulated walls. The wall
+  // turnkey or structure and shell, as the client needs; less waste and water;
+  // insulated walls. Never say it is cheaper than block: it costs more upfront
+  // and saves through a faster, more precise build. Pavilion CAN build schools,
+  // churches and clinics but has not yet, so never say we have. Lead the fire
+  // copy with a frame and boards that don't burn. The wall
   // figures are the ones on the Fiber Cement page. Photos come from our named
   // projects only: alt-building-02 to 06 were not confirmed as ours.
   'alternative-building': {
@@ -746,28 +748,28 @@ export const productDetails = {
     title: 'Alternative Building',
     seoTitle: 'Alternative Building in Kenya: Steel-Framed Buildings',
     tag: 'Complete Buildings',
-    tagline: 'Complete buildings on a Light Gauge Steel frame instead of block walls: homes, schools, clinics and offices. Faster to put up, and cheaper than block.',
-    metaDescription: 'Alternative building technology in Kenya: homes, schools, clinics and offices on a Light Gauge Steel frame. Faster and cheaper than block. Free quote.',
+    tagline: 'Complete buildings on a Light Gauge Steel frame instead of block walls: homes, schools, clinics and offices. Designed in software, made to size and faster to put up.',
+    metaDescription: 'Alternative building technology in Kenya: homes, schools, clinics and offices on a Light Gauge Steel frame, made to size and up to 40% faster. Free quote.',
     heroImage: '/assets/projects/toa-corporation/toa-corporation-finished-waterfront.webp',
     heroAlt: 'The finished TOA Corporation office blocks on the Mombasa waterfront, built on Light Gauge Steel frames',
     shareImage: '/assets/projects/toa-corporation/toa-corporation-share.jpg',
     intro: 'Alternative building means putting up a permanent building without block walls. We frame it in <a href="/products/light-gauge-steel/">Light Gauge Steel</a>, insulate the walls, line them with <a href="/products/fiber-cement/">fiber cement boards</a> and roof it. That is how we built the structure and walls of a <a href="/projects/toa-corporation-mombasa/">waterfront office complex in Mombasa</a>. We can hand over a finished building, or the structure and shell for your contractor to complete.',
     highlights: [
       { icon: 'fa-bolt', title: 'Up to 40% Faster', desc: 'Our estimate against traditional building materials.' },
-      { icon: 'fa-coins', title: 'Cheaper Than Block', desc: 'Based on our own cost comparisons.' },
+      { icon: 'fa-ruler-combined', title: 'Precision Made', desc: 'Frames designed in software and made to size in-house.' },
       { icon: 'fa-temperature-low', title: 'Insulated Walls', desc: 'Rockwool between the studs helps keep heat out.' },
-      { icon: 'fa-droplet', title: 'Less Waste and Water', desc: 'Frames made to size, with little wet work on site.' },
+      { icon: 'fa-fire-extinguisher', title: 'Won’t Feed a Fire', desc: 'The steel frame and A1-rated boards don’t burn.' },
     ],
     ctaHeading: 'Planning a New Building?',
     ctaBody: 'Send us your drawings, or tell us what you want to build and where. We’ll quote for the shell or the finished building.',
     faqs: [
       { q: 'What is alternative building technology?', a: 'It is a way of putting up permanent buildings without block or stone walls. Ours uses a Light Gauge Steel frame, insulated walls lined with fiber cement boards, and a steel-framed roof.' },
-      { q: 'What can you build this way?', a: 'Homes, schools, churches, clinics, offices, event halls and resort units. Our projects include an office complex in Mombasa, an events shed in Kakamega and an A-frame resort unit in Karen.' },
+      { q: 'What can you build this way?', a: 'We can build homes, schools, churches, clinics, offices, event halls and resort units. Our projects so far include an office complex in Mombasa, an events shed in Kakamega and an A-frame resort unit in Karen.' },
       { q: 'Do you do the whole building?', a: 'We can. Some clients want a finished building, from the foundation to the plumbing, electrics and finishes. Others want the structure and shell, and their own contractor does the rest. We agree the scope with you before we quote.' },
-      { q: 'Is it cheaper than building with block?', a: 'Yes, in our own cost comparisons. How much you save depends on the size, design and finishes, so send us your drawings for a free quote.' },
+      { q: 'How does the cost compare with block?', a: 'The frame and boards can cost more upfront. The savings come during the build: frames made to size mean less waste and rework, and a shorter build means fewer weeks of labour and site costs, and a building you can use sooner. Send us your drawings for a free quote.' },
       { q: 'How long does it take?', a: 'By our estimate, up to 40% less time than traditional materials. Our events shed in Kakamega took about 21 days, the A-frame unit in Karen about five weeks, and the office complex in Mombasa about five months, built in phases.' },
       { q: 'Will a steel-framed building be hot or noisy?', a: 'Not with insulated walls. In the manufacturer’s tests, a wall with two layers of 10mm fiber cement boards and Rockwool let through far less heat than a brick wall, and blocked more sound.' },
-      { q: 'How does it perform in a fire?', a: 'In the manufacturer’s tests, a wall with two layers of 10mm fiber cement boards and Rockwool was rated at 102 minutes, and 150 minutes with 12mm boards. A brick wall lasts longer, at 240 minutes, so tell us if your building needs a particular fire rating.' },
+      { q: 'How does it perform in a fire?', a: 'Unlike timber, the steel frame and the fiber cement boards don’t burn, so the structure adds no fuel to a fire. The boards are rated A1, the top class for materials that don’t burn. Strong heat can weaken steel, so the boards and Rockwool shield the frame: in the manufacturer’s tests, a wall with two layers of 10mm boards held for 102 minutes, and 150 minutes with 12mm boards. A brick wall was rated at 240 minutes. Tell us if your building needs a particular rating.' },
       { q: 'Can I use my own architect or contractor?', a: 'Yes. We can work from your architect’s drawings, and your contractor can finish the building once our structure and shell are up.' },
     ],
     sections: [
@@ -784,7 +786,7 @@ export const productDetails = {
       },
       {
         type: 'feature-grid',
-        heading: 'What We Build',
+        heading: 'What We Can Build',
         intro: 'The same steel frame suits most buildings.',
         cols: 4,
         items: [
@@ -793,6 +795,17 @@ export const productDetails = {
           { icon: 'fa-hospital', title: 'Clinics and Hospitals', desc: 'Consulting rooms, wards and health centres.' },
           { icon: 'fa-building', title: 'Offices, Halls and Resorts', desc: 'Office blocks, event halls and guest units.' },
         ],
+      },
+      {
+        // Renders of our own 3D model, not photographs: the caption must keep
+        // saying "Artist's impression", and they are never the hero, card or
+        // share image. Replace them when there are photos of a real school.
+        type: 'before-after',
+        heading: 'A Steel-Framed School Block',
+        intro: 'Three classrooms and a veranda, shown during the build and finished.',
+        before: { label: 'During the build', src: '/assets/alternative-building/school-block-steel-frame-render.webp', alt: "Artist's impression of a school block being built: bare steel frame and roof trusses on one side, insulation, boards and a green roof on the other" },
+        after: { label: 'Finished', src: '/assets/alternative-building/school-block-finished-render.webp', alt: "Artist's impression of the finished school block: three classrooms with white walls, a green roof and a veranda" },
+        caption: "Artist's impression of a three-classroom block",
       },
       {
         type: 'feature-grid',
@@ -824,15 +837,15 @@ export const productDetails = {
       {
         type: 'spec-table',
         heading: 'Steel Frame or Block Walls?',
-        intro: 'The time and cost rows are our own estimates. The wall figures are the manufacturer’s, for two layers of 10mm boards with Rockwool against a brick wall.',
+        intro: 'The build time is our own estimate. The wall figures are the manufacturer’s, for two layers of 10mm boards with Rockwool against a brick wall.',
         columns: ['Compare', 'Steel Frame and Boards', 'Brick or Block'],
         rows: [
           ['Build time', 'Up to 40% faster', 'Mortar and plaster need time to dry'],
-          ['Cost', 'Cheaper in our comparisons', 'Higher'],
+          ['Accuracy', 'Designed in software, made to size', 'Measured and laid by hand on site'],
           ['Waste and water', 'Frames made to size, little wet work', 'Mortar and plaster mixed on site'],
           ['Heat (U-value, lower is better)', '0.474', '3.558'],
           ['Sound (STC, higher is quieter)', '61', '45'],
-          ['Fire rating', '102 minutes', '240 minutes'],
+          ['Fire', 'Doesn’t burn. Rated 102 minutes', 'Doesn’t burn. Rated 240 minutes'],
           ['Wall weight', 'About half as heavy', 'Heavier'],
         ],
       },

@@ -32,7 +32,7 @@ export const products = [
     link: "/products/alternative-building/",
     cta: "View Details",
     desc: "Homes, schools, clinics and offices on a Light Gauge Steel frame instead of block walls. The shell or the finished building.",
-    features: ["Cheaper than block", "Insulated walls", "Up to 40% faster builds"],
+    features: ["Precision-made frames", "Insulated walls", "Up to 40% faster builds"],
   },
   {
     tag: "Decorative Finish",
