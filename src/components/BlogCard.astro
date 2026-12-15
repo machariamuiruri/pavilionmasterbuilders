@@ -1,5 +1,6 @@
 ---
 import { formatDate } from '../utils/blog.js';
+import { smallPhoto } from '../utils/photos.js';
 
 const { post } = Astro.props;
 const { title, description, pubDate, category, heroImage, heroAlt, draft } = post.data;
@@ -9,7 +10,7 @@ const href = `/blog/${post.slug}/`;
   <a class="blog-card-link" href={href} aria-label={title}>
     {heroImage && (
       <div class="blog-card-image">
-        <img src={heroImage} alt={heroAlt ?? ''} loading="lazy" />
+        <img src={smallPhoto(heroImage)} alt={heroAlt ?? ''} loading="lazy" />
         {draft && <span class="blog-draft-badge">Draft</span>}
       </div>
     )}

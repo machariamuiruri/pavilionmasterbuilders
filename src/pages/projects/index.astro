@@ -2,6 +2,7 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { caseStudies, projectUrl } from '../../data/caseStudies.js';
+import { smallPhoto } from '../../utils/photos.js';
 
 const origin = Astro.site.origin;
 
@@ -36,7 +37,7 @@ const heroImage = caseStudies[0].heroImage;
   image={caseStudies[0].shareImage ?? heroImage}
   extraSchema={extraSchema}
 >
-  <section class="product-hero" style={`background-image: url('${heroImage}');`}>
+  <section class="product-hero" style={`background-image: url('${smallPhoto(heroImage)}');`}>
     <div class="product-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><span>Projects</span>

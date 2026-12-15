@@ -5,7 +5,7 @@ description: "How Pavilion Master Builders turned a bare-plaster bathroom in Alm
 pubDate: 2026-11-18
 category: "Finishes"
 tags: ["mixx cement", "micro-cement", "bathrooms", "project story"]
-heroImage: "/assets/blog/almasi-woods-shower/curved-shower-wall.jpg"
+heroImage: "/assets/blog/almasi-woods-shower/curved-shower-wall-logo.jpg"
 heroAlt: "A walk-in shower finished in Mixx Cement, with a curved privacy wall and seamless warm-toned walls and floor"
 relatedProducts: ["mixx-cement"]
 draft: false
@@ -43,7 +43,7 @@ coats and cures into a single seamless skin, so there are no joints to clean or 
 
 Every Mixx job starts with three things on site, and this one was no different.
 
-![A 5-litre container of Mixx Neutral Binder beside a bag of Mixx plaster marked White Linen](/assets/blog/almasi-woods-shower/neutral-binder-white-linen.jpg)
+![A 5-litre container of Mixx Neutral Binder beside a bag of Mixx plaster marked White Linen](/assets/blog/almasi-woods-shower/neutral-binder-white-linen-logo.jpg)
 
 - **Mixx plaster in White Linen.** This is a soft, warm off-white. Under natural light it
   reads cream rather than stark white, which keeps a small bathroom from feeling clinical.
@@ -53,11 +53,11 @@ Every Mixx job starts with three things on site, and this one was no different.
   activator) made for wet areas. In a shower, the sealer does the hard work: it closes the
   surface against water and makes everyday cleaning a quick wipe.
 
-![The two-part Mixx Supreme Seal: a Part A bucket with the Part B activator tin on top](/assets/blog/almasi-woods-shower/supreme-seal.jpg)
+![The two-part Mixx Supreme Seal: a Part A bucket with the Part B activator tin on top](/assets/blog/almasi-woods-shower/supreme-seal-logo.jpg)
 
 ## Meet Baridi
 
-![Baridi, Pavilion Master Builders' Mixx installer, in a hard hat and hi-vis vest, loading a trowel](/assets/blog/almasi-woods-shower/baridi-portrait.jpg)
+![Baridi, Pavilion Master Builders' Mixx installer, in a hard hat and hi-vis vest, loading a trowel](/assets/blog/almasi-woods-shower/baridi-portrait-logo.jpg)
 
 Micro-cement is only as good as the hand that lays it. The product sets the possibilities,
 but the installer decides whether a wall looks like polished stone or like patchy render.
@@ -67,7 +67,7 @@ coat to the final seal. Watching Baridi work, you see that trowelling Mixx is le
 plastering and more like drawing. Each pass is short and deliberate, and the angle and
 pressure of the trowel build the soft cloud-like movement that gives the finish its depth.
 
-![Baridi trowelling a coat of Mixx Cement over a white undercoat](/assets/blog/almasi-woods-shower/baridi-trowelling-ceiling.jpg)
+![Baridi trowelling a coat of Mixx Cement over a white undercoat](/assets/blog/almasi-woods-shower/baridi-trowelling-ceiling-logo.jpg)
 
 Asked why Mixx was right for this room, Baridi didn't hesitate:
 
@@ -75,7 +75,7 @@ Asked why Mixx was right for this room, Baridi didn't hesitate:
 > water, there isn't a single seam, and it goes on fast. Usually you have to choose. With
 > Mixx you don't."
 
-![Two Pavilion Master Builders installers applying Mixx Cement side by side](/assets/blog/almasi-woods-shower/installers-trowelling.jpg)
+![Two Pavilion Master Builders installers applying Mixx Cement side by side](/assets/blog/almasi-woods-shower/installers-trowelling-logo.jpg)
 
 ## Wednesday to Saturday
 
@@ -106,7 +106,7 @@ Four working days, Wednesday to Saturday, took the room from undercoat to finish
 
 ### A shower without a single joint
 
-![The finished Mixx Cement shower floor, falling to a stainless-steel drain with no grout lines](/assets/blog/almasi-woods-shower/shower-floor-drain.jpg)
+![The finished Mixx Cement shower floor, falling to a stainless-steel drain with no grout lines](/assets/blog/almasi-woods-shower/shower-floor-drain-logo.jpg)
 
 The shower floor, walls and upstand form one unbroken surface that falls towards the
 drain. Where a tiled shower would have dozens of grout lines collecting soap scum, this
@@ -121,7 +121,7 @@ cut. Micro-cement simply follows the form, wrapping around the curve without a b
 
 ### A vanity with character
 
-![A built-in Mixx Cement vanity with a basin cut-out and small hand-painted gecko and longhorn tile insets](/assets/blog/almasi-woods-shower/vanity-tile-insets.jpg)
+![A built-in Mixx Cement vanity with a basin cut-out and small hand-painted gecko and longhorn tile insets](/assets/blog/almasi-woods-shower/vanity-tile-insets-logo.jpg)
 
 The built-in vanity is the detail people notice. Its top, front and sides are finished in
 the same White Linen micro-cement as the room around it. Small hand-painted tile insets of
@@ -130,7 +130,7 @@ quiet room.
 
 ### One continuous floor
 
-![The finished bathroom floor in Mixx Cement running seamlessly from the doorway to the vanity](/assets/blog/almasi-woods-shower/finished-floor-vanity.jpg)
+![The finished bathroom floor in Mixx Cement running seamlessly from the doorway to the vanity](/assets/blog/almasi-woods-shower/finished-floor-vanity-logo.jpg)
 
 The floor runs from the doorway, past the vanity and into the shower without a threshold
 strip or change of material. The sealed surface has a soft sheen that catches the light

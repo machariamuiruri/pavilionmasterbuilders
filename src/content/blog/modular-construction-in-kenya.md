@@ -95,7 +95,7 @@ work](/products/alternative-building/) — homes, schools, hotels and hospitals 
 with off-site fabrication as the norm rather than as a one-off experiment.
 
 ![A steel A-frame structure erected on a raised platform among mature trees, its triangular
-frames braced and standing ready for cladding](/assets/blog/modular-a-frame-structure.webp)
+frames braced and standing ready for cladding](/assets/blog/modular-a-frame-structure-logo.webp)
 
 The [A-frame structures](/products/a-frame-structures/) above are the same system in a
 different geometry — a shape that is slow and wasteful in blockwork, and is not once
