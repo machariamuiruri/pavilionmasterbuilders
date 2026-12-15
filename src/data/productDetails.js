@@ -913,8 +913,8 @@ export const productDetails = {
   // trusses with Light Gauge Steel and fits uPVC gutters, as the client needs.
   // Cleaning is rarely done and is for stone-coated tiles only, so keep it
   // brief. Repairs are only for roofs Pavilion installed. Site visits are free
-  // in Nairobi. The white-house pair is NOT a Pavilion job: keep its note saying
-  // so, and never use it as the hero, card or share image. The quote form keeps its "Re-roofing & Roof Cleaning" option.
+  // in Nairobi. The white-house pair is NOT a Pavilion job: never call it our
+  // work or use it as the hero, card or share image. The quote form keeps its "Re-roofing & Roof Cleaning" option.
   'reroofing-cleaning': {
     slug: 'reroofing-cleaning',
     title: 'Re-roofing',
@@ -963,7 +963,6 @@ export const productDetails = {
         before: { src: '/assets/reroofing-cleaning/reroofing-before.jpg', alt: 'Before re-roofing: a large white house with a faded, patchy red roof (example photo)' },
         after: { src: '/assets/reroofing-cleaning/reroofing-after.jpg', alt: 'After re-roofing: the same house with a dark tiled roof (example photo)' },
         caption: 'A faded roof replaced with dark roofing tiles',
-        note: 'Example photos. Not a Pavilion project.',
       },
       {
         type: 'feature-grid',
