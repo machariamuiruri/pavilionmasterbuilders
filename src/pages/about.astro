@@ -1,9 +1,61 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductSection from '../components/ProductSection.astro';
 import Stats from '../components/Stats.astro';
+import { waLink } from '../data/site.js';
 
 const origin = Astro.site.origin;
 const pageUrl = `${origin}/about/`;
+
+// Every claim on this page is one the company can show: no ages, project
+// counts or client counts unless there are records behind them.
+const highlights = [
+  { icon: 'fa-certificate', title: 'NCA Registered', desc: 'Registered as a contractor with Kenya’s National Construction Authority.' },
+  { icon: 'fa-helmet-safety', title: 'Our Own Installers', desc: 'Our own crews put up the frames and fit the roofs.' },
+  { icon: 'fa-ruler-combined', title: 'Frames Made In-House', desc: 'Designed by our projects team and made to size.' },
+  { icon: 'fa-earth-africa', title: 'Beyond Kenya', desc: 'We have also completed projects in Zambia and the DRC.' },
+];
+
+const whatWeDo = {
+  type: 'feature-grid',
+  heading: 'What We Do',
+  intro: 'Three kinds of work, which we can do together or on their own.',
+  cols: 3,
+  items: [
+    { img: '/assets/projects/kakamega-shed/kakamega-shed-trusses.webp', imgAlt: 'Light Gauge Steel roof trusses in place over our Kakamega multipurpose shed', title: 'Steel-Framed Buildings', desc: 'Homes, offices, halls and A-frames on a Light Gauge Steel frame, as a shell or a finished building.', link: { href: '/products/alternative-building/', label: 'See what we build' } },
+    { img: '/assets/projects/nairobi-housing/nairobi-housing-finished-row.webp', imgAlt: 'Finished houses with stone-coated steel roofs at our Nairobi housing project', title: 'Roofing', desc: 'Genuine Decra and DRS tiles, steel trusses and uPVC gutters, on new houses and old ones.', link: { href: '/products/decra-roofing/', label: 'See Decra roofing' } },
+    { img: '/assets/projects/garden-estate-bathroom/garden-estate-bathroom-card.webp', imgAlt: 'A curved shower wall finished in Mixx Cement in a Nairobi bathroom', title: 'Walls and Finishes', desc: 'Fiber cement boards for walls and ceilings, and seamless Mixx Cement for bathrooms and kitchens.', link: { href: '/products/mixx-cement/', label: 'See Mixx Cement' } },
+  ],
+};
+
+const howWeWork = {
+  type: 'split',
+  heading: 'One Team, From Drawing to Roof',
+  intro: 'The people who design your frame work with the people who put it up, so there is one company to call.',
+  image: '/assets/projects/nairobi-housing/nairobi-housing-site-supervision.webp',
+  imageAlt: 'A Pavilion supervisor in a branded vest watching work on a house in Nairobi',
+  caption: 'On site at our Nairobi housing project.',
+  items: [
+    'We design the frame in FRAMECAD software, from your drawings or your ideas.',
+    'We make the frames in-house, cut to size and labelled for assembly.',
+    'Our own crews put up the frame and fit the roof, boards and gutters.',
+    'You choose how far we go: frames only, the shell or the finished building.',
+  ],
+  cta: { href: '/products/light-gauge-steel/', label: 'How We Build in Steel' },
+};
+
+const ourWork = {
+  type: 'gallery',
+  heading: 'Judge Us by Our Work',
+  intro: 'Real projects, photographed on site, with what we did on each one.',
+  images: [
+    { src: '/assets/projects/toa-corporation/toa-corporation-finished-waterfront.webp', alt: 'The finished TOA Corporation office blocks on the Mombasa waterfront' },
+    { src: '/assets/projects/kakamega-shed/kakamega-shed-finished.webp', alt: 'The finished multipurpose shed in Kakamega, with its green roof' },
+    { src: '/assets/projects/karen-a-frame/karen-a-frame-standing-seam-cladding.webp', alt: 'Dark standing seam cladding going onto the A-frame resort unit in Karen' },
+    { src: '/assets/projects/nairobi-housing/nairobi-housing-finished-house.webp', alt: 'A finished house with a stone-coated steel roof at our Nairobi housing project' },
+  ],
+  more: { href: '/projects/', label: 'See all projects' },
+};
 
 const extraSchema = [
   {
@@ -23,133 +75,58 @@ const extraSchema = [
 ---
 <BaseLayout
   title="About Pavilion Master Builders"
-  description="Pavilion Master Builders is an East African construction company specialising in DECRA roofing, Light Gauge Steel, fibre cement and sustainable building solutions. Learn our story."
-  image="/assets/project-showcase/showcase-01.jpeg"
+  seoTitle="About Us: Steel Building and Roofing Company in Nairobi"
+  description="Pavilion Master Builders is an NCA-registered contractor in Nairobi. We design, make and put up Light Gauge Steel buildings and fit genuine Decra roofing."
+  image="/assets/projects/toa-corporation/toa-corporation-share.jpg"
+  whatsappText="Hello Pavilion Master Builders, I'd like to know more about your company and services."
   extraSchema={extraSchema}
 >
-  <section class="blog-hero">
-    <div class="blog-hero-inner">
+  <section class="product-hero" style="background-image: url('/assets/projects/toa-corporation/toa-corporation-men-at-work.webp');">
+    <div class="product-hero-inner">
       <nav class="breadcrumb" aria-label="Breadcrumb">
         <a href="/">Home</a><span>/</span><span>About Us</span>
       </nav>
+      <span class="product-hero-tag">About Us</span>
       <h1>Building Tomorrow's East Africa, Today</h1>
-      <p>Sustainable construction solutions that blend timeless design with modern functionality and unparalleled craftsmanship.</p>
+      <p class="product-hero-tagline">We design, make and put up Light Gauge Steel buildings, and we supply and fit the roofing and finishes that go with them.</p>
+      <div class="product-hero-ctas">
+        <a class="btn-primary" href="/#contact">Request a Quote</a>
+        <a class="btn-secondary" href="/projects/">See Our Projects</a>
+      </div>
     </div>
   </section>
 
   <section class="product-intro">
     <div class="product-intro-inner">
       <p class="product-intro-text">
-        At Pavilion Master Builders Limited, we believe that exceptional construction goes beyond
-        mere functionality. Since our founding, we have been driven by a singular vision: creating
-        extraordinary structures that seamlessly blend timeless architectural design with
-        cutting-edge modern functionality and unparalleled craftsmanship.
+        Pavilion Master Builders is a construction company based in Nairobi. We frame
+        buildings in <a href="/products/light-gauge-steel/">Light Gauge Steel</a> instead of block
+        walls, and we are the exclusive distributor of
+        <a href="/products/decra-roofing/">genuine Decra roofing</a> in Kenya.
       </p>
-    </div>
-  </section>
-
-  <section class="pblock alt">
-    <div class="pblock-inner">
-      <div class="pblock-head">
-        <h2>Our Philosophy</h2>
-        <p>
-          Our company was established on the fundamental principle that sustainable building
-          solutions can transform communities across East Africa. We don't just construct
-          buildings; we craft legacies that stand the test of time while meeting the evolving
-          needs of modern living and working environments.
-        </p>
+      <div class="highlight-grid">
+        {highlights.map((h) => (
+          <div class="highlight-card">
+            <div class="highlight-icon"><i class={`fas ${h.icon}`} aria-hidden="true"></i></div>
+            <h3>{h.title}</h3>
+            <p>{h.desc}</p>
+          </div>
+        ))}
       </div>
     </div>
   </section>
 
+  <ProductSection block={whatWeDo} />
+  <ProductSection block={howWeWork} alt />
   <Stats />
-
-  <section class="pblock">
-    <div class="pblock-inner">
-      <div class="pblock-head">
-        <h2>What Sets Us Apart</h2>
-        <p set:html={`Our multidisciplinary approach ensures that every project benefits from our extensive knowledge across construction specialties &mdash; from <a href="/products/decra-roofing/">DECRA roofing systems</a> and <a href="/products/light-gauge-steel/">Light Gauge Steel framing</a> to <a href="/products/fiber-cement/">fiber cement boards</a>.`} />
-      </div>
-      <div class="pfeature-grid">
-        <div class="pfeature-card">
-          <div class="pfeature-icon"><i class="fas fa-leaf" aria-hidden="true"></i></div>
-          <div class="pfeature-body">
-            <h3>Sustainable Innovation</h3>
-            <p>Environmentally responsible construction practices that reduce environmental impact and provide long-term value — covering material selection, energy efficiency and water conservation.</p>
-          </div>
-        </div>
-        <div class="pfeature-card">
-          <div class="pfeature-icon"><i class="fas fa-house" aria-hidden="true"></i></div>
-          <div class="pfeature-body">
-            <h3>Advanced Roofing Solutions</h3>
-            <p>We specialise in DECRA roofing systems, providing durable, weather-resistant and aesthetically pleasing roofing that protects and enhances your investment.</p>
-          </div>
-        </div>
-        <div class="pfeature-card">
-          <div class="pfeature-icon"><i class="fas fa-bolt" aria-hidden="true"></i></div>
-          <div class="pfeature-body">
-            <h3>Structural Excellence</h3>
-            <p>Our expertise in Light Gauge Steel construction delivers strength, flexibility and cost-effectiveness for projects of all scales.</p>
-          </div>
-        </div>
-        <div class="pfeature-card">
-          <div class="pfeature-icon"><i class="fas fa-layer-group" aria-hidden="true"></i></div>
-          <div class="pfeature-body">
-            <h3>Modern Materials</h3>
-            <p>High-quality fiber cement boards offering superior durability, fire resistance and design versatility.</p>
-          </div>
-        </div>
-        <div class="pfeature-card">
-          <div class="pfeature-icon"><i class="fas fa-droplet" aria-hidden="true"></i></div>
-          <div class="pfeature-body">
-            <h3>Water Management</h3>
-            <p>Innovative water harvesting systems that help clients achieve sustainability goals while reducing operational costs.</p>
-          </div>
-        </div>
-        <div class="pfeature-card">
-          <div class="pfeature-icon"><i class="fas fa-clipboard-check" aria-hidden="true"></i></div>
-          <div class="pfeature-body">
-            <h3>End-to-End Service</h3>
-            <p>From initial concept to final completion, comprehensive project management ensures seamless delivery on time and within budget.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="pblock alt">
-    <div class="pblock-inner">
-      <div class="pblock-head">
-        <h2>Our Commitment to East Africa</h2>
-        <p>
-          As a proudly East African company, we understand the unique challenges and opportunities
-          in our region. Our solutions are specifically designed to thrive in local climates while
-          meeting international standards of quality and sustainability. We take pride in our role
-          as partners in East Africa's development, contributing to the creation of resilient,
-          beautiful and functional spaces that serve communities for generations to come.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <section class="pblock">
-    <div class="pblock-inner">
-      <div class="pblock-head">
-        <h2>Craftsmanship That Speaks</h2>
-        <p>
-          Every project we undertake reflects our unwavering commitment to excellence. Our skilled
-          craftsmen and modern construction techniques ensure that each structure we create is not
-          just built to last, but built to inspire. Whether you're planning a residential
-          development, commercial complex or industrial facility, Pavilion Master Builders brings
-          the expertise, innovation and dedication needed to transform your vision into reality.
-        </p>
-      </div>
-    </div>
-  </section>
+  <ProductSection block={ourWork} />
 
   <section class="final-cta">
-    <h2>Ready to Build Something Extraordinary?</h2>
-    <p>Contact us today to discuss how we can bring sustainable building excellence to your next project.</p>
-    <a class="btn-primary" href="/#contact">Request a Quote</a>
+    <h2>Come and See Us</h2>
+    <p>Our office is at Vision Plaza on Mombasa Road, Nairobi. Bring your drawings, or tell us what you have in mind.</p>
+    <div class="final-cta-buttons">
+      <a class="btn-primary" href="/#contact">Request a Quote</a>
+      <a class="btn-secondary" href={waLink("Hello Pavilion Master Builders, I'd like to visit your office and talk about a project.")} target="_blank" rel="noopener noreferrer">Plan a Visit on WhatsApp</a>
+    </div>
   </section>
 </BaseLayout>
