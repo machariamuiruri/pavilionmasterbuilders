@@ -3,6 +3,8 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import WhatsApp from '../components/WhatsApp.astro';
+import Festive from '../components/Festive.astro';
+import NewYear from '../components/NewYear.astro';
 import { offices, email } from '../data/site.js';
 
 const {
@@ -155,5 +157,10 @@ const schema = {
     import '../scripts/main.js';
     import '../scripts/search.js';
   </script>
+  {/* Every year: snow from 1 to 30 December, then fireworks from 11:59 pm on
+      31 December to 10 January. Keep the dates from overlapping, because both
+      put a music button in the same corner. */}
+  <Festive start="12-01" end="12-30" />
+  <NewYear start="12-31 23:59" end="01-10" />
 </body>
 </html>
