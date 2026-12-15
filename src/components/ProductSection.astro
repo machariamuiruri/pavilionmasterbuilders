@@ -10,6 +10,9 @@
 //   spec-table    collapsible: 'Label'  start closed behind that label
 //   split         image beside a heading, intro and checklist; cta?: {href, label}
 //   gallery       more?: {href, label} adds a link under the photos
+//   before-after  two matching photos in one frame, labelled Before and After:
+//                 before and after {src, alt}, a caption, and an optional note
+//                 (say so there when the photos are not a Pavilion job)
 // A feature-grid item may carry swatches: [{name, img}], shown as colour chips
 // with their names under the card text. A feature-grid block may carry them
 // too, shown once as a labelled row above the cards (colours shared by all).
@@ -151,6 +154,31 @@ const gridClass = [
           </figure>
         ))}
       </div>
+    </div>
+  </section>
+)}
+
+{block.type === 'before-after' && (
+  <section class={`pblock${alt ? ' alt' : ''}`}>
+    <div class="pblock-inner">
+      <div class="pblock-head">
+        <h2>{block.heading}</h2>
+        {block.intro && <p>{block.intro}</p>}
+      </div>
+      <figure class="pbefore-after">
+        <div class="pbefore-after-pair">
+          {[['Before', block.before], ['After', block.after]].map(([label, im]) => (
+            <div class="pbefore-after-item">
+              <img src={im.src} alt={im.alt} loading="lazy" />
+              <span class={`pbefore-after-label ${label.toLowerCase()}`}>{label}</span>
+            </div>
+          ))}
+        </div>
+        <figcaption>
+          <strong>{block.caption}</strong>
+          {block.note && <span>{block.note}</span>}
+        </figcaption>
+      </figure>
     </div>
   </section>
 )}

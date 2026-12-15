@@ -167,7 +167,7 @@ document.addEventListener('DOMContentLoaded', function () {
         // single event listener and nothing else.
         //
         // Keep this list in sync with the `cursor: zoom-in` rule in global.css.
-        var ZOOMABLE = '.pgallery-item img, .pcolour img, .pfeature-photo img, ' +
+        var ZOOMABLE = '.pgallery-item img, .pcolour img, .pbefore-after img, .pfeature-photo img, ' +
             '.chart-panel img, .finish-photo img, .sealer-photo img, ' +
             '.aframe-media img, ' +
             '.blog-post-hero img, .blog-post-body img';

@@ -60,7 +60,7 @@ export const navLinks = [
       { label: "Fiber Cement", href: "/products/fiber-cement/" },
       { label: "uPVC Gutters", href: "/products/upvc-gutters/" },
       { label: "Neutrarust Rust Converter", href: "/products/rust-converter/" },
-      { label: "Re-roofing & Cleaning", href: "/products/reroofing-cleaning/" },
+      { label: "Re-roofing", href: "/products/reroofing-cleaning/" },
     ],
   },
   { label: "Projects", href: "/projects/" },
