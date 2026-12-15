@@ -103,12 +103,12 @@ export const products = [
   {
     tag: "Services",
     img: "/assets/reroofing-cleaning/reroof-clean-01.jpeg",
-    alt: "Re-roofing and roof cleaning",
-    title: "Re-roofing & Cleaning",
+    alt: "A large house with a dark tiled roof after re-roofing",
+    title: "Re-roofing",
     slug: "reroofing-cleaning",
     link: "/products/reroofing-cleaning/",
     cta: "View Details",
-    desc: "Professional re-roofing, roof cleaning and restoration using eco-friendly solutions to renew and protect your roof.",
-    features: ["Re-roofing & upgrades", "Eco-friendly roof cleaning", "Leak & wear repair"],
+    desc: "Old roof past repair? We replace it with genuine Decra or DRS tiles, and new trusses and gutters if you need them.",
+    features: ["Strip or cover the old roof", "Decra or DRS tiles", "Free site visit in Nairobi"],
   },
 ];
