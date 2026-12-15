@@ -1,0 +1,189 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { offices, email } from '../data/site.js';
+
+// Change this whenever the wording below changes.
+const updated = { iso: '2026-12-15', label: '15 December 2026' };
+
+// Keep this page true to what the site does. If a new outside service, form or
+// cookie is added, it belongs here too. The cookies themselves are handled in
+// src/scripts/cookies.ts.
+const office = offices[0];
+---
+<BaseLayout
+  title="Privacy and Cookies"
+  description="What Pavilion Master Builders collects when you use this website, why we collect it, and how to switch cookies off or ask about your details."
+>
+  <article class="blog-post privacy">
+    {/* A div, not a <header>: global.css fixes the bare header element to the top
+        of the screen as the site nav. */}
+    <div class="blog-post-header">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Home</a><span>/</span><span>Privacy and Cookies</span>
+      </nav>
+      <h1>Privacy and Cookies</h1>
+      <p class="blog-post-lede">What we collect when you use this website, why we collect it, and the choices you have.</p>
+      <div class="blog-post-meta">Last updated <time datetime={updated.iso}>{updated.label}</time></div>
+    </div>
+
+    <div class="blog-post-body">
+      <div class="privacy-summary">
+        <ul>
+          <li>We count visits to this website without using cookies.</li>
+          <li>Analytics cookies stay off unless you accept them, and you can change your mind at any time.</li>
+          <li>We use the details you send us to reply to you and prepare your quote.</li>
+          <li>We do not use advertising cookies, and we do not sell your details.</li>
+        </ul>
+        <button type="button" class="btn-secondary" data-cookie-settings>Change cookie settings</button>
+      </div>
+
+      <h2>Who we are</h2>
+      <p>
+        This website belongs to Pavilion Master Builders Limited, {office.address}, {office.short}, Kenya.
+        For anything about your details or this page, email
+        <a href={`mailto:${email}`}>{email}</a> or call
+        <a href={`tel:${office.phones[0].tel}`}>{office.phones[0].label}</a>.
+      </p>
+
+      <h2>Details you send us</h2>
+      <p>
+        The quote form asks for your name, phone number, email address, the product or service you
+        are interested in, and a message. You choose whether to send it. We use these details to
+        reply to you, prepare your quote and, if you go ahead, carry out the work.
+      </p>
+      <p>
+        A service called <a href="https://web3forms.com/" target="_blank" rel="noopener noreferrer">Web3Forms</a>
+        delivers the form to our email. Its servers are in the United States, so your details
+        leave Kenya on their way to us, and it may keep a copy for a limited time. If you would
+        rather not use the form, call us or visit our office.
+      </p>
+      <p>
+        If you call, email or message us on WhatsApp, we use what you tell us in the same way.
+        WhatsApp is run by Meta and has its own privacy policy.
+      </p>
+
+      <h2>How we count visits</h2>
+      <p>
+        We count every visit with Cloudflare Web Analytics, so we know how many people use the
+        website. It does not use cookies or save anything in your browser. It shows us totals: the
+        pages viewed, the websites people came from, their countries, the types of device and
+        browser they use, and how fast pages load. We do not use it to identify you or follow you
+        to other websites.
+      </p>
+      <p>
+        Cloudflare receives your IP address when your browser connects to it, as any website or
+        service does, and may process the information outside Kenya. This count runs whether you
+        accept or decline cookies. Most ad blockers will stop it if you prefer.
+      </p>
+
+      <h2>Cookies</h2>
+      <p>
+        Cookies are small files that a website saves in your browser. We use two, both for Google
+        Analytics. They are saved only if you press Accept, and can last up to two years.
+      </p>
+      <table>
+        <thead><tr><th>Cookie</th><th>What it does</th></tr></thead>
+        <tbody>
+          <tr><td><code>_ga</code></td><td>Tells one visitor from another, using a random number</td></tr>
+          <tr><td><code>_ga_N9ZD21PHG1</code></td><td>Keeps track of a single visit</td></tr>
+        </tbody>
+      </table>
+      <p>
+        If you accept, Google Analytics records the pages you view, how you found us, your
+        approximate location, and the type of device and browser you use. It also records when
+        someone taps a WhatsApp, phone or email link or sends the quote form, and which product it
+        was about. We do not send it your name, phone number, email address or message.
+      </p>
+      <p>
+        This helps us see which pages are useful. Google handles the information under
+        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">its own privacy policy</a>,
+        and may process it outside Kenya.
+      </p>
+
+      <h3>Other things saved in your browser</h3>
+      <p>These are not cookies, and they are not used to follow you.</p>
+      <ul>
+        <li>Your cookie choice, so we do not keep asking. It lasts for one year.</li>
+        <li>A note that you have seen our New Year message, so it shows only once. It goes when you close the tab.</li>
+      </ul>
+
+      <h3>How to switch cookies off</h3>
+      <p>
+        Press <button type="button" class="privacy-link" data-cookie-settings>Cookie settings</button>,
+        here or at the bottom of any page, and choose Decline. We then stop Google Analytics and
+        delete its cookies from your browser. The cookie-free count described above carries on. You can also block or delete cookies in your browser's
+        own settings. The website works the same without them.
+      </p>
+
+      <h2>Other services this website uses</h2>
+      <ul>
+        <li>
+          <strong>Fonts and icons</strong> come from Google Fonts and Cloudflare. Your browser
+          contacts them to load the page, so they can see your internet (IP) address.
+        </li>
+        <li>
+          <strong>Our web host</strong> may keep standard records of visits, such as IP addresses
+          and the pages requested, to keep the website secure and running.
+        </li>
+        <li>
+          <strong>Links to other websites</strong>, such as Google Maps and our social media pages,
+          take you to services with their own privacy policies.
+        </li>
+      </ul>
+
+      <h2>Why we are allowed to use your details</h2>
+      <p>
+        We use the details in an enquiry because you have asked us for a quote or for help. We count
+        visits without cookies because we have a legitimate interest in knowing how the website is
+        used. We use analytics cookies only with your consent, which you can withdraw at any time.
+      </p>
+
+      <h2>How long we keep your details</h2>
+      <p>
+        We keep enquiries for as long as we need them to answer you, carry out any work you give us,
+        and keep the records the law requires. After that, we delete them.
+      </p>
+
+      <h2>Your rights</h2>
+      <p>Under Kenya's Data Protection Act, 2019, you can ask us to:</p>
+      <ul>
+        <li>tell you what details we hold about you and how we use them</li>
+        <li>give you a copy</li>
+        <li>correct anything that is wrong or misleading</li>
+        <li>delete details that are false or misleading, or that we no longer have a right to keep</li>
+        <li>stop using all or some of your details</li>
+      </ul>
+      <p>
+        Email <a href={`mailto:${email}`}>{email}</a> to ask. We may need to check who you are first.
+        If you are not happy with our answer, you can complain to the
+        <a href="https://www.odpc.go.ke/" target="_blank" rel="noopener noreferrer">Office of the Data Protection Commissioner</a>.
+      </p>
+
+      <h2>Changes to this page</h2>
+      <p>If we change how we handle your details, we will update this page and the date at the top.</p>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .blog-post-lede { text-wrap: balance; }
+  .privacy td, .privacy th { min-width: 0; }
+  .privacy code { white-space: nowrap; }
+  .privacy-summary {
+    margin-bottom: 2.5rem;
+    padding: 1.6rem 1.8rem;
+    border: 1px solid rgba(15, 101, 57, 0.18);
+    border-radius: 20px;
+    background: #fff;
+  }
+  .privacy-summary ul { margin-bottom: 1.3rem; }
+  .privacy-link {
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--success);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+</style>

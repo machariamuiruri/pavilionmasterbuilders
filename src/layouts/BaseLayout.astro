@@ -3,6 +3,7 @@ import '../styles/global.css';
 import Nav from '../components/Nav.astro';
 import Footer from '../components/Footer.astro';
 import WhatsApp from '../components/WhatsApp.astro';
+import CookieNotice from '../components/CookieNotice.astro';
 import Festive from '../components/Festive.astro';
 import NewYear from '../components/NewYear.astro';
 import { offices, email } from '../data/site.js';
@@ -134,18 +135,6 @@ const schema = {
        present in this release, and it is the smaller file. -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" />
 
-  <!-- Google Analytics 4. This layout wraps every page, so the tag ships on all of
-       them automatically — there is no per-page step. A CI check in deploy.yml
-       fails the build if any page in dist/ is missing this ID.
-       The Measurement ID is not a secret; it is visible in the page source. -->
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-N9ZD21PHG1"></script>
-  <script is:inline>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-N9ZD21PHG1');
-  </script>
-
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
 </head>
 <body>
@@ -153,6 +142,9 @@ const schema = {
   <slot />
   <Footer />
   <WhatsApp text={whatsappText} />
+  {/* Google Analytics 4 starts from here, and only once a visitor accepts.
+      Visits are also counted without cookies; see the end of this file. */}
+  <CookieNotice measurementId="G-N9ZD21PHG1" />
   <script>
     import '../scripts/main.js';
     import '../scripts/search.js';
@@ -162,5 +154,13 @@ const schema = {
       put a music button in the same corner. */}
   <Festive start="12-01" end="12-30" />
   <NewYear start="12-31 23:59" end="01-10" />
+  {/* Cloudflare Web Analytics counts every visit, whatever the visitor answers
+      on the cookie banner, because it saves nothing in the browser. The privacy
+      page says so; keep the two in step. The token is not a secret. Left out of
+      the dev server so our own work isn't counted. */}
+  {import.meta.env.PROD && (
+    <script is:inline type="module" src="https://static.cloudflareinsights.com/beacon.min.js"
+            data-cf-beacon='{"token": "32528bd94bac425e8b7743262b84896f"}'></script>
+  )}
 </body>
 </html>

@@ -18,7 +18,7 @@ const { icon, tune, colour } = Astro.props;
   .season-button {
     position: fixed;
     left: 24px;
-    bottom: 31px;
+    bottom: calc(31px + var(--cookie-notice-space, 0px));
     z-index: 1100;
     display: grid;
     place-items: center;
@@ -46,7 +46,7 @@ const { icon, tune, colour } = Astro.props;
   }
 
   @media (max-width: 600px) {
-    .season-button { left: 16px; bottom: 19px; }
+    .season-button { left: 16px; bottom: calc(19px + var(--cookie-notice-space, 0px)); }
   }
   @media (prefers-reduced-motion: reduce) {
     .season-button.is-playing span { animation: none; }
