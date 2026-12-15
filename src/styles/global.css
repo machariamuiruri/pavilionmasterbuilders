@@ -1821,6 +1821,21 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
 .pcolour img { width: 100%; border-radius: 20px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12); border: 1px solid rgba(0, 0, 0, 0.05); display: block; }
 .pcolour figcaption { text-align: center; margin-top: 0.9rem; font-weight: 500; color: var(--primary); font-size: 0.95rem; }
 
+/* Two matching photos in one frame, for before and after pairs. */
+.pbefore-after { margin: 0 auto; max-width: 1200px; padding: 0.9rem; background: #fff; border-radius: 24px; box-shadow: 0 20px 50px rgba(0, 0, 0, 0.1); }
+.pbefore-after-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+.pbefore-after-item { position: relative; overflow: hidden; border-radius: 14px; aspect-ratio: 16 / 9; }
+.pbefore-after-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.pbefore-after-label { position: absolute; top: 0.9rem; left: 0.9rem; padding: 0.4rem 1rem; border-radius: 50px; font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; pointer-events: none; }
+.pbefore-after-label.before { background: #fff; color: #000; }
+.pbefore-after-label.after { background: var(--primary); color: #fff; }
+.pbefore-after figcaption { padding: 1.1rem 0.6rem 0.5rem; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.3rem 1.5rem; font-size: 0.95rem; }
+.pbefore-after figcaption strong { color: var(--primary); font-weight: 600; }
+.pbefore-after figcaption span { color: var(--text-light); }
+@media (max-width: 700px) {
+    .pbefore-after-pair { grid-template-columns: 1fr; }
+}
+
 .pbenefits { list-style: none; max-width: 940px; margin: 0 auto; display: grid; gap: 1rem; padding: 0; }
 .pbenefits.two-col { grid-template-columns: repeat(2, 1fr); }
 .pbenefits li {
@@ -2217,6 +2232,7 @@ a.btn-primary, a.btn-secondary { display: inline-block; text-decoration: none; }
 /* Keep in sync with ZOOMABLE in src/scripts/main.js. */
 .pgallery-item img,
 .pcolour img,
+.pbefore-after img,
 .pfeature-photo img,
 .chart-panel img,
 .finish-photo img,

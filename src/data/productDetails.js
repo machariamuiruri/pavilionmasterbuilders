@@ -913,8 +913,8 @@ export const productDetails = {
   // trusses with Light Gauge Steel and fits uPVC gutters, as the client needs.
   // Cleaning is rarely done and is for stone-coated tiles only, so keep it
   // brief. Repairs are only for roofs Pavilion installed. Site visits are free
-  // in Nairobi. There are no photos of our own re-roofing jobs yet: the old
-  // white-house pair was not a Pavilion job and must not come back. The quote form keeps its "Re-roofing & Roof Cleaning" option.
+  // in Nairobi. The white-house pair is NOT a Pavilion job: keep its note saying
+  // so, and never use it as the hero, card or share image. The quote form keeps its "Re-roofing & Roof Cleaning" option.
   'reroofing-cleaning': {
     slug: 'reroofing-cleaning',
     title: 'Re-roofing',
@@ -957,6 +957,15 @@ export const productDetails = {
         ],
       },
       {
+        type: 'before-after',
+        heading: 'What a New Roof Changes',
+        intro: 'A new roof can change how the whole house looks.',
+        before: { src: '/assets/reroofing-cleaning/reroofing-before.jpg', alt: 'Before re-roofing: a large white house with a faded, patchy red roof (example photo)' },
+        after: { src: '/assets/reroofing-cleaning/reroofing-after.jpg', alt: 'After re-roofing: the same house with a dark tiled roof (example photo)' },
+        caption: 'A faded roof replaced with dark roofing tiles',
+        note: 'Example photos. Not a Pavilion project.',
+      },
+      {
         type: 'feature-grid',
         heading: 'What Goes on Your New Roof',
         intro: 'We supply and install all three.',
@@ -993,13 +1002,12 @@ export const productDetails = {
         ],
       },
       {
-        type: 'colour',
+        type: 'before-after',
         heading: 'Roof Cleaning',
         intro: 'Sometimes a stone-coated roof is only dirty, not worn out. We clean stone-coated steel tiles on request.',
-        images: [
-          { src: '/assets/reroofing-cleaning/roof-cleaning-before.jpg', caption: 'Before: a stained stone-coated roof' },
-          { src: '/assets/reroofing-cleaning/roof-cleaning-after.jpg', caption: 'After: the same roof, cleaned' },
-        ],
+        before: { src: '/assets/reroofing-cleaning/roof-cleaning-before.jpg', alt: 'Before cleaning: a maroon stone-coated roof with dark stains' },
+        after: { src: '/assets/reroofing-cleaning/roof-cleaning-after.jpg', alt: 'After cleaning: the same maroon roof with the stains gone' },
+        caption: 'The same stone-coated roof, before and after cleaning',
       },
     ],
   },
