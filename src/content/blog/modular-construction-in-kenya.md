@@ -1,7 +1,11 @@
 ---
 title: "Modular Construction in Kenya: A Turnkey Guide"
+# Title for search results only. Search Console (Dec 2026) shows this post seen
+# more often for "modular building" than for "modular construction".
+seoTitle: "Modular Building in Kenya: A Turnkey Construction Guide"
 description: "How modular construction works in Kenya — Light Gauge Steel framing, fiber cement cladding and Decra roofing, designed and installed by one contractor."
 pubDate: 2026-09-04
+updatedDate: 2026-12-16
 category: "Construction Methods"
 tags: ["modular construction", "light gauge steel", "turnkey"]
 heroImage: "/assets/blog/modular-lgs-frame.webp"
@@ -10,15 +14,15 @@ relatedProducts: ["light-gauge-steel", "fiber-cement", "decra-roofing", "mixx-ce
 draft: false
 ---
 
-Modular construction in Kenya is usually sold as a shortcut. It is not one. It is a
-different sequence — most of the building is made to a fixed dimension before anyone
+Modular building in Kenya, also called modular construction, is usually sold as a
+shortcut. It is not one. It is a different sequence — most of the building is made to a fixed dimension before anyone
 reaches site, and site work becomes assembly rather than fabrication.
 
 That distinction is what lets a client be given a programme and a price that both hold.
 Here is what the method involves, and how Pavilion Master Builders delivers it as one
 turnkey package rather than a chain of separate trades.
 
-## What modular construction actually means
+## What modular building actually means
 
 Conventional wet construction makes the building on site. Blocks are laid, mortar cures,
 plaster goes on wet and must dry before the next trade starts. Every one of those steps
@@ -73,7 +77,8 @@ tiles](/products/decra-roofing/) are steel tiles with a stone chip surface, and 
 fit most often in Kenya.
 
 The appeal is simple. They are light, so they suit a steel frame and do not load the
-structure. They are weatherproof. And they are built to last thirty years.
+structure. They are weatherproof. And genuine Decra comes with a 50-year warranty when the
+tiles are fixed with genuine Decra nails.
 
 Inside, [Mixx decorative micro-cement](/products/mixx-cement/) gives walls and floors a
 smooth, seamless finish with no tiles and no grout lines. It goes over the same fiber
