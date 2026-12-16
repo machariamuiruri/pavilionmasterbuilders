@@ -1,6 +1,9 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import rehypeFaqAccordion from './src/plugins/rehype-faq-accordion.mjs';
+import { sitemapDates } from './src/plugins/sitemap-dates.mjs';
+
+const lastChanged = sitemapDates();
 
 // Static site — outputs plain HTML/CSS/JS to dist/, deploys anywhere (cPanel, Netlify, etc.)
 // `site` is required by the sitemap integration and by the canonical URLs in BaseLayout.
@@ -22,9 +25,14 @@ export default defineConfig({
   },
 
   integrations: [
-    // lastmod lets Google prioritise recrawls instead of treating every URL
-    // as equally stale. Dates come from the build, so they move when content is
-    // rebuilt and redeployed.
-    sitemap({ lastmod: new Date() }),
+    // lastmod only helps if Google can trust it, so it carries real content
+    // dates rather than the build time. See src/plugins/sitemap-dates.mjs.
+    sitemap({
+      serialize(item) {
+        const date = lastChanged.get(new URL(item.url).pathname);
+        if (date) item.lastmod = date.toISOString();
+        return item;
+      },
+    }),
   ],
 });

@@ -152,6 +152,7 @@ RewriteEngine On
 # NE is required on the last one: without it the # is escaped to %23.
 RewriteRule ^shop/?$     https://www.pavilionmasterbuilders.com/products/ [R=301,L]
 RewriteRule ^services/?$ https://www.pavilionmasterbuilders.com/products/ [R=301,L]
+RewriteRule ^neutrarust-661/?$ https://www.pavilionmasterbuilders.com/products/rust-converter/ [R=301,L]
 RewriteRule ^contact/?$  https://www.pavilionmasterbuilders.com/#contact  [R=301,L,NE]
 
 # Nothing on the current site corresponds to these. Redirecting a checkout page
@@ -242,6 +243,7 @@ swallow every URL on the site, so confirm a normal page still loads before walki
 ```bash
 curl -sI https://pavilionmasterbuilders.com/ | head -3            # 301 → www
 curl -sI https://www.pavilionmasterbuilders.com/shop/ | head -3    # 301 → /products/
+curl -sI https://www.pavilionmasterbuilders.com/neutrarust-661/ | head -3  # 301 → /products/rust-converter/
 curl -sI https://www.pavilionmasterbuilders.com/cart/ | head -3    # 410
 curl -s  https://www.pavilionmasterbuilders.com/nope/ | grep title # the styled 404
 curl -sI https://www.pavilionmasterbuilders.com/blog/ | head -3     # 200, unchanged
