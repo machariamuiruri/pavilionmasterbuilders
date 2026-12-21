@@ -63,6 +63,7 @@ pavilion-astro/
   Add a `slug` entry (with `sections`) and a matching card in `products.js` — no new files needed.
 - **Change an office or phone number** → edit `offices` in `src/data/site.js` (updates Contact + Footer).
 - **Add a Mixx colour / finish / sealer** → edit `src/data/mixx.js`.
+- **Show a popup on the homepage** (an offer, a greeting, a poster) → edit `src/data/popups.js`; the notes at the top explain each setting.
 - **Swap a photo** → drop the file in `public/assets/…` and point the data entry at it.
 - **Add a whole new page** → create `src/pages/about.astro` using `BaseLayout`; it's live at `/about`.
 
