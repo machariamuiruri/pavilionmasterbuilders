@@ -36,8 +36,8 @@ const paragraphs = (text: PopupMessage['text']) => (text ? [text].flat() : []);
             {logo && <img class="popup-logo" src="/brand/pavilion-logo-stacked.png" width="1658" height="1091" alt="Pavilion Master Builders Limited" loading="lazy" />}
             {title && <h2 id={`popup-${id}`}>{title}</h2>}
             {paragraphs(text).map((paragraph) => <p>{paragraph}</p>)}
-            {notice && <p class="popup-notice" data-until={notice.until}>{notice.text}</p>}
             {signOff && <p class="popup-sign-off">{signOff}</p>}
+            {notice && <p class="popup-notice" data-until={notice.until}>{notice.text}</p>}
             {button && <a class="btn-primary" href={button.href}>{button.label}</a>}
           </div>
         )}
@@ -104,9 +104,10 @@ const paragraphs = (text: PopupMessage['text']) => (text ? [text].flat() : []);
   .popup h2 { margin-bottom: 0.8rem; color: var(--pavilion-green); font-size: 2.3rem; line-height: 1.15; text-wrap: balance; }
   .popup p { margin-bottom: 0.8rem; font-size: 1.02rem; line-height: 1.6; text-wrap: pretty; }
   .popup p:last-child { margin-bottom: 0; }
-  .popup-sign-off { font-weight: 600; }
+  .popup-sign-off { color: var(--text-light); font-style: italic; }
   .popup-notice {
-    padding: 0.7rem 1rem;
+    margin-top: 1.2rem;
+    padding: 0.7rem 0.4rem;
     border-radius: 14px;
     background: #eaf2e6;
     color: var(--pavilion-green);
