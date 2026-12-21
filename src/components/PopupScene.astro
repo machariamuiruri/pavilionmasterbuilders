@@ -1,0 +1,102 @@
+---
+// The drawings on the seasonal popups: a string of lights (Christmas) or flags
+// (New Year) along the top, and a hillside with an A-frame along the bottom,
+// by day with snow or at night under fireworks. Decoration only, so both are
+// hidden from screen readers.
+interface Props {
+  theme: 'christmas' | 'new-year';
+  part: 'top' | 'bottom';
+}
+const { theme, part } = Astro.props;
+const christmas = theme === 'christmas';
+
+// Along the wire, which is three equal dips across a 460 wide drawing.
+const colours = christmas ? ['#c62828', '#F2B632', '#0F6539', '#92C74E'] : ['#F2B632', '#0F6539', '#92C74E'];
+const span = 460 / 3;
+const hung = Array.from({ length: 15 }, (_, i) => {
+  const x = 460 * ((i + 0.5) / 15);
+  const along = (x % span) / span;
+  return { x, y: 6 + 4 * 24 * along * (1 - along), colour: colours[i % colours.length], wait: (i % 4) * 0.6 };
+});
+
+const trees = [
+  { x: 34, y: 98, size: 1 },
+  { x: 84, y: 92, size: 0.72 },
+  { x: 128, y: 88, size: 0.9 },
+  { x: 338, y: 86, size: 0.8 },
+  { x: 382, y: 90, size: 1.05 },
+  { x: 430, y: 98, size: 0.75 },
+];
+
+const stars = [[22, 30], [70, 12], [120, 44], [176, 16], [214, 40], [262, 10], [300, 46], [352, 14], [400, 52], [440, 22], [46, 66], [416, 84]];
+const bursts = [
+  { x: 92, y: 48, size: 34, colour: '#F2B632', wait: 0 },
+  { x: 232, y: 34, size: 26, colour: '#92C74E', wait: 1.1 },
+  { x: 366, y: 46, size: 36, colour: '#ff8a65', wait: 2.1 },
+];
+const rays = Array.from({ length: 12 }, (_, i) => (i * Math.PI) / 6);
+---
+{part === 'top' && (
+  <svg viewBox="0 0 460 56" aria-hidden="true">
+    <path d={`M0 6 q${span / 2} 48 ${span} 0 q${span / 2} 48 ${span} 0 q${span / 2} 48 ${span} 0`} fill="none" stroke="#0a4527" stroke-width="2" />
+    {hung.map(({ x, y, colour, wait }) => (
+      <g transform={`translate(${x.toFixed(1)} ${y.toFixed(1)})`}>
+        {christmas ? (
+          <>
+            <rect x="-2.6" y="-1" width="5.2" height="6" rx="1.4" fill="#0a4527" />
+            <path class="twinkle" style={`animation-delay: -${wait}s`} d="M0 20 C-7 14 -5 5 0 5 S7 14 0 20Z" fill={colour} />
+          </>
+        ) : (
+          <path d="M-9 0 H9 L0 19Z" fill={colour} />
+        )}
+      </g>
+    ))}
+  </svg>
+)}
+{part === 'bottom' && (
+  <svg viewBox={christmas ? '0 0 460 130' : '0 -62 460 192'} aria-hidden="true">
+    {!christmas && (
+      <>
+        <rect y="-62" width="460" height="192" fill="#062a1a" />
+        <g transform="translate(0 -56)">
+          {stars.map(([x, y]) => <circle cx={x} cy={y} r="1.1" fill="#fff" opacity="0.75" />)}
+          {bursts.map(({ x, y, size, colour, wait }) => (
+            <g class="twinkle" style={`animation-delay: -${wait}s`} transform={`translate(${x} ${y})`} stroke={colour} stroke-width="2.2" stroke-linecap="round">
+              {rays.map((angle, i) => {
+                const reach = i % 2 ? size * 0.74 : size;
+                const at = (part: number) => `${(Math.cos(angle) * reach * part).toFixed(1)} ${(Math.sin(angle) * reach * part).toFixed(1)}`;
+                return <path d={`M${at(0.32)} L${at(0.78)} M${at(1)} L${at(1.01)}`} />;
+              })}
+            </g>
+          ))}
+        </g>
+      </>
+    )}
+    <path d="M0 92 Q110 58 235 80 T460 74 V131 H0Z" fill={christmas ? '#B9D0BA' : '#0b4a2c'} />
+    <path d="M0 106 Q120 74 240 92 T460 92 V131 H0Z" fill="#0F6539" />
+    {trees.map(({ x, y, size }) => (
+      <g transform={`translate(${x} ${y}) scale(${size})`}>
+        <rect x="-3" y="-4" width="6" height="12" fill="#5b3b22" />
+        <path d="M0 -58 L15 -34 H8 L21 -16 H12 L26 2 H-26 L-12 -16 H-21 L-8 -34 H-15Z" fill="#0b5230" stroke={christmas ? '#fff' : '#2f8a58'} stroke-width="1.2" stroke-linejoin="round" />
+        {christmas && <path d="M0 -58 L8.8 -44 Q4 -40 0 -44 T-8.8 -44Z" fill="#fff" />}
+      </g>
+    ))}
+    <g transform="translate(234 94)">
+      <path d="M0 -74 L42 0 H-42Z" fill="#fff" />
+      <path d="M0 -58 L32 0 H-32Z" fill="#6b4a2f" />
+      <path d="M0 -46 L11 -25 H-11Z M-11 -21 H11 V0 H-11Z" fill="#F9D976" />
+      <path d="M0 -46 V0 M-11 -11 H11" stroke="#6b4a2f" stroke-width="1.6" />
+      <path d="M-46 2 L0 -78 L46 2" fill="none" stroke={christmas ? '#0a4527' : '#92C74E'} stroke-width="6" stroke-linecap="round" stroke-linejoin="round" />
+    </g>
+    {christmas && <path d="M0 122 Q115 106 230 116 T460 112 V131 H0Z" fill="#fff" opacity="0.92" />}
+  </svg>
+)}
+
+<style>
+  svg { display: block; width: 100%; height: auto; }
+  .twinkle { animation: twinkle 2.4s ease-in-out infinite; }
+  @keyframes twinkle { 50% { opacity: 0.45; } }
+  @media (prefers-reduced-motion: reduce) {
+    .twinkle { animation: none; }
+  }
+</style>

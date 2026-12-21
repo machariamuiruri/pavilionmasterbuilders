@@ -371,6 +371,8 @@ checkDates('NewYear', { start, end });
       layers = [];
       breakUp = 0;
       showing = true;
+      // The homepage popup waits for the message to finish (see popup.ts).
+      document.documentElement.dataset.fireworksMessage = '';
       // Without this the first drawing could use a fallback font.
       document.fonts.load(`100px ${FONT}`).then(beginMessage, beginMessage);
     }
@@ -378,6 +380,7 @@ checkDates('NewYear', { start, end });
     function endMessage() {
       if (!showing) return;
       showing = false;
+      delete document.documentElement.dataset.fireworksMessage;
       queue = [];
       breakUp = clock;
       // The letters fade as a whole while some of their sparks drop away.
