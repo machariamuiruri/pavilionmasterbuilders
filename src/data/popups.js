@@ -52,7 +52,7 @@ export const popups = [
       'We wish you and your family a joyful Christmas and a happy New Year.',
     ],
     notice: {
-      text: 'Our last working day is Wednesday 23\u00a0December. We reopen on Monday 4\u00a0January\u00a02027.',
+      text: 'Our last working day is Wednesday 23\u00a0December. We reopen on Tuesday 29\u00a0December.',
       until: '2026-12-26',
     },
     signOff: 'From all of us at Pavilion Master Builders',
@@ -70,7 +70,6 @@ export const popups = [
       'Thank you for being part of our journey over the past year.',
       'We wish you and your family good health, happiness and success in the year ahead.',
     ],
-    notice: { text: 'Our office reopens on Monday 4\u00a0January\u00a02027.', until: '2027-01-03' },
     signOff: 'From all of us at Pavilion Master Builders',
   },
 ];
