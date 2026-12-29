@@ -71,5 +71,6 @@ export const popups = [
       'We wish you and your family good health, happiness and success in the year ahead.',
     ],
     signOff: 'From all of us at Pavilion Master Builders',
+    button: { label: 'Read Our New Year Message', href: '/blog/happy-new-year-2027/' },
   },
 ];
