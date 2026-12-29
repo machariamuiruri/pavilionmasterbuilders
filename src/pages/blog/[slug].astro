@@ -10,7 +10,8 @@ export async function getStaticPaths() {
 }
 
 const { post } = Astro.props;
-const { title, seoTitle, description, pubDate, updatedDate, author, category, tags, heroImage, heroAlt, relatedProducts } = post.data;
+const { title, seoTitle, description, pubDate, updatedDate, author, category, tags, heroImage, heroAlt, shareImage, relatedProducts } = post.data;
+const previewImage = shareImage ?? heroImage;
 const { Content } = await post.render();
 
 // Match frontmatter slugs against the product list so a typo silently drops the
@@ -42,7 +43,7 @@ const extraSchema = [
     url: pageUrl,
     datePublished: pubDate.toISOString(),
     dateModified: (updatedDate ?? pubDate).toISOString(),
-    ...(heroImage ? { image: `${origin}${heroImage}` } : {}),
+    ...(previewImage ? { image: `${origin}${previewImage}` } : {}),
     // A named person as author, working for the company that publishes it.
     author: {
       '@type': 'Person',
@@ -62,7 +63,7 @@ const extraSchema = [
   }] : []),
 ];
 ---
-<BaseLayout title={title} seoTitle={seoTitle} description={description} image={heroImage} extraSchema={extraSchema}>
+<BaseLayout title={title} seoTitle={seoTitle} description={description} image={previewImage} extraSchema={extraSchema}>
   <article class="blog-post">
     <!-- Deliberately a div, not a <header>: global.css styles the bare `header`
          element as the fixed site nav, so a <header> here gets pinned to the top
