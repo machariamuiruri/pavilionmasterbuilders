@@ -8,7 +8,7 @@ tags: ["new year", "company news", "2026"]
 heroImage: "/assets/projects/toa-corporation/toa-corporation-share-logo.jpg"
 heroAlt: "The TOA Corporation office complex on the Mombasa waterfront, built by Pavilion Master Builders in Light Gauge Steel"
 relatedProducts: ["light-gauge-steel", "mixx-cement"]
-draft: true
+draft: false
 ---
 
 As 2026 comes to a close, all of us at Pavilion Master Builders want to say thank you.
