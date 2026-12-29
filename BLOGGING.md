@@ -59,6 +59,7 @@ More text. Leave a blank line between paragraphs.
 | `tags` | No | Display only; doesn't create pages |
 | `heroImage` | No | Path starting `/assets/blog/` — see below |
 | `heroAlt` | No | Describe the image. Needed for accessibility and image search |
+| `shareImage` | No | The picture WhatsApp and Facebook show when the post is shared. Use it when `heroImage` isn't a JPEG of about 1200×630, e.g. a project's `-share-logo.jpg`. Never use a `-share-logo.jpg` as `heroImage`: blog cards swap `-logo` photos for their `-small` copy, and share pictures don't have one |
 | `relatedProducts` | No | Product slugs, listed below. Links appear at the foot of the post |
 | `draft` | No | `true` hides it from the live site |
 | `updatedDate` | No | Shows "Updated <date>" under the title |

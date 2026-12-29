@@ -5,8 +5,9 @@ description: "Thank you to our clients, partners and team for an incredible 2026
 pubDate: 2026-12-29
 category: "Company News"
 tags: ["new year", "company news", "2026"]
-heroImage: "/assets/projects/toa-corporation/toa-corporation-share-logo.jpg"
+heroImage: "/assets/projects/toa-corporation/toa-corporation-finished-waterfront-logo.webp"
 heroAlt: "The TOA Corporation office complex on the Mombasa waterfront, built by Pavilion Master Builders in Light Gauge Steel"
+shareImage: "/assets/projects/toa-corporation/toa-corporation-share-logo.jpg"
 relatedProducts: ["light-gauge-steel", "mixx-cement"]
 draft: false
 ---

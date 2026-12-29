@@ -27,6 +27,10 @@ const blog = defineCollection({
     // Path under public/, e.g. '/assets/blog/my-photo.jpg'
     heroImage: z.string().optional(),
     heroAlt: z.string().optional(),
+    // Optional link-preview picture for WhatsApp, Facebook and the like, when
+    // heroImage won't do: a JPEG, about 1200x630, e.g. a project's
+    // -share-logo.jpg. Leave it out to use heroImage.
+    shareImage: z.string().optional(),
     // Product slugs to link at the foot of the post, e.g. ['decra-roofing']
     relatedProducts: z.array(z.string()).default([]),
     // true = visible in `npm run dev`, excluded from the published site.

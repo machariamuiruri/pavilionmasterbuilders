@@ -90,6 +90,11 @@ jobs:
           fi
           echo "GA4 tag present on all $(find dist -name '*.html' | wc -l) pages."
 
+      # A page that names a missing image shows a broken picture, and neither
+      # Astro nor the GA check above notices. See the script for what it reads.
+      - name: Fail if any page points at an image that does not exist
+        run: node .github/scripts/check-images.mjs dist
+
       # Written into dist/ so it ships with the site. The post-deploy check reads
       # it back over HTTP to prove these exact files are the ones being served.
       - name: Stamp the build
